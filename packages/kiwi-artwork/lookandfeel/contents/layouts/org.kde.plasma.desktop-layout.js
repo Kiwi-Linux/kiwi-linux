@@ -16,7 +16,8 @@ tasks.currentConfigGroup = ["General"];
 tasks.writeConfig("launchers", [
     "applications:org.kde.dolphin.desktop",
     "applications:firefox-esr.desktop",
-    "applications:org.kde.konsole.desktop"
+    "applications:org.kde.konsole.desktop",
+    "applications:org.kiwilinux.orchard.desktop"
 ]);
 
 panel.addWidget("org.kde.plasma.marginsseparator");

@@ -7,8 +7,12 @@ set -e
 rm -f /etc/os-release
 ln -s ../usr/lib/os-release /etc/os-release
 
-# Kiwi Welcome replaces KDE's welcome app.
-apt-get purge -y plasma-welcome || true
+# Kiwi Welcome and Kiwi Orchard replace KDE's welcome app and Discover.
+for p in plasma-welcome plasma-discover plasma-discover-backend-flatpak plasma-discover-backend-fwupd \
+         plasma-discover-backend-snap; do
+    if dpkg -s "$p" >/dev/null 2>&1; then apt-get purge -y "$p"; fi
+done
+apt-get autoremove -y --purge || true
 
 # Debian sources: Kiwi manages them as deb822 debian.sources.
 kiwi-branch init "${KIWI_BRANCH:-testing}"
