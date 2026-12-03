@@ -1,0 +1,4 @@
+#!/usr/bin/python3
+import sys
+from kiwi_install.cli import main
+sys.exit(main())

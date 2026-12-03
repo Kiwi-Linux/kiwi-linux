@@ -1,0 +1,17 @@
+Source: grub-btrfs
+Section: admin
+Priority: optional
+Maintainer: Kiwi Linux Team <team@kiwi-linux.github.io>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Homepage: https://github.com/Antynea/grub-btrfs
+Rules-Requires-Root: no
+
+Package: grub-btrfs
+Architecture: all
+Depends: ${misc:Depends}, bash, btrfs-progs, grub2-common, inotify-tools, gawk
+Description: Boot btrfs snapshots from the GRUB menu
+ Adds a "snapshots" submenu to GRUB listing Snapper snapshots, and a daemon
+ (grub-btrfsd) that refreshes it whenever a snapshot is taken or removed.
+ Includes an initramfs-tools hook that boots read-only snapshots with a RAM
+ overlay. Packaged for Kiwi Linux from upstream v4.14.

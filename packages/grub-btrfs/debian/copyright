@@ -1,0 +1,14 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: grub-btrfs
+Source: https://github.com/Antynea/grub-btrfs
+
+Files: upstream/*
+Copyright: Antynea and grub-btrfs contributors
+License: GPL-3.0-or-later
+
+Files: initramfs/* debian/* Makefile
+Copyright: 2026 Kiwi Linux Team
+License: GPL-3.0-or-later
+
+License: GPL-3.0-or-later
+ On Debian systems, see /usr/share/common-licenses/GPL-3.

@@ -1,0 +1,19 @@
+#!/bin/sh
+# When the root is a read-only btrfs snapshot (booted from the grub-btrfs menu),
+# put a RAM overlay on top so the system can start normally. Nothing written
+# during that boot is kept.
+PREREQ=""
+prereqs() { echo "$PREREQ"; }
+case "$1" in prereqs) prereqs; exit 0;; esac
+
+grep -q " ${rootmnt} btrfs " /proc/mounts || exit 0
+[ "$(btrfs property get "${rootmnt}" ro 2>/dev/null)" = "ro=true" ] || exit 0
+
+mkdir -p /kiwi-snap/lower /kiwi-snap/cow
+mount --move "${rootmnt}" /kiwi-snap/lower
+mount -t tmpfs -o mode=0755 cowspace /kiwi-snap/cow
+mkdir -p /kiwi-snap/cow/upper /kiwi-snap/cow/work
+mount -t overlay -o lowerdir=/kiwi-snap/lower,upperdir=/kiwi-snap/cow/upper,workdir=/kiwi-snap/cow/work \
+    rootfs "${rootmnt}"
+echo "Booted a read-only snapshot: changes are kept in RAM only." > /dev/kmsg 2>/dev/null || true
+exit 0

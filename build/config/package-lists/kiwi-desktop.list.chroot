@@ -69,9 +69,19 @@ grub-efi-amd64-signed
 shim-signed
 efibootmgr
 
-# --- Filesystems, snapshots
+# --- Filesystems, snapshots, installer tools
 btrfs-progs
 snapper
+inotify-tools
+gdisk
+parted
+cryptsetup
+cryptsetup-initramfs
+squashfs-tools
+rsync
+e2fsprogs
+os-prober
+whiptail
 dosfstools
 exfatprogs
 ntfs-3g

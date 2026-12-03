@@ -1,0 +1,6 @@
+grub-btrfs (4.14+kiwi1) unstable; urgency=medium
+
+  * Package upstream grub-btrfs v4.14 for Kiwi Linux, with an initramfs-tools
+    overlay hook for read-only snapshots.
+
+ -- Kiwi Linux Team <team@kiwi-linux.github.io>  Thu, 03 Dec 2026 22:35:53 +0200

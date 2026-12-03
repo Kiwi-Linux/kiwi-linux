@@ -1,0 +1,20 @@
+Source: kiwi-install-core
+Section: admin
+Priority: optional
+Maintainer: Kiwi Linux Team <team@kiwi-linux.github.io>
+Build-Depends: debhelper-compat (= 13), python3
+Standards-Version: 4.7.0
+Homepage: https://kiwi-linux.github.io
+Vcs-Git: https://github.com/Kiwi-Linux/kiwi-linux.git
+Rules-Requires-Root: no
+
+Package: kiwi-install-core
+Architecture: all
+Depends: ${misc:Depends}, python3, util-linux, gdisk, parted, fdisk, dosfstools,
+ btrfs-progs, e2fsprogs, cryptsetup, squashfs-tools, openssl, udev, kmod
+Recommends: ntfs-3g, os-prober, snapper
+Description: Kiwi Linux installer backend
+ Installs Kiwi Linux from the live system according to a JSON configuration
+ (disk layout, file system, boot loader, user, locale, Debian branch).
+ Used by Kinstaller (graphical) and kiwiinstall (terminal); run
+ `kiwi-install --help` for the command line.

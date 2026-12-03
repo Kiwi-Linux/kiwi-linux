@@ -1,0 +1,6 @@
+# Packages placed in the ISO's offline pool (/pool, /dists) for the installer:
+# the bootloader packages that conflict with each other in the live image.
+grub-pc
+grub-efi-amd64
+systemd-boot
+systemd-boot-efi
