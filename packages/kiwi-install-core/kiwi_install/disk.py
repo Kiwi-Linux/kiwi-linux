@@ -40,8 +40,15 @@ class Layout:
 
 def _parts_of(disk):
     data = json.loads(output(["lsblk", "-J", "-o", "PATH,PARTN,TYPE", disk]))
-    kids = data["blockdevices"][0].get("children") or []
-    return {int(k["partn"]): k["path"] for k in kids if k["type"] == "part" and k.get("partn")}
+    # Partitions are usually children of the disk, but without a udev database
+    # (containers, some live setups) lsblk lists them next to it: accept both.
+    found, todo = {}, list(data["blockdevices"])
+    while todo:
+        k = todo.pop()
+        todo.extend(k.get("children") or [])
+        if k["type"] == "part" and k.get("partn"):
+            found[int(k["partn"])] = k["path"]
+    return found
 
 
 def _reread(disk):
@@ -104,7 +111,7 @@ def _unmount_disk(disk):
         for c in n.get("children") or []:
             yield from walk(c)
         yield n
-    for n in walk(data["blockdevices"][0]):
+    for n in (x for top in data["blockdevices"] for x in walk(top)):
         for m in n.get("mountpoints") or []:
             if m == "[SWAP]":
                 run(["swapoff", n["path"]], check=False)

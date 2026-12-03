@@ -29,7 +29,13 @@ if [[ -z $IMAGE ]]; then
 fi
 
 VMDIR=$ROOT/out/vm; mkdir -p "$VMDIR"
-args=(-enable-kvm -machine q35 -cpu host -smp 4 -m 6144
+if [[ -r /dev/kvm && -w /dev/kvm ]]; then
+    accel=(-enable-kvm -cpu host)
+else
+    echo "warning: /dev/kvm not usable, falling back to slow software emulation" >&2
+    accel=(-accel tcg,thread=multi -cpu max)
+fi
+args=("${accel[@]}" -machine q35 -smp 4 -m 6144
       -device virtio-vga -device virtio-net-pci,netdev=n0 -netdev user,id=n0
       -device qemu-xhci -device usb-tablet)
 if [[ -n $IMAGE ]]; then

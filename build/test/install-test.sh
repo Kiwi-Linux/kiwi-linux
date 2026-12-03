@@ -38,13 +38,17 @@ docker run --rm --privileged -v /dev:/dev -v /run/udev:/run/udev:ro \
     debian:testing bash -c '
 set -euo pipefail
 apt-get update -qq
-DEBIAN_FRONTEND=noninteractive apt-get install -y -qq python3 util-linux gdisk parted fdisk dosfstools \
-    btrfs-progs e2fsprogs cryptsetup squashfs-tools openssl udev kmod >/dev/null
-dpkg -i /out/debs/kiwi-install-core_*.deb >/dev/null
+# No udev here: with the host /dev mounted, a container udevd would re-apply
+# Debian rules (and group ids) to the host device nodes.
+printf "#!/bin/sh\nexit 101\n" > /usr/sbin/policy-rc.d; chmod +x /usr/sbin/policy-rc.d
+DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends python3 util-linux gdisk parted \
+    fdisk dosfstools btrfs-progs e2fsprogs cryptsetup-bin squashfs-tools openssl kmod >/dev/null
+dpkg --ignore-depends=udev,cryptsetup -i /out/debs/kiwi-install-core_*.deb >/dev/null
+if dpkg -s udev >/dev/null 2>&1; then echo "udev got installed; refusing to continue" >&2; exit 1; fi
 mkdir -p /run/kiwi-medium
 mount -o loop,ro "$ISO" /run/kiwi-medium
 LOOP=$(losetup -f --show -P "$DISK")
-trap "umount -R /mnt/kiwi-target 2>/dev/null; cryptsetup close kiwiroot 2>/dev/null; losetup -d $LOOP; umount /run/kiwi-medium" EXIT
+trap "umount -R /mnt/kiwi-target 2>/dev/null || true; cryptsetup close kiwiroot 2>/dev/null || true; losetup -d $LOOP || true; umount /run/kiwi-medium || true" EXIT
 sed "s#@LOOP@#$LOOP#" /out/test/install.json > /tmp/install.json
 kiwi-install validate --config /tmp/install.json
 kiwi-install install --config /tmp/install.json

@@ -84,8 +84,11 @@ def run(cmd, check=True, capture=False, input=None, chroot=None, env=None, quiet
     full_env = dict(os.environ, LC_ALL="C.UTF-8", DEBIAN_FRONTEND="noninteractive")
     if env:
         full_env.update(env)
-    proc = subprocess.run([str(c) for c in cmd], input=input, text=True, env=full_env,
-                          stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    try:
+        proc = subprocess.run([str(c) for c in cmd], input=input, text=True, env=full_env,
+                              stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    except FileNotFoundError:
+        proc = subprocess.CompletedProcess(cmd, 127, "", f"{cmd[0]}: command not found")
     if REPORTER.log_file:
         if proc.stdout:
             REPORTER.log_file.write(proc.stdout[-4000:])
