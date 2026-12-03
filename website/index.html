@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kiwi Linux — Debian, with a fresh twist</title>
+  <meta name="description" content="Kiwi Linux is a Debian-based desktop with KDE Plasma, a CachyOS kernel with the BORE scheduler, and simple tools to set up your system.">
+  <link rel="icon" type="image/svg+xml" href="assets/kiwi-logo.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:title" content="Kiwi Linux">
+  <meta property="og:description" content="Debian-based desktop with KDE Plasma and a CachyOS BORE kernel.">
+  <meta property="og:image" content="https://kiwi-linux.github.io/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top"><img src="assets/kiwi-logo.svg" alt="" width="32" height="32"> Kiwi Linux</a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#branches">Branches</a>
+      <a href="#install">Install</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/Kiwi-Linux">GitHub</a>
+      <a class="btn btn-small" href="#download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <p class="eyebrow">Debian-based · KDE Plasma · CachyOS kernel</p>
+        <h1>Debian, with a fresh twist.</h1>
+        <p class="lead">Kiwi Linux pairs the stability of Debian with a fast, responsive CachyOS kernel and a polished KDE Plasma desktop. Set it up in minutes, keep it up to date without thinking about it.</p>
+        <div class="actions">
+          <a class="btn" href="#download">Download Kiwi Linux</a>
+          <a class="btn btn-ghost" href="#features">See what's inside</a>
+        </div>
+      </div>
+      <img class="hero-mascot" src="assets/kiwi-mascot.svg" alt="Kiwi the Bird, the Kiwi Linux mascot" width="320" height="320">
+    </div>
+  </section>
+
+  <section id="features" class="section">
+    <div class="wrap">
+      <h2>Everything you need, nothing you don't</h2>
+      <p class="section-lead">A complete desktop from the first boot, built on parts you already trust.</p>
+      <div class="grid">
+        <article class="card">
+          <h3>CachyOS kernel with BORE</h3>
+          <p>The BORE scheduler keeps the desktop smooth under load. Kiwi checks for a new CachyOS kernel on every boot and installs it for you, keeping your previous kernel as a fallback.</p>
+        </article>
+        <article class="card">
+          <h3>KDE Plasma 6</h3>
+          <p>A modern, fully configurable desktop on Wayland, with the Kiwi theme out of the box.</p>
+        </article>
+        <article class="card">
+          <h3>Pure Debian underneath</h3>
+          <p>systemd, glibc and the full Debian archive. Every Debian guide and package works the same way here.</p>
+        </article>
+        <article class="card">
+          <h3>Orchard package manager</h3>
+          <p>One place to search, install and update apps from Debian's repositories and from Flathub.</p>
+        </article>
+        <article class="card">
+          <h3>Kiwi Welcome</h3>
+          <p>A short first-boot guide: pick your apps by category, install drivers, choose your Debian branch and manage kernel updates.</p>
+        </article>
+        <article class="card">
+          <h3>Snapshots built in</h3>
+          <p>Btrfs and Snapper are the default. A snapshot is taken before big changes, and you can boot into one from the menu.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="branches" class="section section-alt">
+    <div class="wrap">
+      <h2>Choose your pace</h2>
+      <p class="section-lead">Kiwi follows the Debian branch you choose. Switch any time from Kiwi Welcome.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Branch</th><th>Best for</th><th>Updates</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Stable</strong></td><td>Work machines and anyone who wants things to stay put</td><td>Security and bug fixes</td></tr>
+            <tr><td><strong>Testing</strong> <span class="tag">Default</span></td><td>Most desktops: recent software that has already been tried out</td><td>Continuous, a few weeks behind Sid</td></tr>
+            <tr><td><strong>Sid</strong></td><td>Enthusiasts who want the newest packages first</td><td>Continuous, as soon as Debian publishes</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Moving to a newer branch upgrades your system right away. Moving to an older one switches your sources, and your packages move over as that branch catches up. Nothing is force-downgraded.</p>
+    </div>
+  </section>
+
+  <section id="install" class="section">
+    <div class="wrap two-col">
+      <div>
+        <h2>Install your way</h2>
+        <p>Boot the live system, try everything, then install when you're ready.</p>
+        <h3>Kinstaller</h3>
+        <p>A simple graphical installer. Erase a disk, install alongside another system, or partition by hand. Btrfs with snapshots is the default, and ext4 and systemd-boot are one click away.</p>
+        <h3>kiwiinstall</h3>
+        <p>Prefer a terminal? kiwiinstall is a menu-driven installer for the command line. Save your choices to a file and replay them on the next machine.</p>
+      </div>
+      <div class="card spec">
+        <h3>System requirements</h3>
+        <ul>
+          <li><span>Processor</span><span>64-bit x86 (x86-64)</span></li>
+          <li><span>Memory</span><span>4 GB, 8 GB recommended</span></li>
+          <li><span>Storage</span><span>32 GB, 64 GB recommended</span></li>
+          <li><span>Firmware</span><span>UEFI or legacy BIOS</span></li>
+          <li><span>Install media</span><span>USB stick, 4 GB or larger</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="download" class="section section-alt">
+    <div class="wrap download">
+      <img src="assets/kiwi-logo.svg" alt="" width="96" height="96">
+      <h2>Get Kiwi Linux</h2>
+      <p class="section-lead">Free and open source. Download the live ISO, write it to a USB stick, and boot.</p>
+      <a class="btn btn-large" href="https://github.com/Kiwi-Linux/kiwi-linux/releases/latest">Download ISO</a>
+      <p class="note">ISO images, checksums and release notes are published on <a href="https://github.com/Kiwi-Linux/kiwi-linux/releases">GitHub Releases</a>.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap two-col mascot-row">
+      <img src="assets/kiwi-mascot.svg" alt="Kiwi the Bird" width="220" height="220">
+      <div>
+        <h2>Meet Kiwi</h2>
+        <p>Kiwi the Bird is our mascot. You'll spot Kiwi in the installer and in Kiwi Welcome, keeping you company while your system sets itself up. Kiwi can't fly, but your desktop will.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section section-alt">
+    <div class="wrap narrow">
+      <h2>Questions</h2>
+      <details>
+        <summary>Is Kiwi Linux free?</summary>
+        <p>Yes. Kiwi Linux is free to download, use and share. Its own tools are open source on GitHub.</p>
+      </details>
+      <details>
+        <summary>Can I use regular Debian packages?</summary>
+        <p>Yes. Kiwi uses the official Debian archive, so anything built for your Debian branch installs normally with apt or Orchard.</p>
+      </details>
+      <details>
+        <summary>Do NVIDIA drivers work with the CachyOS kernel?</summary>
+        <p>Yes. Kiwi builds the CachyOS kernel with Debian's own compiler and ships matching headers, so DKMS drivers such as NVIDIA's build as usual. Kiwi Welcome can install them for you.</p>
+      </details>
+      <details>
+        <summary>Can I turn off automatic kernel updates?</summary>
+        <p>Yes. Open Kiwi Welcome and switch off kernel updates. Your current kernel stays installed until you turn them back on.</p>
+      </details>
+      <details>
+        <summary>What happens if an update breaks something?</summary>
+        <p>On the default Btrfs setup, pick an earlier snapshot from the boot menu to get back to a working system, then roll back from there.</p>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="brand"><img src="assets/kiwi-logo.svg" alt="" width="24" height="24"> Kiwi Linux</div>
+    <nav>
+      <a href="https://github.com/Kiwi-Linux">GitHub</a>
+      <a href="https://github.com/Kiwi-Linux/kiwi-linux/issues">Report a bug</a>
+      <a href="https://github.com/Kiwi-Linux/kiwi-linux/discussions">Community</a>
+    </nav>
+    <p class="muted">Kiwi Linux is an independent project and is not affiliated with Debian, KDE or CachyOS.</p>
+  </div>
+</footer>
+
+</body>
+</html>

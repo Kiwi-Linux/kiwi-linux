@@ -1,0 +1,6 @@
+# Managed by kiwi-branch — Debian sid. Switch with: sudo kiwi-branch set <stable|testing|sid>
+Types: deb
+URIs: https://deb.debian.org/debian
+Suites: sid
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg

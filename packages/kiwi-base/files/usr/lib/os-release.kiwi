@@ -1,0 +1,12 @@
+PRETTY_NAME="Kiwi Linux"
+NAME="Kiwi Linux"
+ID=kiwi
+ID_LIKE=debian
+VERSION_ID=rolling
+BUILD_ID=rolling
+ANSI_COLOR="0;32"
+LOGO=kiwi-logo
+HOME_URL="https://kiwi-linux.github.io/"
+DOCUMENTATION_URL="https://kiwi-linux.github.io/docs/"
+SUPPORT_URL="https://github.com/Kiwi-Linux/kiwi-linux/discussions"
+BUG_REPORT_URL="https://github.com/Kiwi-Linux/kiwi-linux/issues"

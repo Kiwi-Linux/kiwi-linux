@@ -1,0 +1,17 @@
+Source: kiwi-artwork
+Section: misc
+Priority: optional
+Maintainer: Kiwi Linux Team <team@kiwi-linux.github.io>
+Build-Depends: debhelper-compat (= 13), librsvg2-bin
+Standards-Version: 4.7.0
+Homepage: https://kiwi-linux.github.io
+Vcs-Git: https://github.com/Kiwi-Linux/kiwi-linux.git
+Rules-Requires-Root: no
+
+Package: kiwi-artwork
+Architecture: all
+Depends: ${misc:Depends}
+Recommends: breeze, breeze-icon-theme, plasma-workspace
+Description: Kiwi Linux branding and artwork
+ Kiwi fruit logo, Kiwi the Bird mascot, wallpaper, the Kiwi Dark colour
+ scheme and the Kiwi Plasma global theme, set as the system defaults.

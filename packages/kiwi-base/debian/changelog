@@ -1,0 +1,5 @@
+kiwi-base (0.1.0) unstable; urgency=medium
+
+  * Initial release: os-release, kiwi-branch, Flathub remote.
+
+ -- Kiwi Linux Team <team@kiwi-linux.github.io>  Thu, 03 Dec 2026 19:49:16 +0200

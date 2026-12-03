@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [ { "Name": "Kiwi Linux" } ],
+        "Category": "",
+        "Description": "Default Kiwi Linux desktop look",
+        "Id": "org.kiwilinux.desktop",
+        "License": "GPL-2.0-or-later",
+        "Name": "Kiwi",
+        "Version": "1.0",
+        "Website": "https://kiwi-linux.github.io"
+    },
+    "X-Plasma-MainScript": "defaults"
+}

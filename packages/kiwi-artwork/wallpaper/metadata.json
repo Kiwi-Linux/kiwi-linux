@@ -1,0 +1,8 @@
+{
+    "KPlugin": {
+        "Authors": [ { "Name": "Kiwi Linux" } ],
+        "Id": "Kiwi",
+        "License": "CC-BY-SA-4.0",
+        "Name": "Kiwi"
+    }
+}

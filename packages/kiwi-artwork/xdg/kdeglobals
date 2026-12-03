@@ -1,0 +1,9 @@
+[General]
+ColorScheme=KiwiDark
+AccentColor=90,143,41
+
+[KDE]
+LookAndFeelPackage=org.kiwilinux.desktop
+
+[Icons]
+Theme=breeze-dark

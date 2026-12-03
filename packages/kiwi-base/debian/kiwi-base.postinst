@@ -1,0 +1,13 @@
+#!/bin/sh
+set -e
+if [ "$1" = configure ]; then
+    # Debian sources: adopt the current branch on first install.
+    if ! grep -qs 'Managed by kiwi-branch' /etc/apt/sources.list.d/debian.sources; then
+        kiwi-branch init || true
+    fi
+    # Kiwi repo: only enable once its signing key is shipped.
+    if [ -f /usr/share/keyrings/kiwi-archive-keyring.gpg ] && [ ! -e /etc/apt/sources.list.d/kiwi.sources ]; then
+        cp /usr/share/kiwi/sources/kiwi.sources /etc/apt/sources.list.d/kiwi.sources
+    fi
+fi
+#DEBHELPER#

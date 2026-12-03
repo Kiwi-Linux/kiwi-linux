@@ -1,0 +1,18 @@
+Source: kiwi-base
+Section: admin
+Priority: important
+Maintainer: Kiwi Linux Team <team@kiwi-linux.github.io>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Homepage: https://kiwi-linux.github.io
+Vcs-Git: https://github.com/Kiwi-Linux/kiwi-linux.git
+Rules-Requires-Root: no
+
+Package: kiwi-base
+Architecture: all
+Depends: ${misc:Depends}, base-files, apt (>= 2.4), debian-archive-keyring, ca-certificates
+Recommends: kiwi-artwork, flatpak, snapper, polkitd, pkexec
+Description: Kiwi Linux base system configuration
+ Identifies the system as Kiwi Linux (os-release), manages the Debian
+ branch (stable, testing or sid) through the kiwi-branch tool, adds the
+ Kiwi package repository and enables Flathub for Flatpak.

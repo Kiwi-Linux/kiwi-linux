@@ -1,0 +1,6 @@
+# Kiwi Linux packages (kernel, Kiwi apps, artwork)
+Types: deb
+URIs: https://kiwi-linux.github.io/apt
+Suites: kiwi
+Components: main
+Signed-By: /usr/share/keyrings/kiwi-archive-keyring.gpg

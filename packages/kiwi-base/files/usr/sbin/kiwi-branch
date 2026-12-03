@@ -1,0 +1,131 @@
+#!/bin/bash
+# kiwi-branch — switch the Debian branch Kiwi Linux follows.
+#
+#   kiwi-branch get                         print current branch
+#   kiwi-branch list                        list branches
+#   kiwi-branch set <stable|testing|sid>    switch branch, then full-upgrade
+#        [--yes] [--no-upgrade] [--no-snapshot] [--machine]
+#
+# Upward (stable -> testing -> sid): sources are repointed and the system is
+# upgraded with `apt full-upgrade`.
+# Downward: sources are repointed and `full-upgrade` runs, but packages are
+# NOT force-downgraded. Newer packages stay until the target branch catches up.
+#
+# --machine prints "@step <id>", "@info <text>", "@error <text>", "@done" lines
+# for GUI front-ends (Kiwi Welcome).
+set -euo pipefail
+
+STATE_DIR=/var/lib/kiwi
+STATE_FILE=$STATE_DIR/branch
+TEMPLATES=/usr/share/kiwi/sources
+SOURCES=/etc/apt/sources.list.d/debian.sources
+BRANCHES=(stable testing sid)
+MACHINE=0
+
+rank() { case "$1" in stable) echo 0;; testing) echo 1;; sid) echo 2;; *) echo -1;; esac; }
+say()  { if ((MACHINE)); then echo "@info $*"; else echo ":: $*"; fi; }
+step() { if ((MACHINE)); then echo "@step $1"; else echo "==> $2"; fi; }
+die()  { if ((MACHINE)); then echo "@error $*"; else echo "error: $*" >&2; fi; exit 1; }
+
+detect_branch() {
+    local f
+    for f in /etc/apt/sources.list /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources; do
+        [[ -f $f ]] || continue
+        if grep -Eq '^[^#]*(deb\.debian\.org|ftp\.[a-z.]*debian\.org)' "$f"; then
+            if grep -Eq '^[^#]*\b(sid|unstable)\b' "$f"; then echo sid; return; fi
+            if grep -Eq '^[^#]*\b(testing|forky)\b' "$f"; then echo testing; return; fi
+            if grep -Eq '^[^#]*\b(stable|trixie)\b' "$f"; then echo stable; return; fi
+        fi
+    done
+    echo testing
+}
+
+current_branch() {
+    if [[ -r $STATE_FILE ]]; then cat "$STATE_FILE"; else detect_branch; fi
+}
+
+# Write the debian.sources for a branch and neutralise the legacy sources.list.
+write_sources() {
+    local b=$1
+    install -Dm644 "$TEMPLATES/debian-$b.sources" "$SOURCES"
+    if [[ -f /etc/apt/sources.list ]] && grep -Eq '^[[:space:]]*deb' /etc/apt/sources.list; then
+        mv /etc/apt/sources.list /etc/apt/sources.list.kiwi-disabled
+        echo "# Debian sources are managed by kiwi-branch in $SOURCES" > /etc/apt/sources.list
+    fi
+    install -d "$STATE_DIR"
+    echo "$b" > "$STATE_FILE"
+}
+
+take_snapshot() {
+    command -v snapper >/dev/null || { say "Snapper not installed, skipping snapshot"; return 0; }
+    snapper -c root get-config >/dev/null 2>&1 || { say "No Snapper root config, skipping snapshot"; return 0; }
+    local n
+    n=$(snapper -c root create -c important -p -d "kiwi-branch: before switching to $1")
+    say "Snapshot #$n created"
+}
+
+cmd_set() {
+    local target="" yes=0 upgrade=1 snapshot=1
+    while (($#)); do
+        case "$1" in
+            --yes|-y) yes=1;; --no-upgrade) upgrade=0;; --no-snapshot) snapshot=0;;
+            --machine) MACHINE=1; yes=1;;
+            -*) die "unknown option $1";;
+            *) target=$1;;
+        esac; shift
+    done
+    (( $(rank "$target") >= 0 )) || die "branch must be one of: ${BRANCHES[*]}"
+    [[ $EUID -eq 0 ]] || die "must be run as root (try: sudo kiwi-branch set $target)"
+
+    local cur; cur=$(current_branch)
+    if [[ $cur == "$target" ]]; then
+        say "Already on $target, re-applying sources"
+    fi
+    local down=0
+    (( $(rank "$target") < $(rank "$cur") )) && down=1
+
+    if ((down)); then
+        say "Switching DOWN from $cur to $target. Packages will not be downgraded:"
+        say "they stay at their current versions until $target catches up."
+    fi
+    if ((!yes)); then
+        read -r -p "Switch from $cur to $target? [y/N] " a
+        [[ $a == [yY]* ]] || die "aborted"
+    fi
+
+    if ((snapshot)); then step snapshot "Creating snapshot"; take_snapshot "$target"; fi
+
+    step sources "Writing apt sources for Debian $target"
+    local backup; backup=$(mktemp)
+    [[ -f $SOURCES ]] && cp "$SOURCES" "$backup"
+    write_sources "$target"
+
+    step update "Refreshing package lists"
+    if ! apt-get update --error-on=any; then
+        [[ -s $backup ]] && cp "$backup" "$SOURCES" && echo "$cur" > "$STATE_FILE"
+        rm -f "$backup"
+        die "apt-get update failed; restored $cur sources"
+    fi
+    rm -f "$backup"
+
+    if ((upgrade)); then
+        step upgrade "Upgrading system (apt full-upgrade)"
+        DEBIAN_FRONTEND=noninteractive apt-get -y \
+            -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold \
+            full-upgrade || die "full-upgrade failed; fix with: sudo apt full-upgrade"
+    fi
+    say "Now following Debian $target"
+    ((MACHINE)) && echo "@done"
+    return 0
+}
+
+case "${1:-}" in
+    get)  current_branch ;;
+    list) printf '%s\n' "${BRANCHES[@]}" ;;
+    set)  shift; cmd_set "$@" ;;
+    init) # used by postinst / ISO build: write sources for the current branch, no upgrade
+          [[ $EUID -eq 0 ]] || die "must be root"
+          b=${2:-$(current_branch)}; (( $(rank "$b") >= 0 )) || die "bad branch $b"
+          write_sources "$b" ;;
+    *)    sed -n '2,15s/^# \{0,1\}//p' "$0"; exit 2 ;;
+esac
