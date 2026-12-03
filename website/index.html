@@ -11,7 +11,7 @@
   <meta property="og:title" content="Kiwi Linux">
   <meta property="og:description" content="Debian-based desktop with KDE Plasma and a CachyOS BORE kernel.">
   <meta property="og:image" content="https://kiwi-linux.github.io/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
   <script>
     // Follow the system theme unless the visitor picked one (stored override).
     try {
@@ -215,6 +215,28 @@
     // When the system theme changes, follow it.
     if (mq.addEventListener) mq.addEventListener("change", followSystem);
     else if (mq.addListener) mq.addListener(followSystem);
+  })();
+
+  // Scroll reveal: fade sections in once as they come into view.
+  (function () {
+    if (!("IntersectionObserver" in window)) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var items = document.querySelectorAll(
+      ".section h2, .section-lead, .grid .card, .table-wrap, .note, " +
+      ".two-col > *, .download > img, .download .btn, details"
+    );
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.1 });
+    items.forEach(function (el) {
+      var sibs = el.parentElement.querySelectorAll(":scope > .card, :scope > details");
+      var i = Array.prototype.indexOf.call(sibs, el);
+      if (i > 0) el.style.setProperty("--reveal-delay", (i % 3) * 0.08 + "s");
+      el.classList.add("reveal");
+      io.observe(el);
+    });
   })();
 </script>
 

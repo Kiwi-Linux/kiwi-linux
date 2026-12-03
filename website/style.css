@@ -173,7 +173,22 @@ tr:last-child td { border-bottom: 0; }
 /* FAQ */
 details { border-bottom: 1px solid var(--border); padding: 16px 0; }
 details:first-of-type { border-top: 1px solid var(--border); }
-summary { cursor: pointer; font-weight: 600; }
+summary {
+  cursor: pointer; font-weight: 600;
+  list-style: none;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after {
+  content: "";
+  flex: none;
+  width: 8px; height: 8px;
+  margin-right: 4px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+details[open] summary::after { transform: rotate(225deg); }
 summary:hover { color: var(--link); }
 details p { color: var(--muted); margin: 12px 0 0; }
 
@@ -197,4 +212,71 @@ details p { color: var(--muted); margin: 12px 0 0; }
   .mascot-row img { width: 160px; }
   .grid { grid-template-columns: 1fr; }
   .section { padding: 56px 0; }
+}
+
+/* ------------------------------------------------------------------
+   Motion: short, subtle, one-off. Disabled for reduced-motion users.
+   ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: no-preference) {
+
+  /* Theme switch: crossfade colours */
+  body, .nav, .section-alt, .card, table, th, td, details, .footer, .theme-toggle, .tag, .spec li {
+    transition: background-color .25s ease, color .25s ease, border-color .25s ease;
+  }
+
+  /* Hover feedback */
+  a, summary { transition: color .15s ease; }
+  .btn {
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease, transform .15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:active { transform: translateY(0); }
+  .card {
+    transition: background-color .25s ease, border-color .2s ease, transform .2s ease;
+  }
+  .grid .card:hover { transform: translateY(-3px); border-color: var(--link); }
+
+  /* Theme toggle icon turns as it swaps */
+  .theme-toggle svg { transition: transform .35s ease; }
+  :root[data-theme="dark"] .theme-toggle svg { transform: rotate(-90deg); }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .theme-toggle svg { transform: rotate(-90deg); }
+  }
+
+  /* FAQ: chevron turns, answer slides open (where supported) */
+  summary::after { transition: transform .25s ease; }
+  details { interpolate-size: allow-keywords; }
+  details::details-content {
+    block-size: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: block-size .3s ease, opacity .3s ease, content-visibility .3s allow-discrete;
+  }
+  details[open]::details-content { block-size: auto; opacity: 1; }
+
+  /* Hero entrance on page load */
+  @keyframes kiwi-fade-up {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: none; }
+  }
+  .hero-inner > div  { animation: kiwi-fade-up .6s ease both; }
+  .hero-mascot       { animation: kiwi-fade-up .7s ease .15s both; }
+
+  /* Scroll reveal (classes added by script, so content shows without JS) */
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity .6s ease, transform .6s ease;
+    transition-delay: var(--reveal-delay, 0s);
+  }
+  .reveal.is-visible { opacity: 1; transform: none; }
+  .card.reveal {
+    transition: opacity .6s ease var(--reveal-delay, 0s), transform .6s ease var(--reveal-delay, 0s),
+                background-color .25s ease, border-color .2s ease;
+  }
+  .grid .card.reveal.is-visible:hover { transform: translateY(-3px); transition-delay: 0s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
