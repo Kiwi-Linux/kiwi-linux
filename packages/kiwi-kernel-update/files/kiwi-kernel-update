@@ -14,8 +14,8 @@ KIWI_SOURCES=/etc/apt/sources.list.d/kiwi.sources
 APT_KIWI_ONLY=(-o "Dir::Etc::sourcelist=$KIWI_SOURCES" -o "Dir::Etc::sourceparts=-" -o "APT::Get::List-Cleanup=0")
 
 need_root() { [[ $EUID -eq 0 ]] || { echo "must be run as root" >&2; exit 1; }; }
-installed_ver() { dpkg-query -W -f='${db:Status-Abbrev} ${Version}' "$1" 2>/dev/null | awk '$1=="ii"{print $2}'; }
-candidate_ver() { apt-cache policy "$1" 2>/dev/null | awk '/Candidate:/{print $2}'; }
+installed_ver() { { dpkg-query -W -f='${db:Status-Abbrev} ${Version}' "$1" 2>/dev/null || true; } | awk '$1=="ii"{print $2}'; }
+candidate_ver() { { apt-cache policy "$1" 2>/dev/null || true; } | awk '/Candidate:/{print $2}'; }
 enabled() { systemctl is-enabled --quiet "$TIMER" 2>/dev/null; }
 is_live() { grep -qw 'boot=live' /proc/cmdline 2>/dev/null; }
 
@@ -86,7 +86,7 @@ cmd_run() {
         -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold \
         install --only-upgrade "${pkgs[@]}"
 
-    local new; new=$(dpkg-query -W -f='${Depends}' linux-image-cachyos-bore | sed -n 's/.*linux-image-\([^ ]*\) .*/\1/p')
+    local new; new=$({ dpkg-query -W -f='${Depends}' linux-image-cachyos-bore 2>/dev/null || true; } | sed -n 's/.*linux-image-\([^ ]*\) .*/\1/p')
     echo "installed kernel ${new:-$cand}; previous kernel kept as a fallback"
     notify_users "Kernel updated" "CachyOS kernel ${new:-$cand} is installed. Restart to start using it."
 }
