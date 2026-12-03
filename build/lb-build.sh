@@ -23,6 +23,7 @@ mkdir -p config/packages.chroot
 cp /kiwi/debs/*.deb config/packages.chroot/
 
 KIWI_BRANCH=$BRANCH KIWI_KERNEL=${KIWI_KERNEL:-cachyos} lb config
+rm -f "$WORK"/*.iso
 lb build
 
 iso=$(ls -1 "$WORK"/*.iso | head -1)

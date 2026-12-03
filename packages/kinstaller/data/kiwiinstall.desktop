@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kiwi terminal installer
+Comment=Install Kiwi Linux from a terminal menu
+Exec=kiwiinstall
+Icon=utilities-terminal
+Terminal=true
+Categories=System;
+NoDisplay=true

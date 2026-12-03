@@ -1,0 +1,119 @@
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
+
+ColumnLayout {
+    id: page
+    spacing: 12
+
+    property bool nameEdited: false
+    property bool hostEdited: false
+    readonly property bool passOk: pw1.text.length > 0 && pw1.text === pw2.text
+    readonly property bool rootOk: !rootBox.checked || (rp1.text.length > 0 && rp1.text === rp2.text)
+    readonly property bool ok: backend.validUser(user.text) && backend.validHost(host.text) && passOk && rootOk
+
+    function slug(s) {
+        return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]/g, "")
+    }
+    function push() {
+        backend.set("user.fullname", full.text)
+        backend.set("user.name", user.text)
+        backend.set("user.password", passOk ? pw1.text : "")
+        backend.set("user.password_hash", "")
+        backend.set("hostname", host.text)
+        backend.set("root_password", rootBox.checked && rootOk ? rp1.text : "")
+    }
+
+    PageTitle { text: "Who will use this computer?" }
+
+    Component.onCompleted: {
+        var u = win.cfg.user
+        if (u.name) { nameEdited = true; hostEdited = true }
+        full.text = u.fullname || ""
+        user.text = u.name || ""
+    }
+
+    GridLayout {
+        columns: 2
+        columnSpacing: 16
+        rowSpacing: 10
+        Layout.fillWidth: true
+
+        Label { text: "Your name" }
+        TextField {
+            id: full
+            Layout.fillWidth: true
+            placeholderText: "Ada Lovelace"
+            onTextChanged: {
+                if (!page.nameEdited) user.text = page.slug(text.split(" ")[0])
+                if (!page.hostEdited && page.slug(text.split(" ")[0]) !== "") host.text = page.slug(text.split(" ")[0]) + "-pc"
+                page.push()
+            }
+        }
+
+        Label { text: "User name" }
+        ColumnLayout {
+            spacing: 2
+            Layout.fillWidth: true
+            TextField {
+                id: user
+                Layout.fillWidth: true
+                onTextEdited: page.nameEdited = true
+                onTextChanged: page.push()
+            }
+            Hint { visible: user.text !== "" && !backend.validUser(user.text); text: "Lowercase letters, digits, '-' and '_', starting with a letter." }
+        }
+
+        Label { text: "Computer name" }
+        ColumnLayout {
+            spacing: 2
+            Layout.fillWidth: true
+            TextField {
+                id: host
+                Layout.fillWidth: true
+                Component.onCompleted: text = win.cfg.hostname
+                onTextEdited: page.hostEdited = true
+                onTextChanged: page.push()
+            }
+            Hint { visible: !backend.validHost(host.text); text: "Letters, digits and '-' only." }
+        }
+
+        Label { text: "Password" }
+        RowLayout {
+            Layout.fillWidth: true
+            TextField { id: pw1; Layout.fillWidth: true; echoMode: TextInput.Password; placeholderText: "Password"; onTextChanged: page.push() }
+            TextField { id: pw2; Layout.fillWidth: true; echoMode: TextInput.Password; placeholderText: "Repeat"; onTextChanged: page.push() }
+        }
+        Item { width: 1; visible: mismatch.visible }
+        Hint { id: mismatch; visible: pw2.text !== "" && pw1.text !== pw2.text; text: "The passwords do not match." }
+
+        Item { width: 1 }
+        CheckBox {
+            text: "Log in automatically"
+            checked: win.cfg.user.autologin
+            onToggled: backend.set("user.autologin", checked)
+        }
+        Item { width: 1 }
+        CheckBox {
+            id: rootBox
+            text: "Use a separate administrator (root) password"
+            onToggled: page.push()
+        }
+        Item { width: 1; visible: rootBox.checked }
+        RowLayout {
+            visible: rootBox.checked
+            Layout.fillWidth: true
+            TextField { id: rp1; Layout.fillWidth: true; echoMode: TextInput.Password; placeholderText: "Root password"; onTextChanged: page.push() }
+            TextField { id: rp2; Layout.fillWidth: true; echoMode: TextInput.Password; placeholderText: "Repeat"; onTextChanged: page.push() }
+        }
+    }
+    Label {
+        Layout.fillWidth: true
+        wrapMode: Text.WordWrap
+        opacity: 0.7
+        text: rootBox.checked ? "" : "Your account can administer the system with sudo; the root account stays locked."
+    }
+    Item { Layout.fillHeight: true }
+
+    component Hint: Label { color: "#c0392b"; font.pixelSize: 12 }
+}

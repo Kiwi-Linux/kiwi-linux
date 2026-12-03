@@ -37,4 +37,11 @@ if command -v kiwi-branch >/dev/null 2>&1; then
     kiwi-branch init >/dev/null 2>&1 || true
 fi
 
+# "Install Kiwi Linux" on the desktop
+if [ -f /usr/share/applications/org.kiwilinux.kinstaller.desktop ]; then
+    install -d -o "${LIVE_USERNAME}" -g "${LIVE_USERNAME}" /home/${LIVE_USERNAME}/Desktop
+    install -m 755 -o "${LIVE_USERNAME}" -g "${LIVE_USERNAME}" \
+        /usr/share/applications/org.kiwilinux.kinstaller.desktop /home/${LIVE_USERNAME}/Desktop/
+fi
+
 touch /var/lib/live/config/kiwi-live

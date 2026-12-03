@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Install Kiwi Linux
+GenericName=System installer
+Comment=Install Kiwi Linux on this computer
+Exec=kinstaller
+Icon=kiwi-logo
+Terminal=false
+Categories=System;
+Keywords=install;installer;setup;disk;

@@ -1,0 +1,4 @@
+#!/usr/bin/python3
+import sys
+from kinstaller.main import main
+sys.exit(main())

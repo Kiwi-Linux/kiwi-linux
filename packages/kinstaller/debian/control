@@ -1,0 +1,23 @@
+Source: kinstaller
+Section: admin
+Priority: optional
+Maintainer: Kiwi Linux Team <team@kiwi-linux.github.io>
+Build-Depends: debhelper-compat (= 13), python3
+Standards-Version: 4.7.0
+Homepage: https://kiwi-linux.github.io
+Vcs-Git: https://github.com/Kiwi-Linux/kiwi-linux.git
+Rules-Requires-Root: no
+
+Package: kinstaller
+Architecture: all
+Depends: ${misc:Depends}, python3, kiwi-install-core (>= 0.1.0), kiwiinstall,
+ python3-pyside6.qtcore, python3-pyside6.qtgui, python3-pyside6.qtqml, python3-pyside6.qtquick,
+ qml6-module-qtquick-controls, qml6-module-qtquick-layouts, qml6-module-qtquick-window,
+ qml6-module-qtquick-templates, qml6-module-qtqml-workerscript, qt6-svg-plugins,
+ sudo | pkexec
+Recommends: kiwi-artwork, qml6-module-org-kde-desktop, partitionmanager
+Description: Kiwi Linux graphical installer
+ Kinstaller installs Kiwi Linux from the live session: language, keyboard,
+ time zone, disk (erase, alongside another system, free space or manual),
+ encryption, user account, Debian branch and kernel updates. The work is done
+ by kiwi-install-core; kiwiinstall offers the same in a terminal.
