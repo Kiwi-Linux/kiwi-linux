@@ -11,13 +11,13 @@
   <meta property="og:title" content="Kiwi Linux">
   <meta property="og:description" content="Debian-based desktop with KDE Plasma and a CachyOS BORE kernel.">
   <meta property="og:image" content="https://kiwi-linux.github.io/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
   <script>
-    (function () {
+    // Follow the system theme unless the visitor picked one (stored override).
+    try {
       var t = localStorage.getItem("kiwi-theme");
-      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-      document.documentElement.setAttribute("data-theme", t);
-    })();
+      if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
   </script>
 </head>
 <body>
@@ -194,12 +194,28 @@
 </footer>
 
 <script>
-  document.querySelector(".theme-toggle").addEventListener("click", function () {
+  (function () {
     var root = document.documentElement;
-    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    root.setAttribute("data-theme", next);
-    localStorage.setItem("kiwi-theme", next);
-  });
+    var mq = window.matchMedia("(prefers-color-scheme: dark)");
+    function systemTheme() { return mq.matches ? "dark" : "light"; }
+    function store(v) { try { v ? localStorage.setItem("kiwi-theme", v) : localStorage.removeItem("kiwi-theme"); } catch (e) {} }
+    function followSystem() { root.removeAttribute("data-theme"); store(null); }
+
+    document.querySelector(".theme-toggle").addEventListener("click", function () {
+      var current = root.getAttribute("data-theme") || systemTheme();
+      var next = current === "dark" ? "light" : "dark";
+      if (next === systemTheme()) {
+        followSystem();                 // matches the system again: stop overriding
+      } else {
+        root.setAttribute("data-theme", next);
+        store(next);
+      }
+    });
+
+    // When the system theme changes, follow it.
+    if (mq.addEventListener) mq.addEventListener("change", followSystem);
+    else if (mq.addListener) mq.addListener(followSystem);
+  })();
 </script>
 
 </body>
