@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Kiwi Welcome
+GenericName=Welcome and setup
+Comment=Pick apps, install drivers, choose the Debian branch and kernel updates
+Exec=kiwi-welcome
+Icon=kiwi-mascot
+Terminal=false
+Categories=System;Settings;
+Keywords=welcome;setup;drivers;nvidia;branch;stable;testing;sid;kernel;

@@ -46,3 +46,8 @@ for kdir in /lib/modules/*; do
         update-initramfs -c -k "$v"
     fi
 done
+
+# Keep Kiwi's online repo out of the build: live-build upgrades the image
+# against it at the end, which would replace the packages built for this ISO.
+# kiwi-branch init (live boot, installer) adds it back.
+rm -f /etc/apt/sources.list.d/kiwi.sources

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kiwi Welcome
+Exec=kiwi-welcome --autostart
+Icon=kiwi-mascot
+Terminal=false
+NoDisplay=true
+X-KDE-autostart-phase=2
+OnlyShowIn=KDE;

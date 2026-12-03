@@ -1,0 +1,86 @@
+{
+  "_comment": "Apps offered by Kiwi Welcome. ref is what `orchard install` takes: apt:PKG or flatpak:APP.ID",
+  "categories": [
+    {
+      "id": "web", "name": "Web browsers", "icon": "applications-internet",
+      "apps": [
+        {"name": "Firefox ESR", "ref": "apt:firefox-esr", "summary": "Mozilla's long-term support browser.", "icon": "firefox-esr"},
+        {"name": "Firefox", "ref": "flatpak:org.mozilla.firefox", "summary": "The latest Firefox, from Mozilla.", "icon": "firefox"},
+        {"name": "Chromium", "ref": "apt:chromium", "summary": "The open-source base of Google Chrome.", "icon": "chromium"},
+        {"name": "Brave", "ref": "flatpak:com.brave.Browser", "summary": "Chromium-based browser that blocks ads.", "icon": "brave-browser"},
+        {"name": "Google Chrome", "ref": "flatpak:com.google.Chrome", "summary": "Google's browser.", "icon": "google-chrome"}
+      ]
+    },
+    {
+      "id": "chat", "name": "Chat and mail", "icon": "internet-mail",
+      "apps": [
+        {"name": "Thunderbird", "ref": "apt:thunderbird", "summary": "Email, calendar and contacts.", "icon": "thunderbird"},
+        {"name": "Telegram", "ref": "flatpak:org.telegram.desktop", "summary": "Fast, cloud-based messaging.", "icon": "telegram"},
+        {"name": "Discord", "ref": "flatpak:com.discordapp.Discord", "summary": "Voice, video and text chat for communities.", "icon": "discord"},
+        {"name": "Signal", "ref": "flatpak:org.signal.Signal", "summary": "Private messaging.", "icon": "signal-desktop"},
+        {"name": "Element", "ref": "flatpak:im.riot.Riot", "summary": "Secure chat on the Matrix network.", "icon": "element-desktop"}
+      ]
+    },
+    {
+      "id": "office", "name": "Office", "icon": "applications-office",
+      "apps": [
+        {"name": "LibreOffice", "ref": "apt:libreoffice", "summary": "Documents, spreadsheets and presentations.", "icon": "libreoffice-startcenter"},
+        {"name": "ONLYOFFICE", "ref": "flatpak:org.onlyoffice.desktopeditors", "summary": "Office suite that keeps close to Microsoft formats.", "icon": "onlyoffice-desktopeditors"},
+        {"name": "Okular", "ref": "apt:okular", "summary": "Read PDFs and e-books, fill in forms.", "icon": "okular"},
+        {"name": "Obsidian", "ref": "flatpak:md.obsidian.Obsidian", "summary": "Notes in plain Markdown files.", "icon": "obsidian"}
+      ]
+    },
+    {
+      "id": "media", "name": "Music and video", "icon": "applications-multimedia",
+      "apps": [
+        {"name": "VLC", "ref": "apt:vlc", "summary": "Plays nearly every audio and video format.", "icon": "vlc"},
+        {"name": "mpv", "ref": "apt:mpv", "summary": "Small, fast video player.", "icon": "mpv"},
+        {"name": "Elisa", "ref": "apt:elisa", "summary": "KDE's music player.", "icon": "elisa"},
+        {"name": "Spotify", "ref": "flatpak:com.spotify.Client", "summary": "Music streaming.", "icon": "spotify-client"},
+        {"name": "OBS Studio", "ref": "apt:obs-studio", "summary": "Record your screen and stream live.", "icon": "com.obsproject.Studio"},
+        {"name": "Kdenlive", "ref": "apt:kdenlive", "summary": "Video editor.", "icon": "kdenlive"},
+        {"name": "Audacity", "ref": "apt:audacity", "summary": "Record and edit audio.", "icon": "audacity"}
+      ]
+    },
+    {
+      "id": "graphics", "name": "Graphics", "icon": "applications-graphics",
+      "apps": [
+        {"name": "GIMP", "ref": "apt:gimp", "summary": "Photo editing and retouching.", "icon": "gimp"},
+        {"name": "Krita", "ref": "apt:krita", "summary": "Digital painting.", "icon": "krita"},
+        {"name": "Inkscape", "ref": "apt:inkscape", "summary": "Vector drawing.", "icon": "inkscape"},
+        {"name": "Blender", "ref": "flatpak:org.blender.Blender", "summary": "3D modelling, animation and rendering.", "icon": "blender"},
+        {"name": "digiKam", "ref": "apt:digikam", "summary": "Organise a large photo collection.", "icon": "digikam"}
+      ]
+    },
+    {
+      "id": "games", "name": "Games", "icon": "applications-games",
+      "apps": [
+        {"name": "Steam", "ref": "flatpak:com.valvesoftware.Steam", "summary": "Valve's game store and launcher, with Proton for Windows games.", "icon": "steam"},
+        {"name": "Heroic", "ref": "flatpak:com.heroicgameslauncher.hgl", "summary": "Games from Epic, GOG and Amazon.", "icon": "com.heroicgameslauncher.hgl"},
+        {"name": "Lutris", "ref": "flatpak:net.lutris.Lutris", "summary": "One launcher for games from everywhere.", "icon": "lutris"},
+        {"name": "ProtonPlus", "ref": "flatpak:com.vysp3r.ProtonPlus", "summary": "Install and update Proton versions.", "icon": "com.vysp3r.ProtonPlus"},
+        {"name": "RetroArch", "ref": "flatpak:org.libretro.RetroArch", "summary": "Emulators for classic consoles.", "icon": "retroarch"}
+      ]
+    },
+    {
+      "id": "dev", "name": "Development", "icon": "applications-development",
+      "apps": [
+        {"name": "Visual Studio Code", "ref": "flatpak:com.visualstudio.code", "summary": "Microsoft's code editor.", "icon": "com.visualstudio.code"},
+        {"name": "Kate", "ref": "apt:kate", "summary": "KDE's programmer's editor.", "icon": "kate"},
+        {"name": "Git", "ref": "apt:git", "summary": "Version control.", "icon": "git"},
+        {"name": "Podman", "ref": "apt:podman", "summary": "Run containers without a daemon.", "icon": "utilities-terminal"},
+        {"name": "Build tools", "ref": "apt:build-essential", "summary": "GCC, make and the basics for compiling software.", "icon": "applications-development"}
+      ]
+    },
+    {
+      "id": "tools", "name": "Tools", "icon": "applications-utilities",
+      "apps": [
+        {"name": "KeePassXC", "ref": "apt:keepassxc", "summary": "Password manager that works offline.", "icon": "keepassxc"},
+        {"name": "qBittorrent", "ref": "apt:qbittorrent", "summary": "BitTorrent client.", "icon": "qbittorrent"},
+        {"name": "Syncthing", "ref": "apt:syncthing", "summary": "Sync folders between your devices.", "icon": "syncthing"},
+        {"name": "Filelight", "ref": "apt:filelight", "summary": "See what fills your disk.", "icon": "filelight"},
+        {"name": "Flatseal", "ref": "flatpak:com.github.tchx84.Flatseal", "summary": "Change Flatpak app permissions.", "icon": "com.github.tchx84.Flatseal"}
+      ]
+    }
+  ]
+}

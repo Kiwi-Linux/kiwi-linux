@@ -18,13 +18,13 @@ ColumnLayout {
             { id: "sid", name: "Sid", text: "The newest packages first. Things break now and then." }
         ]
         delegate: RadioButton {
+            id: rb
+            text: modelData.name
             ButtonGroup.group: branches
             checked: win.cfg.branch === modelData.id
             onToggled: if (checked) backend.set("branch", modelData.id)
-            contentItem: ColumnLayout {
-                spacing: 0
-                anchors.left: parent.indicator.right
-                anchors.leftMargin: 8
+            contentItem: Column {
+                leftPadding: rb.indicator.width + rb.spacing
                 Label { text: modelData.name; font.bold: true }
                 Label { text: modelData.text; opacity: 0.7; font.pixelSize: 12 }
             }

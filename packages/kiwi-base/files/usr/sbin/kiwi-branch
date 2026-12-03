@@ -126,6 +126,11 @@ case "${1:-}" in
     init) # used by postinst / ISO build: write sources for the current branch, no upgrade
           [[ $EUID -eq 0 ]] || die "must be root"
           b=${2:-$(current_branch)}; (( $(rank "$b") >= 0 )) || die "bad branch $b"
-          write_sources "$b" ;;
+          write_sources "$b"
+          # Kiwi's own repo (kernel, Kiwi tools), once its signing key is shipped.
+          # The ISO build leaves it out of the image; this puts it back.
+          if [[ -f /usr/share/keyrings/kiwi-archive-keyring.gpg && ! -e /etc/apt/sources.list.d/kiwi.sources ]]; then
+              cp "$TEMPLATES/kiwi.sources" /etc/apt/sources.list.d/kiwi.sources
+          fi ;;
     *)    sed -n '2,15s/^# \{0,1\}//p' "$0"; exit 2 ;;
 esac

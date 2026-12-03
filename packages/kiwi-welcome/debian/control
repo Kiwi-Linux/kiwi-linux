@@ -1,0 +1,23 @@
+Source: kiwi-welcome
+Section: admin
+Priority: optional
+Maintainer: Kiwi Linux Team <team@kiwi-linux.github.io>
+Build-Depends: debhelper-compat (= 13), python3
+Standards-Version: 4.7.0
+Homepage: https://kiwi-linux.github.io
+Vcs-Git: https://github.com/Kiwi-Linux/kiwi-linux.git
+Rules-Requires-Root: no
+
+Package: kiwi-welcome
+Architecture: all
+Depends: ${misc:Depends}, python3, kiwi-orchard (>= 0.1.0), kiwi-base, pciutils, pkexec | policykit-1,
+ python3-pyside6.qtcore, python3-pyside6.qtgui, python3-pyside6.qtqml, python3-pyside6.qtquick,
+ qml6-module-qtquick-controls, qml6-module-qtquick-layouts, qml6-module-qtquick-window,
+ qml6-module-qtquick-templates, qml6-module-qtqml-workerscript, qt6-svg-plugins
+Recommends: kiwi-artwork, kiwi-kernel-update, flatpak
+Description: Kiwi Linux first-boot guide and setup
+ Kiwi Welcome greets you after installation and helps you pick apps by
+ category (from Debian and Flathub), install drivers for your hardware
+ (NVIDIA, AMD and Intel extras, CPU microcode, Broadcom Wi-Fi, printers),
+ switch between Debian Stable, Testing and Sid, and turn automatic CachyOS
+ kernel updates on or off.

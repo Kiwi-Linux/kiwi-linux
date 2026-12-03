@@ -282,17 +282,16 @@ ScrollView {
     }
 
     component ModeButton: RadioButton {
+        id: mb
         property string mode
         property string detail
         ButtonGroup.group: modes
         checked: d.mode === mode
         onToggled: if (checked) backend.set("disk.mode", mode)
-        contentItem: ColumnLayout {
-            spacing: 0
-            anchors.left: parent.indicator.right
-            anchors.leftMargin: 8
-            Label { text: parent.parent.text; font.bold: true; opacity: parent.parent.enabled ? 1 : 0.5 }
-            Label { text: parent.parent.detail; opacity: 0.7; font.pixelSize: 12 }
+        contentItem: Column {
+            leftPadding: mb.indicator.width + mb.spacing
+            Label { text: mb.text; font.bold: true; opacity: mb.enabled ? 1 : 0.5 }
+            Label { text: mb.detail; opacity: 0.7; font.pixelSize: 12 }
         }
     }
 }
