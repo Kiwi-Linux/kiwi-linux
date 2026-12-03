@@ -1,0 +1,32 @@
+#!/bin/sh
+# Offline package pool for the installer (runs in binary/, chroot is ../chroot).
+# The boot loader packages conflict with each other, so they cannot all be in
+# the live system: download each one, plus whatever the live system lacks for
+# it, and index them as an apt repository at /dists/kiwi-pool, /pool.
+set -e
+SUITE="${KIWI_BRANCH:-testing}"
+MIRROR=http://deb.debian.org/debian
+TMP=$(mktemp -d)
+mkdir -p "$TMP/lists/partial" "$TMP/archives/partial" pool/main dists/kiwi-pool/main/binary-amd64
+echo "deb $MIRROR $SUITE main" > "$TMP/sources.list"
+APT="apt-get -q -o Dir::Etc::sourcelist=$TMP/sources.list -o Dir::Etc::sourceparts=- \
+  -o Dir::State::lists=$TMP/lists -o Dir::Cache::archives=$TMP/archives \
+  -o Dir::State::status=$(realpath ../chroot/var/lib/dpkg/status) -o APT::Architecture=amd64 \
+  -o Debug::NoLocking=1 -o APT::Sandbox::User=root"
+$APT update
+for p in grub-pc grub-efi-amd64 systemd-boot; do
+    $APT -y --download-only --no-install-recommends install "$p"
+done
+for f in "$TMP"/archives/*.deb; do
+    # Debian pool names carry no epoch (apt would URL-decode "%3a")
+    mv "$f" "pool/main/$(basename "$f" | sed 's/_[0-9]*%3a/_/')"
+done
+(
+  cd .
+  apt-ftparchive packages pool/main > dists/kiwi-pool/main/binary-amd64/Packages
+  gzip -9kf dists/kiwi-pool/main/binary-amd64/Packages
+  apt-ftparchive -o APT::FTPArchive::Release::Suite=kiwi-pool -o APT::FTPArchive::Release::Codename=kiwi-pool \
+      -o APT::FTPArchive::Release::Components=main -o APT::FTPArchive::Release::Architectures=amd64 \
+      release dists/kiwi-pool > dists/kiwi-pool/Release
+)
+echo "kiwi-pool: $(ls pool/main | wc -l) packages"

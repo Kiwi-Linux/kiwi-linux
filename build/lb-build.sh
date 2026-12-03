@@ -13,7 +13,7 @@ if [ -d config ]; then lb clean noauto || true; fi
 rm -rf config auto
 rsync -a /kiwi/config/ "$WORK/config/"
 mv config/auto ./auto
-sed -i "s/\${KIWI_BRANCH:-testing}/$BRANCH/" config/hooks/normal/*.hook.chroot
+sed -i "s/\${KIWI_BRANCH:-testing}/$BRANCH/" config/hooks/normal/*.hook.chroot config/hooks/normal/*.hook.binary
 if [ "${KIWI_KERNEL:-cachyos}" = debian ]; then
     sed -i 's/^linux-headers-cachyos-bore$/linux-headers-amd64/' config/package-lists/kiwi-local.list.chroot
 fi
