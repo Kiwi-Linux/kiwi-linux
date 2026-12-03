@@ -2,6 +2,7 @@
 import glob
 import os
 import re
+import shutil
 import subprocess
 
 from . import disk as disklib
@@ -76,11 +77,23 @@ class Chroot:
         self._bind("tmpfs", "run", "-t", "tmpfs")
         if self.medium:
             self._bind(self.medium, "run/kiwi-medium", "--bind")
+        # Name resolution for apt's network fallback: use the live system's
+        # resolv.conf for the duration of the install, then put the original back.
+        self.resolv = os.path.join(self.target, "etc/resolv.conf")
+        self.resolv_backup = self.resolv + ".kiwi-install"
+        if os.path.exists("/etc/resolv.conf"):
+            if os.path.lexists(self.resolv):
+                os.rename(self.resolv, self.resolv_backup)
+            shutil.copyfile("/etc/resolv.conf", self.resolv)
         return self
 
     def __exit__(self, *exc):
         for m in reversed(self.mounted):
             run(["umount", "-l", m], check=False, quiet=True)
+        if os.path.lexists(self.resolv_backup):
+            if os.path.lexists(self.resolv):
+                os.remove(self.resolv)
+            os.rename(self.resolv_backup, self.resolv)
 
 
 # --- configuration ----------------------------------------------------------------
@@ -285,7 +298,8 @@ def _disk_by_id(dev):
 
 def install_systemd_boot(cfg, layout, target):
     write_file(os.path.join(target, "etc/kernel/cmdline"), kernel_cmdline(layout) + "\n")
-    install_from_pool(target, ["systemd-boot", "systemd-boot-efi"])
+    # systemd-boot pulls in the signed or unsigned EFI binaries, whichever the pool has
+    install_from_pool(target, ["systemd-boot"])
     args = ["bootctl", "install", "--esp-path=/boot/efi"]
     if not cfg["disk"].get("efi_nvram", True):
         args.append("--no-variables")

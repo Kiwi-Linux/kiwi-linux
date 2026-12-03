@@ -46,9 +46,20 @@ def _parts_of(disk):
     while todo:
         k = todo.pop()
         todo.extend(k.get("children") or [])
-        if k["type"] == "part" and k.get("partn"):
-            found[int(k["partn"])] = k["path"]
+        if k["type"] == "part":
+            n = k.get("partn") or _sysfs_partn(k["path"])
+            if n:
+                found[int(n)] = k["path"]
     return found
+
+
+def _sysfs_partn(path):
+    """Partition number from sysfs (lsblk leaves PARTN empty without udev)."""
+    try:
+        with open(f"/sys/class/block/{os.path.basename(path)}/partition") as f:
+            return int(f.read().strip())
+    except (OSError, ValueError):
+        return None
 
 
 def _reread(disk):
@@ -64,14 +75,24 @@ def _wait_for(path, timeout=10):
         settle()
 
 
+def _await_new_partition(disk, before, timeout=10):
+    """Re-read the partition table until a partition not in `before` shows up."""
+    end = time.time() + timeout
+    while True:
+        _reread(disk)
+        new = set(_parts_of(disk)) - before
+        if new:
+            return new
+        if time.time() > end:
+            raise InstallError("the new partition did not appear")
+        time.sleep(0.5)
+
+
 def _new_gpt_partition(disk, start, end, typecode, name):
     """Create a GPT partition in [start, end] (sgdisk syntax), return its path."""
     before = set(_parts_of(disk))
     run(["sgdisk", "-n", f"0:{start}:{end}", "-t", f"0:{typecode}", "-c", f"0:{name}", disk])
-    _reread(disk)
-    new = set(_parts_of(disk)) - before
-    if not new:
-        raise InstallError("the new partition did not appear")
+    new = _await_new_partition(disk, before)
     path = _parts_of(disk)[new.pop()]
     _wait_for(path)
     return path
@@ -81,10 +102,7 @@ def _new_mbr_partition(disk, start_mib, size_mib, ptype="83"):
     before = set(_parts_of(disk))
     size = f"{size_mib}MiB" if size_mib else ""
     run(["sfdisk", "--append", "--no-reread", disk], input=f"{start_mib}MiB,{size},{ptype}\n")
-    _reread(disk)
-    new = set(_parts_of(disk)) - before
-    if not new:
-        raise InstallError("the new partition did not appear")
+    new = _await_new_partition(disk, before)
     path = _parts_of(disk)[new.pop()]
     _wait_for(path)
     return path
@@ -226,7 +244,7 @@ def partition_alongside(cfg, layout):
             run(["umount", mnt], check=False)
     else:
         raise InstallError(f"shrinking {fs or 'this'} partitions is not supported")
-    num = output(["lsblk", "-no", "PARTN", part]).strip()
+    num = str(_sysfs_partn(part) or output(["lsblk", "-no", "PARTN", part]).strip())
     # Shrink the partition itself (sfdisk keeps the start, type and GUID).
     run(["sfdisk", "--no-reread", "-N", num, disk], input=f",{new_mib}MiB\n")
     _reread(disk)

@@ -32,7 +32,7 @@ cat > "$(dirname "$DISK")/install.json" <<JSON
   "medium": "/run/kiwi-medium"
 }
 JSON
-docker run --rm --privileged -v /dev:/dev -v /run/udev:/run/udev:ro \
+docker run --rm --privileged -v /dev:/dev \
     -v "$ROOT/out:/out:z" -v "$(dirname "$ISO"):/iso:ro,z" \
     -e ISO="/iso/$(basename "$ISO")" -e DISK="/out/test/$(basename "$DISK")" \
     debian:testing bash -c '

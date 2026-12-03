@@ -83,8 +83,10 @@ welcome, Plymouth), wallpapers, SDDM theme, Plymouth theme, Plasma color scheme
    - `kernel/build.sh` builds locally → `out/kernel/`; CI in `Kiwi-Linux/apt` (`apt-repo/` here) every 6 h
    - apt repo: .debs as release assets, signed index deployed to Pages (`https://kiwi-linux.github.io/apt`)
    - Secure Boot: not supported yet (unsigned kernel). Future: MOK-signed kernel + shim.
-4. `kiwi-install-core` + `kiwiinstall` (TUI) — test in a VM
-5. `kinstaller` (GUI)
-6. `kiwi-orchard` (package manager)
-7. `kiwi-welcome`
-8. Apt repo publishing CI, ISO CI, polish, docs
+4. ✅ `kiwi-install-core` + `kiwiinstall` (TUI) — installs tested with `build/test/install-test.sh`
+   (UEFI+Btrfs+GRUB, BIOS+ext4+GRUB, UEFI+LUKS+systemd-boot) and booted in QEMU
+5. ✅ `kinstaller` (GUI)
+6. ✅ `kiwi-orchard` (package manager: `kiwi-orchard` window + `orchard` CLI, AppStream catalog over apt + Flathub)
+7. ✅ `kiwi-welcome`
+8. Apt repo publishing CI ✅, ISO CI ✅ (`.github/workflows/iso.yml`), README ✅;
+   open: ISO hosting (GitHub release assets max 2 GiB), more polish

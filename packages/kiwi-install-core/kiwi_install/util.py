@@ -82,6 +82,9 @@ def run(cmd, check=True, capture=False, input=None, chroot=None, env=None, quiet
     if not quiet:
         REPORTER.log("$ " + " ".join(shlex.quote(str(c)) for c in cmd))
     full_env = dict(os.environ, LC_ALL="C.UTF-8", DEBIAN_FRONTEND="noninteractive")
+    if str(cmd[0]) in ("cryptsetup", "dmsetup") and not udev_running():
+        # device-mapper would wait forever for udev to confirm new devices
+        full_env["DM_DISABLE_UDEV"] = "1"
     if env:
         full_env.update(env)
     try:
@@ -98,6 +101,19 @@ def run(cmd, check=True, capture=False, input=None, chroot=None, env=None, quiet
         tail = (proc.stderr or proc.stdout or "").strip().splitlines()[-5:]
         raise InstallError(f"command failed ({proc.returncode}): {' '.join(map(str, cmd))}\n" + "\n".join(tail))
     return proc
+
+
+def udev_running():
+    """Is a udev daemon running in our PID namespace?"""
+    for pid in os.listdir("/proc"):
+        if pid.isdigit():
+            try:
+                with open(f"/proc/{pid}/comm") as f:
+                    if f.read().strip() in ("systemd-udevd", "udevd"):
+                        return True
+            except OSError:
+                pass
+    return False
 
 
 def output(cmd, **kw):
