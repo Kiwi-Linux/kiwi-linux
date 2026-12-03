@@ -1,0 +1,34 @@
+#!/bin/sh
+# Kiwi Linux image setup (runs inside the chroot during the build).
+set -e
+
+# live-build copies Debian's os-release into /etc at bootstrap (before kiwi-base
+# existed). Point /etc/os-release back at /usr/lib/os-release, which is Kiwi's.
+rm -f /etc/os-release
+ln -s ../usr/lib/os-release /etc/os-release
+
+# Kiwi Welcome replaces KDE's welcome app.
+apt-get purge -y plasma-welcome || true
+
+# Debian sources: Kiwi manages them as deb822 debian.sources.
+kiwi-branch init "${KIWI_BRANCH:-testing}"
+
+# Boot splash
+if command -v plymouth-set-default-theme >/dev/null; then
+    plymouth-set-default-theme kiwi
+fi
+
+# Default graphical boot, services
+systemctl set-default graphical.target
+systemctl enable sddm.service NetworkManager.service || true
+
+# zram swap: half of RAM, zstd
+mkdir -p /etc/systemd/zram-generator.conf.d
+cat > /etc/systemd/zram-generator.conf.d/kiwi.conf <<CONF
+[zram0]
+zram-size = ram / 2
+compression-algorithm = zstd
+CONF
+
+# Rebuild initramfs so the Kiwi splash is included
+update-initramfs -u -k all

@@ -1,0 +1,32 @@
+#!/bin/bash
+# Runs INSIDE the build container. Build tree lives in /build (a Docker volume,
+# so device nodes work and the package cache survives between builds).
+set -euo pipefail
+BRANCH=${KIWI_BRANCH:-testing}
+STAMP=$(date -u +%Y%m%d)
+WORK=/build/work
+
+mkdir -p "$WORK"
+cd "$WORK"
+# Fresh config every time; keep cache/ between builds.
+if [ -d config ]; then lb clean noauto || true; fi
+rm -rf config auto
+rsync -a /kiwi/config/ "$WORK/config/"
+mv config/auto ./auto
+sed -i "s/\${KIWI_BRANCH:-testing}/$BRANCH/" config/hooks/normal/*.hook.chroot
+
+# Local Kiwi packages
+mkdir -p config/packages.chroot
+cp /kiwi/debs/*.deb config/packages.chroot/
+
+KIWI_BRANCH=$BRANCH lb config
+lb build
+
+iso=$(ls -1 "$WORK"/*.iso | head -1)
+name=kiwi-linux-$BRANCH-$STAMP-amd64.iso
+mkdir -p /out/iso
+cp "$iso" "/out/iso/$name"
+(cd /out/iso && sha256sum "$name" > "$name.sha256")
+cp build.log "/out/iso/$name.log"
+chown -R "${HOST_UID:-0}:${HOST_GID:-0}" /out/iso
+echo "ISO: out/iso/$name"

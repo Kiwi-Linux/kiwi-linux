@@ -1,0 +1,18 @@
+#!/bin/sh
+set -e
+# Borrow the spinner theme's animation frames and prompt images for the Kiwi splash.
+link_spinner() {
+    src=/usr/share/plymouth/themes/spinner
+    dst=/usr/share/plymouth/themes/kiwi
+    [ -d "$src" ] || return 0
+    for f in "$src"/*.png; do
+        b=$(basename "$f")
+        [ "$b" = watermark.png ] && continue
+        [ -e "$dst/$b" ] && [ ! -L "$dst/$b" ] && continue
+        ln -sf "$f" "$dst/$b"
+    done
+}
+case "$1" in
+    configure|triggered) link_spinner ;;
+esac
+#DEBHELPER#

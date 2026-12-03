@@ -49,6 +49,8 @@ install: all
 	install -d $(SHARE)/plasma/look-and-feel/$(LNF)/contents/previews
 	install -m644 lookandfeel/metadata.json $(SHARE)/plasma/look-and-feel/$(LNF)/metadata.json
 	install -m644 lookandfeel/contents/defaults $(SHARE)/plasma/look-and-feel/$(LNF)/contents/defaults
+	install -d $(SHARE)/plasma/look-and-feel/$(LNF)/contents/layouts
+	install -m644 lookandfeel/contents/layouts/org.kde.plasma.desktop-layout.js $(SHARE)/plasma/look-and-feel/$(LNF)/contents/layouts/
 	install -m644 $(BUILD)/wallpaper-preview.png $(SHARE)/plasma/look-and-feel/$(LNF)/contents/previews/preview.png
 	install -m644 $(BUILD)/wallpaper-preview.png $(SHARE)/plasma/look-and-feel/$(LNF)/contents/previews/fullscreenpreview.jpg
 	# System-wide Plasma defaults
@@ -66,3 +68,14 @@ install-plasma-updates:
 	install -d $(SHARE)/plasma/shells/org.kde.plasma.desktop/contents/updates
 	install -m644 plasma-updates/kiwi-wallpaper.js $(SHARE)/plasma/shells/org.kde.plasma.desktop/contents/updates/kiwi-wallpaper.js
 .PHONY: install-plasma-updates
+
+install: install-boot
+install-boot:
+	# Plymouth (two-step; spinner frames are linked in by postinst)
+	install -d $(SHARE)/plymouth/themes/kiwi
+	install -m644 plymouth/kiwi.plymouth $(SHARE)/plymouth/themes/kiwi/kiwi.plymouth
+	install -m644 $(BUILD)/kiwi-logo-128.png $(SHARE)/plymouth/themes/kiwi/watermark.png
+	# SDDM (Breeze greeter with Kiwi wallpaper)
+	install -Dm644 sddm/theme.conf.user $(SHARE)/sddm/themes/breeze/theme.conf.user
+	install -Dm644 sddm/kiwi.conf $(DESTDIR)/etc/sddm.conf.d/kiwi.conf
+.PHONY: install-boot

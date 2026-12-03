@@ -1,0 +1,98 @@
+# --- Live system
+live-boot
+live-config
+live-config-systemd
+user-setup
+sudo
+
+# --- KDE Plasma 6
+kde-plasma-desktop
+plasma-workspace
+sddm
+sddm-theme-breeze
+plasma-nm
+plasma-pa
+bluedevil
+powerdevil
+kscreen
+kinfocenter
+systemsettings
+kde-config-sddm
+plasma-systemmonitor
+xdg-desktop-portal-kde
+breeze-gtk-theme
+kde-config-gtk-style
+
+# --- Core apps
+konsole
+dolphin
+kate
+ark
+okular
+gwenview
+kde-spectacle
+kcalc
+partitionmanager
+firefox-esr
+
+# --- Audio, network, hardware
+pipewire-audio
+wireplumber
+network-manager
+bluez
+cups
+print-manager
+power-profiles-daemon
+systemd-zram-generator
+fwupd
+
+# --- Firmware and microcode
+firmware-linux
+firmware-linux-nonfree
+firmware-misc-nonfree
+firmware-iwlwifi
+firmware-realtek
+firmware-atheros
+firmware-brcm80211
+firmware-amd-graphics
+firmware-sof-signed
+intel-microcode
+amd64-microcode
+
+# --- Boot (both GRUB flavours' binaries, so the installer can set up BIOS or UEFI offline)
+plymouth
+plymouth-themes
+grub2-common
+grub-pc-bin
+grub-efi-amd64-bin
+grub-efi-amd64-signed
+shim-signed
+efibootmgr
+
+# --- Filesystems, snapshots
+btrfs-progs
+snapper
+dosfstools
+exfatprogs
+ntfs-3g
+
+# --- Flatpak
+flatpak
+kde-config-flatpak
+
+# --- Fonts and locales
+fonts-noto
+fonts-noto-color-emoji
+fonts-noto-cjk
+locales
+console-setup
+keyboard-configuration
+
+# --- Tools
+curl
+wget
+git
+nano
+htop
+bash-completion
+command-not-found

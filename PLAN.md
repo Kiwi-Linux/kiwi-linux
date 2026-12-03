@@ -76,7 +76,9 @@ welcome, Plymouth), wallpapers, SDDM theme, Plymouth theme, Plasma color scheme
 ## Build steps (order of work)
 
 1. ✅ Repo skeleton + artwork (logo, mascot, colours) + `kiwi-base` + website
-2. ISO build pipeline (Docker + live-build) producing a bootable Plasma live ISO with Kiwi branding
+2. ✅ ISO build pipeline (Docker + live-build) producing a bootable Plasma live ISO with Kiwi branding
+   - `build/build.sh [--branch stable|testing|sid] [--no-packages] [--clean]` → `out/iso/`
+   - `build/test-vm.sh [--bios] [--disk 40G] [--headless DIR]` boots it in QEMU/KVM
 3. Kernel: `linux-cachyos` .deb build script + CI workflow + `kiwi-kernel-update`
 4. `kiwi-install-core` + `kiwiinstall` (TUI) — test in a VM
 5. `kinstaller` (GUI)

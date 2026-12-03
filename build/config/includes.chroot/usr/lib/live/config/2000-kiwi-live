@@ -1,0 +1,40 @@
+#!/bin/sh
+# live-config component (live session only): autologin the live user into
+# Plasma on Wayland. Runs after live-config's 0085-sddm, which only knows X11.
+. /usr/lib/live/config.sh
+
+for _PARAMETER in ${LIVE_CONFIG_CMDLINE}; do
+    case "${_PARAMETER}" in
+        live-config.noautologin|noautologin|live-config.nox11autologin|nox11autologin) exit 0 ;;
+        live-config.username=*|username=*) LIVE_USERNAME="${_PARAMETER#*username=}" ;;
+    esac
+done
+
+[ -n "${LIVE_USERNAME}" ] || exit 0
+pkg_is_installed sddm || exit 0
+component_was_executed kiwi-live && exit 0
+echo -n " kiwi-live"
+
+cat > /etc/sddm.conf <<CONF
+[Autologin]
+User=${LIVE_USERNAME}
+Session=plasma.desktop
+Relogin=false
+CONF
+
+# No screen locking or first-run nags in the live session
+install -d -o "${LIVE_USERNAME}" -g "${LIVE_USERNAME}" /home/${LIVE_USERNAME}/.config
+cat > /home/${LIVE_USERNAME}/.config/kscreenlockerrc <<CONF
+[Daemon]
+Autolock=false
+LockOnResume=false
+CONF
+chown "${LIVE_USERNAME}:${LIVE_USERNAME}" /home/${LIVE_USERNAME}/.config/kscreenlockerrc
+
+# live-build writes a classic sources.list after our build hooks; go back to
+# Kiwi's managed debian.sources so apt has no duplicate entries.
+if command -v kiwi-branch >/dev/null 2>&1; then
+    kiwi-branch init >/dev/null 2>&1 || true
+fi
+
+touch /var/lib/live/config/kiwi-live

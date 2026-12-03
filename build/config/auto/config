@@ -1,0 +1,43 @@
+#!/bin/sh
+# live-build configuration for the Kiwi Linux live ISO.
+set -e
+
+# Build from Debian over plain HTTP (apt verifies signatures); the image ships HTTPS sources.
+MIRROR=http://deb.debian.org/debian
+MIRROR_SEC=http://security.debian.org/debian-security
+
+lb config noauto \
+    --mode debian \
+    --distribution "${KIWI_BRANCH:-testing}" \
+    --architectures amd64 \
+    --archive-areas "main contrib non-free non-free-firmware" \
+    --mirror-bootstrap "$MIRROR" \
+    --mirror-chroot "$MIRROR" \
+    --mirror-chroot-security "$MIRROR_SEC" \
+    --mirror-binary https://deb.debian.org/debian \
+    --mirror-binary-security https://security.debian.org/debian-security \
+    --security true \
+    --updates true \
+    --backports false \
+    --apt-recommends true \
+    --apt-source-archives false \
+    --firmware-chroot true \
+    --firmware-binary true \
+    --linux-flavours amd64 \
+    --binary-images iso-hybrid \
+    --bootloaders "grub-pc grub-efi" \
+    --uefi-secure-boot auto \
+    --debian-installer none \
+    --memtest none \
+    --chroot-squashfs-compression-type zstd \
+    --chroot-squashfs-compression-level 15 \
+    --checksums sha256 \
+    --cache-packages true \
+    --image-name kiwi-linux \
+    --iso-application "Kiwi Linux" \
+    --iso-publisher "Kiwi Linux; https://kiwi-linux.github.io" \
+    --iso-preparer "live-build" \
+    --iso-volume "KIWI_LINUX" \
+    --hdd-label "KIWI_LINUX" \
+    --bootappend-live "boot=live components quiet splash username=kiwi hostname=kiwi locales=en_US.UTF-8 keyboard-layouts=us" \
+    "${@}"
