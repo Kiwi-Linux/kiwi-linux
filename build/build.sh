@@ -36,7 +36,8 @@ if [[ $KERNEL == cachyos ]]; then
         mkdir -p "$ROOT/out/kernel"
         gh release download "$tag" --repo Kiwi-Linux/apt -p '*.deb' -D "$ROOT/out/kernel" --clobber
     fi
-    cp "$ROOT"/out/kernel/*.deb "$STAGE"/
+    # live-build installs every .deb it is given: only the image, not the headers
+    cp "$ROOT"/out/kernel/linux-image-*.deb "$STAGE"/
 fi
 
 docker build -q -t kiwi-livebuild "$ROOT/build" >/dev/null

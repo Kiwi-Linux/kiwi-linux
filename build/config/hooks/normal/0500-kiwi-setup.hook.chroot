@@ -12,6 +12,11 @@ for p in plasma-welcome plasma-discover plasma-discover-backend-flatpak plasma-d
          plasma-discover-backend-snap; do
     if dpkg -s "$p" >/dev/null 2>&1; then apt-get purge -y "$p"; fi
 done
+# plasma-desktop recommends all of Noto (~700 MB). Keep the core, UI, mono, emoji
+# and CJK fonts; the rest can be installed later.
+for p in fonts-noto fonts-noto-extra fonts-noto-ui-extra fonts-noto-cjk-extra fonts-noto-unhinted; do
+    if dpkg -s "$p" >/dev/null 2>&1; then apt-get purge -y "$p"; fi
+done
 apt-get autoremove -y --purge || true
 
 # Debian sources: Kiwi manages them as deb822 debian.sources.

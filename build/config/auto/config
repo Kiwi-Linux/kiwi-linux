@@ -28,8 +28,8 @@ lb config noauto \
     --backports false \
     --apt-recommends true \
     --apt-source-archives false \
-    --firmware-chroot true \
-    --firmware-binary true \
+    --firmware-chroot false \
+    --firmware-binary false \
     --binary-images iso-hybrid \
     --bootloaders "grub-pc grub-efi" \
     --debian-installer none \
