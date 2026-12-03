@@ -133,7 +133,7 @@ cp linux-image-"$KREL"_"$DEBVER"_amd64.deb linux-headers-"$KREL"_"$DEBVER"_amd64
 # linux-libc-dev and -dbg are deliberately NOT published (Debian's libc headers stay).
 
 log "Building metapackages"
-meta() { # name, depends, description
+meta() { # name, depends, description, [provides]
     local d; d=$(mktemp -d)
     mkdir -p "$d/DEBIAN" "$d/usr/share/doc/$1"
     cat > "$d/DEBIAN/control" <<EOF
@@ -143,7 +143,8 @@ Architecture: amd64
 Maintainer: Kiwi Linux Team <team@kiwi-linux.github.io>
 Section: kernel
 Priority: optional
-Depends: $2
+Depends: $2${4:+
+Provides: $4}
 Homepage: https://kiwi-linux.github.io
 Description: $3
  Metapackage that always depends on the newest CachyOS BORE kernel built
@@ -155,7 +156,10 @@ EOF
 }
 meta linux-image-$FLAVOUR   "linux-image-$KREL (= $DEBVER), initramfs-tools | linux-initramfs-tool, kmod" \
     "CachyOS BORE kernel image (latest)"
-meta linux-headers-$FLAVOUR "linux-headers-$KREL (= $DEBVER)" "CachyOS BORE kernel headers (latest)"
+# Provides lets DKMS drivers (NVIDIA, Broadcom) see that headers are installed,
+# instead of pulling in Debian's linux-headers-amd64.
+meta linux-headers-$FLAVOUR "linux-headers-$KREL (= $DEBVER)" "CachyOS BORE kernel headers (latest)" \
+    "linux-headers-generic, linux-headers"
 meta linux-cachyos "linux-image-$FLAVOUR (= $DEBVER), linux-headers-$FLAVOUR (= $DEBVER)" \
     "CachyOS BORE kernel with headers (latest)"
 

@@ -1,7 +1,11 @@
 """Find hardware that benefits from extra Debian packages (drivers, firmware, microcode)."""
 import re
 import shlex
+import os
 import subprocess
+
+# DKMS drivers are compiled against the running kernel's headers
+HEADERS = "linux-headers-cachyos-bore" if "cachyos" in os.uname().release else "linux-headers-amd64"
 
 
 def pci_devices():
@@ -57,7 +61,7 @@ def detect():
                 "id": "nvidia", "title": "NVIDIA graphics driver",
                 "detail": f"For {g['name']}. NVIDIA's own driver from Debian, built for your kernel. "
                           "Needed for good 3D performance, CUDA and most games.",
-                "packages": ["nvidia-driver", "firmware-misc-nonfree", "nvidia-vulkan-icd"],
+                "packages": [HEADERS, "nvidia-driver", "firmware-misc-nonfree", "nvidia-vulkan-icd"],
                 "recommended": True})
         elif g["vendor"] == "1002" and not any(i["id"] == "amd" for i in items):
             items.append({
@@ -77,7 +81,7 @@ def detect():
             items.append({
                 "id": "broadcom", "title": "Broadcom Wi-Fi driver",
                 "detail": f"For {d['name']}. Only needed if Wi-Fi does not work yet.",
-                "packages": ["broadcom-sta-dkms"], "recommended": False})
+                "packages": [HEADERS, "broadcom-sta-dkms"], "recommended": False})
             break
 
     vendor = cpu_vendor()

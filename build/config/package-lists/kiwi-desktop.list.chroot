@@ -91,7 +91,9 @@ flatpak
 kde-config-flatpak
 
 # --- Fonts and locales
-fonts-noto
+fonts-noto-core
+fonts-noto-ui-core
+fonts-noto-mono
 fonts-noto-color-emoji
 fonts-noto-cjk
 locales
