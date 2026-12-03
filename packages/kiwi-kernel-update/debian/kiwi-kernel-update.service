@@ -1,0 +1,13 @@
+[Unit]
+Description=Kiwi Linux: update the CachyOS kernel
+Documentation=man:kiwi-kernel-update(8)
+Wants=network-online.target
+After=network-online.target
+ConditionKernelCommandLine=!boot=live
+
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/kiwi-kernel-update run
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=45min

@@ -1,0 +1,101 @@
+#!/bin/bash
+# kiwi-kernel-update — keep the CachyOS BORE kernel up to date.
+#
+#   kiwi-kernel-update status        show state (add --machine for key=value)
+#   kiwi-kernel-update check         is a newer kernel available?
+#   kiwi-kernel-update run           check and install if newer (what the boot timer runs)
+#   kiwi-kernel-update enable        turn automatic updates on   (root)
+#   kiwi-kernel-update disable       turn automatic updates off  (root)
+set -euo pipefail
+
+TIMER=kiwi-kernel-update.timer
+META=(linux-image-cachyos-bore linux-headers-cachyos-bore linux-cachyos)
+KIWI_SOURCES=/etc/apt/sources.list.d/kiwi.sources
+APT_KIWI_ONLY=(-o "Dir::Etc::sourcelist=$KIWI_SOURCES" -o "Dir::Etc::sourceparts=-" -o "APT::Get::List-Cleanup=0")
+
+need_root() { [[ $EUID -eq 0 ]] || { echo "must be run as root" >&2; exit 1; }; }
+installed_ver() { dpkg-query -W -f='${db:Status-Abbrev} ${Version}' "$1" 2>/dev/null | awk '$1=="ii"{print $2}'; }
+candidate_ver() { apt-cache policy "$1" 2>/dev/null | awk '/Candidate:/{print $2}'; }
+enabled() { systemctl is-enabled --quiet "$TIMER" 2>/dev/null; }
+is_live() { grep -qw 'boot=live' /proc/cmdline 2>/dev/null; }
+
+notify_users() { # title, body
+    command -v notify-send >/dev/null || return 0
+    local sid user uid
+    for sid in $(loginctl list-sessions --no-legend 2>/dev/null | awk '{print $1}'); do
+        [[ $(loginctl show-session "$sid" -p Type --value) =~ ^(wayland|x11)$ ]] || continue
+        user=$(loginctl show-session "$sid" -p Name --value)
+        uid=$(id -u "$user")
+        runuser -u "$user" -- env DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$uid/bus" \
+            notify-send -a "Kiwi Linux" -i kiwi-logo "$1" "$2" >/dev/null 2>&1 || true
+    done
+}
+
+refresh() {
+    [[ -f $KIWI_SOURCES ]] || { echo "Kiwi repository not configured ($KIWI_SOURCES)" >&2; return 1; }
+    apt-get -qq "${APT_KIWI_ONLY[@]}" update
+}
+
+cmd_status() {
+    local inst; inst=$(installed_ver linux-image-cachyos-bore)
+    if [[ ${1:-} == --machine ]]; then
+        echo "enabled=$(enabled && echo yes || echo no)"
+        echo "installed=${inst:-none}"
+        echo "running=$(uname -r)"
+    else
+        echo "Automatic kernel updates: $(enabled && echo on || echo off)"
+        echo "Installed CachyOS kernel: ${inst:-not installed}"
+        echo "Running kernel:           $(uname -r)"
+    fi
+}
+
+cmd_check() {
+    need_root
+    refresh
+    local inst cand
+    inst=$(installed_ver linux-image-cachyos-bore); cand=$(candidate_ver linux-image-cachyos-bore)
+    if [[ -z $inst ]]; then echo "CachyOS kernel not installed"; return 0; fi
+    if [[ -n $cand && $cand != "(none)" ]] && dpkg --compare-versions "$cand" gt "$inst"; then
+        echo "update available: $inst -> $cand"
+    else
+        echo "up to date ($inst)"
+    fi
+}
+
+cmd_run() {
+    need_root
+    if is_live; then echo "live session: skipping"; return 0; fi
+    local inst; inst=$(installed_ver linux-image-cachyos-bore)
+    [[ -n $inst ]] || { echo "CachyOS kernel not installed: nothing to do"; return 0; }
+
+    refresh || { echo "could not refresh the Kiwi repository (offline?)"; return 0; }
+    local cand; cand=$(candidate_ver linux-image-cachyos-bore)
+    if [[ -z $cand || $cand == "(none)" ]] || ! dpkg --compare-versions "$cand" gt "$inst"; then
+        echo "up to date ($inst)"; return 0
+    fi
+    echo "updating CachyOS kernel: $inst -> $cand"
+
+    if command -v snapper >/dev/null && snapper -c root get-config >/dev/null 2>&1; then
+        snapper -c root create -c number -d "kiwi-kernel-update: before kernel $cand" || true
+    fi
+
+    local pkgs=() p
+    for p in "${META[@]}"; do [[ -n $(installed_ver "$p") ]] && pkgs+=("$p"); done
+    DEBIAN_FRONTEND=noninteractive apt-get -y "${APT_KIWI_ONLY[@]}" \
+        -o DPkg::Lock::Timeout=600 \
+        -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold \
+        install --only-upgrade "${pkgs[@]}"
+
+    local new; new=$(dpkg-query -W -f='${Depends}' linux-image-cachyos-bore | sed -n 's/.*linux-image-\([^ ]*\) .*/\1/p')
+    echo "installed kernel ${new:-$cand}; previous kernel kept as a fallback"
+    notify_users "Kernel updated" "CachyOS kernel ${new:-$cand} is installed. Restart to start using it."
+}
+
+case "${1:-status}" in
+    status)  cmd_status "${2:-}" ;;
+    check)   cmd_check ;;
+    run)     cmd_run ;;
+    enable)  need_root; systemctl enable --now "$TIMER" >/dev/null 2>&1; echo "Automatic kernel updates: on" ;;
+    disable) need_root; systemctl disable --now "$TIMER" >/dev/null 2>&1; echo "Automatic kernel updates: off" ;;
+    *) sed -n '2,10s/^# \{0,1\}//p' "$0"; exit 2 ;;
+esac

@@ -1,0 +1,9 @@
+[Unit]
+Description=Kiwi Linux: check for a new CachyOS kernel after every boot
+
+[Timer]
+OnBootSec=2min
+RandomizedDelaySec=1min
+
+[Install]
+WantedBy=timers.target

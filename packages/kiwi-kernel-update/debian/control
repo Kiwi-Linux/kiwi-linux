@@ -1,0 +1,19 @@
+Source: kiwi-kernel-update
+Section: admin
+Priority: optional
+Maintainer: Kiwi Linux Team <team@kiwi-linux.github.io>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Homepage: https://kiwi-linux.github.io
+Vcs-Git: https://github.com/Kiwi-Linux/kiwi-linux.git
+Rules-Requires-Root: no
+
+Package: kiwi-kernel-update
+Architecture: all
+Depends: ${misc:Depends}, apt, systemd, kiwi-base
+Recommends: libnotify-bin, snapper, linux-cachyos
+Description: Automatic CachyOS kernel updates for Kiwi Linux
+ Checks the Kiwi repository shortly after every boot and installs a newer
+ CachyOS BORE kernel when one is published, keeping the previous kernel as
+ a fallback. Turn it on or off in Kiwi Welcome or with
+ `kiwi-kernel-update enable|disable`.

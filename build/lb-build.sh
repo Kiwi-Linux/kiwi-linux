@@ -14,12 +14,15 @@ rm -rf config auto
 rsync -a /kiwi/config/ "$WORK/config/"
 mv config/auto ./auto
 sed -i "s/\${KIWI_BRANCH:-testing}/$BRANCH/" config/hooks/normal/*.hook.chroot
+if [ "${KIWI_KERNEL:-cachyos}" = debian ]; then
+    sed -i 's/^linux-headers-cachyos-bore$/linux-headers-amd64/' config/package-lists/kiwi-local.list.chroot
+fi
 
 # Local Kiwi packages
 mkdir -p config/packages.chroot
 cp /kiwi/debs/*.deb config/packages.chroot/
 
-KIWI_BRANCH=$BRANCH lb config
+KIWI_BRANCH=$BRANCH KIWI_KERNEL=${KIWI_KERNEL:-cachyos} lb config
 lb build
 
 iso=$(ls -1 "$WORK"/*.iso | head -1)

@@ -1,0 +1,55 @@
+# Assemble the apt repository from release assets, sign it, deploy to Pages.
+name: Publish apt repository
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository }}
+
+      - name: Download packages
+        run: |
+          mkdir -p pool
+          # Kiwi's own packages
+          if gh release view kiwi-packages >/dev/null 2>&1; then
+            gh release download kiwi-packages -p '*.deb' -D pool/kiwi
+          fi
+          # The two newest kernels (newest + fallback)
+          for tag in $(gh release list --limit 100 --json tagName,createdAt \
+                --jq '[.[] | select(.tagName | startswith("kernel-"))] | sort_by(.createdAt) | reverse | .[:2][].tagName'); do
+            gh release download "$tag" -p '*.deb' -D "pool/$tag"
+          done
+          find pool -name '*.deb' | sort
+
+      - name: Build and sign repository
+        env:
+          APT_SIGNING_KEY: ${{ secrets.APT_SIGNING_KEY }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq apt-utils >/dev/null
+          scripts/make-repo.sh pool site
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - id: deploy
+        uses: actions/deploy-pages@v4

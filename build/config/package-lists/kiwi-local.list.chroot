@@ -1,3 +1,5 @@
 # Kiwi packages (from config/packages.chroot)
 kiwi-base
 kiwi-artwork
+kiwi-kernel-update
+linux-headers-cachyos-bore

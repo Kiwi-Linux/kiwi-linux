@@ -1,0 +1,75 @@
+# Build Kiwi's own packages (packages/*) from the main repository.
+name: Kiwi packages
+on:
+  schedule:
+    - cron: "41 * * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Rebuild even if packages/ did not change"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: packages
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      build: ${{ steps.v.outputs.build }}
+      sha: ${{ steps.v.outputs.sha }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - id: v
+        run: |
+          sha=$(gh api "repos/Kiwi-Linux/kiwi-linux/commits?path=packages&per_page=1" --jq '.[0].sha')
+          echo "sha=$sha" >> $GITHUB_OUTPUT
+          built=$(gh release view kiwi-packages --repo ${{ github.repository }} --json body --jq .body 2>/dev/null | sed -n 's/^Source: //p')
+          if [ "$sha" = "$built" ] && [ "${{ inputs.force }}" != "true" ]; then
+            echo "build=false" >> $GITHUB_OUTPUT; echo "packages at $sha already built"
+          else
+            echo "build=true" >> $GITHUB_OUTPUT; echo "building packages at $sha"
+          fi
+
+  build:
+    needs: check
+    if: needs.check.outputs.build == 'true'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: Kiwi-Linux/kiwi-linux
+          ref: ${{ needs.check.outputs.sha }}
+      - name: Build packages
+        run: |
+          export KIWI_VERSION_SUFFIX=git$(date -u +%Y%m%d%H%M).$(git rev-parse --short HEAD)
+          packages/build.sh
+      - name: Release
+        run: |
+          repo=${{ github.repository }}
+          notes="Kiwi Linux packages.
+          Source: ${{ needs.check.outputs.sha }}"
+          if gh release view kiwi-packages --repo $repo >/dev/null 2>&1; then
+            for a in $(gh release view kiwi-packages --repo $repo --json assets --jq '.assets[].name'); do
+              gh release delete-asset kiwi-packages "$a" --repo $repo --yes
+            done
+            gh release edit kiwi-packages --repo $repo --notes "$notes"
+          else
+            gh release create kiwi-packages --repo $repo --title "Kiwi packages" --notes "$notes"
+          fi
+          gh release upload kiwi-packages out/debs/*.deb --repo $repo --clobber
+
+  publish:
+    needs: build
+    uses: ./.github/workflows/publish.yml
+    secrets: inherit

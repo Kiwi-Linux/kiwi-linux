@@ -6,6 +6,13 @@ set -e
 MIRROR=http://deb.debian.org/debian
 MIRROR_SEC=http://security.debian.org/debian-security
 
+# Kernel: CachyOS BORE (Kiwi packages, unsigned: no Secure Boot) or Debian's
+if [ "${KIWI_KERNEL:-cachyos}" = cachyos ]; then
+    KERNEL_OPTS="--linux-packages linux-image --linux-flavours cachyos-bore --uefi-secure-boot disable"
+else
+    KERNEL_OPTS="--linux-packages linux-image --linux-flavours amd64 --uefi-secure-boot auto"
+fi
+
 lb config noauto \
     --mode debian \
     --distribution "${KIWI_BRANCH:-testing}" \
@@ -23,10 +30,8 @@ lb config noauto \
     --apt-source-archives false \
     --firmware-chroot true \
     --firmware-binary true \
-    --linux-flavours amd64 \
     --binary-images iso-hybrid \
     --bootloaders "grub-pc grub-efi" \
-    --uefi-secure-boot auto \
     --debian-installer none \
     --memtest none \
     --chroot-squashfs-compression-type zstd \
@@ -40,4 +45,5 @@ lb config noauto \
     --iso-volume "KIWI_LINUX" \
     --hdd-label "KIWI_LINUX" \
     --bootappend-live "boot=live components quiet splash username=kiwi hostname=kiwi locales=en_US.UTF-8 keyboard-layouts=us" \
+    $KERNEL_OPTS \
     "${@}"
