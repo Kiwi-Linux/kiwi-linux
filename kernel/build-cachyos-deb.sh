@@ -153,7 +153,8 @@ EOF
     dpkg-deb -Zxz --root-owner-group --build "$d" "$OUT/${1}_${DEBVER}_amd64.deb" >/dev/null
     rm -rf "$d"
 }
-meta linux-image-$FLAVOUR   "linux-image-$KREL (= $DEBVER)"   "CachyOS BORE kernel image (latest)"
+meta linux-image-$FLAVOUR   "linux-image-$KREL (= $DEBVER), initramfs-tools | linux-initramfs-tool, kmod" \
+    "CachyOS BORE kernel image (latest)"
 meta linux-headers-$FLAVOUR "linux-headers-$KREL (= $DEBVER)" "CachyOS BORE kernel headers (latest)"
 meta linux-cachyos "linux-image-$FLAVOUR (= $DEBVER), linux-headers-$FLAVOUR (= $DEBVER)" \
     "CachyOS BORE kernel with headers (latest)"

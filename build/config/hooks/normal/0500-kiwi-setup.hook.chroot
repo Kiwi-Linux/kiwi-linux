@@ -30,5 +30,15 @@ zram-size = ram / 2
 compression-algorithm = zstd
 CONF
 
-# Rebuild initramfs so the Kiwi splash is included
-update-initramfs -u -k all
+# Initramfs for every installed kernel. Kernels built with bindeb-pkg can be
+# installed before initramfs-tools, so create missing ones (not just update),
+# which also picks up the Kiwi splash.
+for kdir in /lib/modules/*; do
+    v=$(basename "$kdir")
+    [ -e "/boot/vmlinuz-$v" ] || continue
+    if [ -e "/boot/initrd.img-$v" ]; then
+        update-initramfs -u -k "$v"
+    else
+        update-initramfs -c -k "$v"
+    fi
+done
