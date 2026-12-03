@@ -126,7 +126,7 @@
           <li><span>Processor</span><span>64-bit x86 (x86-64)</span></li>
           <li><span>Memory</span><span>4 GB, 8 GB recommended</span></li>
           <li><span>Storage</span><span>32 GB, 64 GB recommended</span></li>
-          <li><span>Firmware</span><span>UEFI or legacy BIOS</span></li>
+          <li><span>Firmware</span><span>UEFI (Secure Boot off) or legacy BIOS</span></li>
           <li><span>Install media</span><span>USB stick, 4 GB or larger</span></li>
         </ul>
       </div>
@@ -167,6 +167,10 @@
       <details>
         <summary>Do NVIDIA drivers work with the CachyOS kernel?</summary>
         <p>Yes. Kiwi builds the CachyOS kernel with Debian's own compiler and ships matching headers, so DKMS drivers such as NVIDIA's build as usual. Kiwi Welcome can install them for you.</p>
+      </details>
+      <details>
+        <summary>Does Kiwi Linux work with Secure Boot?</summary>
+        <p>Not yet. The CachyOS kernel is not signed for Secure Boot, so turn Secure Boot off in your firmware settings before you boot Kiwi Linux.</p>
       </details>
       <details>
         <summary>Can I turn off automatic kernel updates?</summary>
