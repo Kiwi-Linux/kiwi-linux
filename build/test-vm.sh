@@ -5,33 +5,42 @@
 #
 #   --bios          legacy BIOS instead of UEFI (OVMF)
 #   --disk SIZE     attach a blank virtio disk (e.g. 40G), kept in out/vm/
+#   --disk-image F  boot an installed raw disk image instead of the ISO
+#                   (fresh UEFI variables, so it must boot via the fallback path)
 #   --headless DIR  no window; serial log + a screenshot every 15 s into DIR
 #                   (stops after $KIWI_VM_TIMEOUT seconds, default 300)
 #
 # ISO defaults to the newest out/iso/*.iso.
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
-UEFI=1; DISK=""; HEADLESS=""; ISO=""
+UEFI=1; DISK=""; HEADLESS=""; ISO=""; IMAGE=""
 while (($#)); do
     case "$1" in
         --bios) UEFI=0;;
         --disk) DISK=$2; shift;;
+        --disk-image) IMAGE=$2; shift;;
         --headless) HEADLESS=$2; shift;;
         *) ISO=$1;;
     esac; shift
 done
-[[ -n $ISO ]] || ISO=$(ls -1t "$ROOT"/out/iso/*.iso | head -1)
-[[ -f $ISO ]] || { echo "no ISO found" >&2; exit 1; }
+if [[ -z $IMAGE ]]; then
+    [[ -n $ISO ]] || ISO=$(ls -1t "$ROOT"/out/iso/*.iso | head -1)
+    [[ -f $ISO ]] || { echo "no ISO found" >&2; exit 1; }
+fi
 
 VMDIR=$ROOT/out/vm; mkdir -p "$VMDIR"
 args=(-enable-kvm -machine q35 -cpu host -smp 4 -m 6144
       -device virtio-vga -device virtio-net-pci,netdev=n0 -netdev user,id=n0
-      -device qemu-xhci -device usb-tablet
-      -cdrom "$ISO" -boot order=dc)
+      -device qemu-xhci -device usb-tablet)
+if [[ -n $IMAGE ]]; then
+    args+=(-drive "file=$IMAGE,if=virtio,format=raw" -boot order=c)
+else
+    args+=(-cdrom "$ISO" -boot order=dc)
+fi
 
 if ((UEFI)); then
     OVMF=/usr/share/edk2/ovmf
-    [[ -f $VMDIR/OVMF_VARS.fd ]] || cp "$OVMF/OVMF_VARS.fd" "$VMDIR/OVMF_VARS.fd"
+    if [[ -n $IMAGE || ! -f $VMDIR/OVMF_VARS.fd ]]; then cp "$OVMF/OVMF_VARS.fd" "$VMDIR/OVMF_VARS.fd"; fi
     args+=(-drive if=pflash,format=raw,readonly=on,file=$OVMF/OVMF_CODE.fd
            -drive if=pflash,format=raw,file=$VMDIR/OVMF_VARS.fd)
 fi

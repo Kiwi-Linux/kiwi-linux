@@ -23,6 +23,7 @@ Example:
   "root_password": "",                      # empty: root account locked (use sudo)
   "branch": "testing",                      # stable | testing | sid
   "kernel_updates": true,
+  "os_prober": true,                        # list other systems in the GRUB menu
   "source": "auto",                         # squashfs to install, auto = live medium
   "medium": "auto"                          # live medium (offline package pool)
 }
@@ -55,6 +56,7 @@ DEFAULTS = {
     "root_password": "",
     "branch": "testing",
     "kernel_updates": True,
+    "os_prober": True,
     "source": "auto",
     "medium": "auto",
 }

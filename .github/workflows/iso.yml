@@ -1,0 +1,78 @@
+# Build the Kiwi Linux live ISO: weekly, on demand, and for tags (v*).
+# The ISO is kept as a workflow artifact (GitHub release assets are limited to 2 GiB).
+name: ISO
+
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: Debian branch the ISO follows
+        type: choice
+        options: [testing, stable, sid]
+        default: testing
+  schedule:
+    - cron: "23 3 * * 1"
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: iso-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  iso:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      BRANCH: ${{ inputs.branch || 'testing' }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache /usr/local/share/boost
+          sudo docker image prune -af >/dev/null
+          df -h /
+
+      - uses: actions/checkout@v4
+
+      - name: Build Kiwi packages
+        run: packages/build.sh
+
+      - name: Get the newest CachyOS kernel
+        run: |
+          tag=$(gh release list --repo Kiwi-Linux/apt --limit 100 --json tagName,createdAt \
+                --jq '[.[] | select(.tagName | startswith("kernel-"))] | sort_by(.createdAt) | reverse | .[0].tagName')
+          echo "kernel release: $tag"
+          mkdir -p out/kernel
+          gh release download "$tag" --repo Kiwi-Linux/apt -p '*.deb' -D out/kernel
+
+      - name: Build the ISO
+        run: build/build.sh --branch "$BRANCH"
+
+      - name: Check the ISO
+        run: |
+          sudo apt-get install -y -qq xorriso >/dev/null
+          iso=$(ls out/iso/*.iso)
+          ls -la out/iso
+          xorriso -indev "$iso" -find /live -name '*.squashfs' 2>/dev/null | grep -q squashfs
+          xorriso -indev "$iso" -find /dists/kiwi-pool -name Release 2>/dev/null | grep -q Release
+          (cd out/iso && sha256sum -c ./*.sha256)
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kiwi-linux-${{ env.BRANCH }}-iso
+          path: |
+            out/iso/*.iso
+            out/iso/*.sha256
+          compression-level: 0
+          retention-days: 30
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: build-log-${{ env.BRANCH }}
+          path: out/iso/*.log
+          retention-days: 14

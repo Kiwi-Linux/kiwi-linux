@@ -22,6 +22,9 @@ fi
 mkdir -p config/packages.chroot
 cp /kiwi/debs/*.deb config/packages.chroot/
 
+# Keep the log even when the build fails
+trap 'mkdir -p /out/iso; cp build.log "/out/iso/kiwi-linux-$BRANCH-$STAMP-amd64.iso.log" 2>/dev/null; chown -R "${HOST_UID:-0}:${HOST_GID:-0}" /out/iso' EXIT
+
 KIWI_BRANCH=$BRANCH KIWI_KERNEL=${KIWI_KERNEL:-cachyos} lb config
 rm -f "$WORK"/*.iso
 lb build
@@ -31,6 +34,5 @@ name=kiwi-linux-$BRANCH-$STAMP-amd64.iso
 mkdir -p /out/iso
 cp "$iso" "/out/iso/$name"
 (cd /out/iso && sha256sum "$name" > "$name.sha256")
-cp build.log "/out/iso/$name.log"
 chown -R "${HOST_UID:-0}:${HOST_GID:-0}" /out/iso
 echo "ISO: out/iso/$name"

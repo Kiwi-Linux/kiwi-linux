@@ -236,7 +236,7 @@ def kernel_cmdline(layout):
     return " ".join(parts)
 
 
-def configure_grub_defaults(target):
+def configure_grub_defaults(target, os_prober=True):
     path = os.path.join(target, "etc/default/grub")
     text = open(path).read() if os.path.exists(path) else ""
 
@@ -249,13 +249,14 @@ def configure_grub_defaults(target):
     setv("GRUB_DISTRIBUTOR", '"Kiwi Linux"')
     setv("GRUB_TIMEOUT", "3")
     setv("GRUB_CMDLINE_LINUX_DEFAULT", '"quiet splash"')
-    setv("GRUB_DISABLE_OS_PROBER", "false")
+    # os-prober adds other installed systems (Windows, other Linux) to the menu
+    setv("GRUB_DISABLE_OS_PROBER", "false" if os_prober else "true")
     write_file(path, text)
 
 
 def install_grub(cfg, layout, target):
     fw = firmware(cfg)
-    configure_grub_defaults(target)
+    configure_grub_defaults(target, cfg.get("os_prober", True))
     if fw == "uefi":
         install_from_pool(target, ["grub-efi-amd64"])
         args = ["grub-install", "--target=x86_64-efi", "--efi-directory=/boot/efi",
