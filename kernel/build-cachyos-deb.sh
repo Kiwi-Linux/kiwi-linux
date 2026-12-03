@@ -32,7 +32,7 @@ if [[ ${KIWI_INFO_ONLY:-} != 1 ]] || ! command -v curl >/dev/null; then
     apt-get update -qq
     apt-get install -y -qq --no-install-recommends \
         build-essential bc bison flex libssl-dev libelf-dev libdw-dev dwarves cpio kmod \
-        rsync python3 perl zstd xz-utils curl ca-certificates gnupg dpkg-dev fakeroot \
+        rsync python3 perl zstd xz-utils curl ca-certificates gnupg dpkg-dev fakeroot debhelper \
         rustc rust-src bindgen libclang-dev >/dev/null
 fi
 
@@ -123,7 +123,8 @@ log "Building $KREL with $(gcc --version | head -1) on $(nproc) CPUs"
 make -j"$(nproc)" bindeb-pkg \
     KDEB_PKGVERSION="$DEBVER" KDEB_COMPRESS=xz \
     INSTALL_MOD_STRIP=1 \
-    KBUILD_BUILD_HOST=kiwi-linux KBUILD_BUILD_USER=kiwi
+    KBUILD_BUILD_HOST=kiwi-linux KBUILD_BUILD_USER=kiwi \
+    DEBFULLNAME="Kiwi Linux Team" DEBEMAIL=team@kiwi-linux.github.io
 
 cd "$WORK"
 log "Collecting packages"
