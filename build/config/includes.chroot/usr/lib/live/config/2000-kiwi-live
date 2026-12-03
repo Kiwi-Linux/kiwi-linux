@@ -37,6 +37,15 @@ if command -v kiwi-branch >/dev/null 2>&1; then
     kiwi-branch init >/dev/null 2>&1 || true
 fi
 
+# The live user may do anything without a password (Kinstaller, Orchard, Welcome).
+# Written at boot into the live overlay, so installed systems never get it.
+install -d /etc/polkit-1/rules.d
+cat > /etc/polkit-1/rules.d/49-kiwi-live.rules <<RULES
+polkit.addRule(function (action, subject) {
+    if (subject.user == "${LIVE_USERNAME}") return polkit.Result.YES;
+});
+RULES
+
 # "Install Kiwi Linux" on the desktop
 if [ -f /usr/share/applications/org.kiwilinux.kinstaller.desktop ]; then
     install -d -o "${LIVE_USERNAME}" -g "${LIVE_USERNAME}" /home/${LIVE_USERNAME}/Desktop
