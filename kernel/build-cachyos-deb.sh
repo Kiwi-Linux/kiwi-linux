@@ -9,7 +9,7 @@
 #   * packaged with the kernel's bindeb-pkg + metapackages for apt upgrades
 #
 # Usage:  build-cachyos-deb.sh [OUTDIR]
-# Env:    KIWI_REV=1            Debian revision appended to the version
+# Env:    KIWI_REV=N            Debian revision (default: KIWI_REV_DEFAULT below)
 #         KIWI_CACHY_REF=master linux-cachyos git ref to take PKGBUILD/config from
 #         KIWI_SKIP_VERIFY=1    skip the GPG check of the source tarball (local tests only)
 #         KIWI_FAST=1           -O2 instead of -O3 (quicker test builds)
@@ -49,7 +49,10 @@ MAJOR=$(get _major); MINOR=$(get _minor); TAGREL=$(get _tagrel); PKGREL=$(get pk
 PKGVER=$MAJOR.$MINOR
 SRCNAME=cachyos-$PKGVER-$TAGREL
 KREL=$PKGVER-$PKGREL-$FLAVOUR                 # uname -r, e.g. 7.3.7-2-cachyos-bore
-DEBVER=$PKGVER.$PKGREL-${KIWI_REV:-1}         # e.g. 7.3.7.2-1
+# Raise KIWI_REV_DEFAULT when Kiwi changes the build (config etc.) so apt sees an upgrade:
+#   2 = BTF + sched_ext enabled (2026-12-04)
+KIWI_REV_DEFAULT=2
+DEBVER=$PKGVER.$PKGREL-${KIWI_REV:-$KIWI_REV_DEFAULT}   # e.g. 7.3.7.2-2
 echo "upstream: $SRCNAME  kernel release: $KREL  deb version: $DEBVER"
 cat > "$OUT/kernel-info.env" <<EOF
 KERNEL_PKGVER=$PKGVER
