@@ -19,6 +19,7 @@ docker run --rm -v "$ROOT:/src:z" -e PKGS="${pkgs[*]}" -e KIWI_VERSION_SUFFIX="$
         if [ -n "$KIWI_VERSION_SUFFIX" ]; then sed -i "1s/(\([^)]*\))/(\1+$KIWI_VERSION_SUFFIX)/" debian/changelog; fi
         mk-build-deps -i -r -t "apt-get -y -qq --no-install-recommends" debian/control >/dev/null
         dpkg-buildpackage -b -us -uc
+        for d in /work/*.deb; do rm -f /src/out/debs/"$(dpkg-deb -f "$d" Package)"_*.deb; done
         cp /work/*.deb /src/out/debs/
     done
     chown -R $HOST_UID:$HOST_GID /src/out

@@ -1,7 +1,11 @@
 DESTDIR ?=
+# The Kiwi Linux version is kiwi-base's own version (see tools/set-version)
+KIWI_VERSION := $(shell dpkg-parsechangelog -SVersion | sed 's/[+~].*//')
 all:
 install:
-	install -Dm644 files/usr/lib/os-release.kiwi $(DESTDIR)/usr/lib/os-release
+	install -d $(DESTDIR)/usr/lib
+	sed 's/@VERSION@/$(KIWI_VERSION)/g' files/usr/lib/os-release.kiwi > $(DESTDIR)/usr/lib/os-release
+	chmod 644 $(DESTDIR)/usr/lib/os-release
 	install -Dm755 files/usr/sbin/kiwi-branch $(DESTDIR)/usr/sbin/kiwi-branch
 	install -d $(DESTDIR)/usr/share/kiwi/sources
 	install -m644 files/usr/share/kiwi/sources/* $(DESTDIR)/usr/share/kiwi/sources/

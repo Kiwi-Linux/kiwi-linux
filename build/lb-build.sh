@@ -4,6 +4,8 @@
 set -euo pipefail
 BRANCH=${KIWI_BRANCH:-testing}
 STAMP=$(date -u +%Y%m%d)
+# Release builds pass KIWI_ISO_NAME (e.g. kiwi-linux-13.26.12-amd64); snapshots are dated
+NAME=${KIWI_ISO_NAME:-kiwi-linux-$BRANCH-$STAMP-amd64}
 WORK=/build/work
 
 mkdir -p "$WORK"
@@ -20,14 +22,14 @@ mkdir -p config/packages.chroot
 cp /kiwi/debs/*.deb config/packages.chroot/
 
 # Keep the log even when the build fails
-trap 'mkdir -p /out/iso; cp build.log "/out/iso/kiwi-linux-$BRANCH-$STAMP-amd64.iso.log" 2>/dev/null; chown -R "${HOST_UID:-0}:${HOST_GID:-0}" /out/iso' EXIT
+trap 'mkdir -p /out/iso; cp build.log "/out/iso/$NAME.iso.log" 2>/dev/null; chown -R "${HOST_UID:-0}:${HOST_GID:-0}" /out/iso' EXIT
 
 KIWI_BRANCH=$BRANCH KIWI_KERNEL=${KIWI_KERNEL:-cachyos} lb config
 rm -f "$WORK"/*.iso
 lb build
 
 iso=$(ls -1 "$WORK"/*.iso | head -1)
-name=kiwi-linux-$BRANCH-$STAMP-amd64.iso
+name=$NAME.iso
 mkdir -p /out/iso
 cp "$iso" "/out/iso/$name"
 (cd /out/iso && sha256sum "$name" > "$name.sha256")

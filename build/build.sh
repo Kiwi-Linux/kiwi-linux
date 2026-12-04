@@ -1,24 +1,36 @@
 #!/bin/bash
 # Build the Kiwi Linux live ISO.
-#   build/build.sh [--branch stable|testing|sid] [--no-packages] [--debian-kernel] [--clean]
+#   build/build.sh [--branch stable|testing|sid] [--release] [--no-packages] [--debian-kernel] [--clean]
 #
 # Kernel: the CachyOS BORE kernel .debs from out/kernel/ (kernel/build.sh), or,
 # if there are none, the newest kernel-* release of Kiwi-Linux/apt.
 # --debian-kernel uses Debian's stock kernel instead.
 # Output: out/iso/kiwi-linux-<branch>-<date>-amd64.iso (+ .sha256, .log)
+# --release names it after VERSION instead: kiwi-linux-<version>[-<branch>]-amd64.iso
+# (branch only when it is not testing).
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
-BRANCH=testing; PACKAGES=1; CLEAN=0; KERNEL=cachyos
+BRANCH=testing; PACKAGES=1; CLEAN=0; KERNEL=cachyos; RELEASE=0
 while (($#)); do
     case "$1" in
         --branch) BRANCH=$2; shift;;
         --no-packages) PACKAGES=0;;
         --clean) CLEAN=1;;
+        --release) RELEASE=1;;
         --debian-kernel) KERNEL=debian;;
         *) echo "unknown option $1" >&2; exit 2;;
     esac; shift
 done
 case "$BRANCH" in stable|testing|sid) ;; *) echo "bad branch $BRANCH" >&2; exit 2;; esac
+
+VERSION=$(cat "$ROOT/VERSION")
+base=$(sed -n '1s/.*(\([^)]*\)).*/\1/p' "$ROOT/packages/kiwi-base/debian/changelog")
+[[ $base == "$VERSION" ]] || { echo "VERSION ($VERSION) and kiwi-base ($base) differ; use tools/set-version" >&2; exit 1; }
+ISO_NAME=
+if ((RELEASE)); then
+    ISO_NAME=kiwi-linux-$VERSION-amd64
+    [[ $BRANCH == testing ]] || ISO_NAME=kiwi-linux-$VERSION-$BRANCH-amd64
+fi
 
 if ((PACKAGES)); then "$ROOT/packages/build.sh"; fi
 ls "$ROOT"/out/debs/*.deb >/dev/null
@@ -50,5 +62,5 @@ docker run --rm --privileged \
     -v "$ROOT/build/lb-build.sh:/kiwi/lb-build.sh:ro,z" \
     -v "$STAGE:/kiwi/debs:ro,z" \
     -v "$ROOT/out:/out:z" \
-    -e KIWI_BRANCH="$BRANCH" -e KIWI_KERNEL="$KERNEL" -e HOST_UID="$(id -u)" -e HOST_GID="$(id -g)" \
+    -e KIWI_BRANCH="$BRANCH" -e KIWI_KERNEL="$KERNEL" -e KIWI_ISO_NAME="$ISO_NAME" -e HOST_UID="$(id -u)" -e HOST_GID="$(id -g)" \
     kiwi-livebuild /kiwi/lb-build.sh

@@ -1,9 +1,9 @@
-PRETTY_NAME="Kiwi Linux"
+PRETTY_NAME="Kiwi Linux @VERSION@"
 NAME="Kiwi Linux"
 ID=kiwi
 ID_LIKE=debian
-VERSION_ID=rolling
-BUILD_ID=rolling
+VERSION="@VERSION@"
+VERSION_ID="@VERSION@"
 ANSI_COLOR="0;32"
 LOGO=kiwi-logo
 HOME_URL="https://kiwi-linux.github.io/"

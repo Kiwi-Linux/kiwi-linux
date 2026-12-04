@@ -1,7 +1,8 @@
 # Build the Kiwi Linux live ISO: weekly, on demand, and for tags (v*).
 # The ISO is kept as a workflow artifact and, when the SourceForge secrets are set,
 # uploaded to SourceForge (GitHub release assets are limited to 2 GiB):
-#   tags (vX.Y.Z)    -> X.Y.Z/                (becomes the default download)
+#   tags (v13.26.12) -> 13.26.12/             (becomes the default download;
+#                       the tag must match VERSION, see tools/set-version)
 #   weekly/on demand -> weekly/<branch>/      (replaces the previous build)
 # Secrets: SF_USER (SourceForge user name), SF_SSH_KEY (private key whose public
 # half is in the SourceForge account), SF_API_KEY (optional, Release API key used
@@ -58,7 +59,14 @@ jobs:
           gh release download "$tag" --repo Kiwi-Linux/apt -p '*.deb' -D out/kernel
 
       - name: Build the ISO
-        run: build/build.sh --branch "$BRANCH"
+        run: |
+          if [[ $GITHUB_REF == refs/tags/v* ]]; then
+            [[ ${GITHUB_REF_NAME#v} == "$(cat VERSION)" ]] \
+              || { echo "tag $GITHUB_REF_NAME does not match VERSION $(cat VERSION)"; exit 1; }
+            build/build.sh --branch "$BRANCH" --release
+          else
+            build/build.sh --branch "$BRANCH"
+          fi
 
       - name: Check the ISO
         run: |

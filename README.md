@@ -57,6 +57,21 @@ The kernel and package CI live in the apt repository. They rebuild the kernel wh
 tags a new release, rebuild the Kiwi packages when `packages/` changes, and publish to
 <https://kiwi-linux.github.io/apt> (suite `kiwi`, component `main`).
 
+## Versioning
+
+Kiwi Linux versions are `<Debian major>.<YY>.<MM>[.<n>]`: **13.26.12** is the
+December 2026 release on Debian 13, and **13.26.12.1** would be a second update
+in the same month. The version lives in `VERSION` and in `kiwi-base`, which writes
+it into `/usr/lib/os-release` (so installed systems pick up new versions through
+apt). To cut a release:
+
+```
+tools/set-version 13.27.1          # updates VERSION and kiwi-base's changelog
+git commit -am "Kiwi Linux 13.27.1" && git tag v13.27.1 && git push --follow-tags
+```
+
+The tag builds `kiwi-linux-13.27.1-amd64.iso` and uploads it to SourceForge.
+
 ## Installing unattended
 
 ```sh
