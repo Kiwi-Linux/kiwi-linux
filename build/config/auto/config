@@ -28,7 +28,7 @@ lb config noauto \
     --backports false \
     --apt-recommends true \
     --apt-source-archives false \
-    --firmware-chroot false \
+    --firmware-chroot true \
     --firmware-binary false \
     --binary-images iso-hybrid \
     --bootloaders "grub-pc grub-efi" \
