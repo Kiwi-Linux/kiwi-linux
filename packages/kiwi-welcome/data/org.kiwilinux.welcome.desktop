@@ -6,5 +6,5 @@ Comment=Pick apps, install drivers, choose the Debian branch and kernel updates
 Exec=kiwi-welcome
 Icon=kiwi-mascot
 Terminal=false
-Categories=System;Settings;
+Categories=System;Qt;KDE;
 Keywords=welcome;setup;drivers;nvidia;branch;stable;testing;sid;kernel;

@@ -1,3 +1,9 @@
+kiwi-welcome (0.2.4) unstable; urgency=medium
+
+  * Menu entry: list under System only, so it does not show up twice.
+
+ -- Kiwi Linux Team <team@kiwi-linux.github.io>  Fri, 04 Dec 2026 15:19:30 +0200
+
 kiwi-welcome (0.2.3) unstable; urgency=medium
 
   * Translated menu entries (name, description and search keywords).
