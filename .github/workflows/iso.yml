@@ -1,12 +1,6 @@
 # Build the Kiwi Linux live ISO: weekly, on demand, and for tags (v*).
-# The ISO is kept as a workflow artifact and, when the SourceForge secrets are set,
-# uploaded to SourceForge (GitHub release assets are limited to 2 GiB):
-#   tags (v13.26.12) -> 13.26.12/             (becomes the default download;
-#                       the tag must match VERSION, see tools/set-version)
-#   weekly/on demand -> weekly/<branch>/      (replaces the previous build)
-# Secrets: SF_USER (SourceForge user name), SF_SSH_KEY (private key whose public
-# half is in the SourceForge account), SF_API_KEY (optional, Release API key used
-# to mark the default download). Variable SF_PROJECT: the SourceForge project name.
+# The ISO is kept as a workflow artifact, then uploaded to SourceForge by
+# sourceforge.yml (GitHub release assets are limited to 2 GiB). Tags must match VERSION.
 name: ISO
 
 on:
@@ -24,6 +18,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: iso-${{ github.ref }}
@@ -36,8 +31,6 @@ jobs:
     env:
       BRANCH: ${{ inputs.branch || 'testing' }}
       GH_TOKEN: ${{ github.token }}
-      SF_PROJECT: ${{ vars.SF_PROJECT }}
-      SF_USER: ${{ secrets.SF_USER }}
     steps:
       - name: Free disk space
         run: |
@@ -86,41 +79,17 @@ jobs:
           compression-level: 0
           retention-days: 30
 
-      - name: Upload to SourceForge
-        if: env.SF_USER != '' && env.SF_PROJECT != ''
-        env:
-          SF_SSH_KEY: ${{ secrets.SF_SSH_KEY }}
-          SF_API_KEY: ${{ secrets.SF_API_KEY }}
-        run: |
-          install -d -m 700 ~/.ssh
-          printf '%s\n' "$SF_SSH_KEY" > ~/.ssh/sf && chmod 600 ~/.ssh/sf
-          ssh-keyscan -t ed25519,rsa frs.sourceforge.net >> ~/.ssh/known_hosts 2>/dev/null
-          if [[ $GITHUB_REF == refs/tags/v* ]]; then
-            dir="${GITHUB_REF_NAME#v}"; default=1
-          else
-            dir="weekly/$BRANCH"
-            # until the first release, the weekly testing build is the default download
-            default=0
-            [[ $BRANCH == testing && -z $(git ls-remote --tags origin 'v*') ]] && default=1
-          fi
-          root="/home/frs/project/$SF_PROJECT"
-          mkdir -p "upload/$dir"
-          cp out/iso/*.iso out/iso/*.sha256 "upload/$dir/"
-          # --delete only inside $dir: the weekly folder keeps just the newest build
-          rsync -rv --relative --delete -e "ssh -i $HOME/.ssh/sf" \
-            "upload/./$dir/" "$SF_USER@frs.sourceforge.net:$root/"
-          iso=$(basename out/iso/*.iso)
-          echo "https://sourceforge.net/projects/$SF_PROJECT/files/$dir/$iso/download" >> "$GITHUB_STEP_SUMMARY"
-          if [[ $default == 1 && -n $SF_API_KEY ]]; then
-            curl -fsS -H "Accept: application/json" -X PUT \
-              -d "default=linux&default=windows&default=mac&default=bsd&default=solaris&default=others" \
-              -d "api_key=$SF_API_KEY" \
-              "https://sourceforge.net/projects/$SF_PROJECT/files/$dir/$iso"
-          fi
-
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: build-log-${{ env.BRANCH }}
           path: out/iso/*.log
           retention-days: 14
+
+  sourceforge:
+    needs: iso
+    if: vars.SF_PROJECT != ''
+    uses: ./.github/workflows/sourceforge.yml
+    with:
+      branch: ${{ inputs.branch || 'testing' }}
+    secrets: inherit

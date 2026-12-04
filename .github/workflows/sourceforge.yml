@@ -1,0 +1,87 @@
+# Upload an ISO built by the ISO workflow to SourceForge.
+# Called by iso.yml after each build. Can also be run by hand ("Run workflow")
+# with the id of an earlier ISO run, which retries an upload without rebuilding.
+#   tags (v13.26.12) -> 13.26.12/        (becomes the default download)
+#   anything else    -> weekly/<branch>/  (replaces the previous build)
+# Needs: variable SF_PROJECT, secrets SF_USER and SF_SSH_KEY; SF_API_KEY optional.
+name: SourceForge upload
+
+on:
+  workflow_call:
+    inputs:
+      branch: { type: string, required: true }
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: ID of the ISO workflow run whose ISO to upload
+        required: true
+      branch:
+        description: Debian branch of that ISO
+        type: choice
+        options: [testing, stable, sid]
+        default: testing
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      BRANCH: ${{ inputs.branch }}
+      SF_PROJECT: ${{ vars.SF_PROJECT }}
+      SF_USER: ${{ secrets.SF_USER }}
+    steps:
+      - name: Check configuration
+        run: |
+          [[ -n $SF_PROJECT && -n $SF_USER ]] || { echo "SF_PROJECT / SF_USER not set"; exit 1; }
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: kiwi-linux-${{ inputs.branch }}-iso
+          path: out/iso
+          run-id: ${{ inputs.run_id || github.run_id }}
+          github-token: ${{ github.token }}
+
+      - name: Upload
+        env:
+          SF_SSH_KEY: ${{ secrets.SF_SSH_KEY }}
+          SF_API_KEY: ${{ secrets.SF_API_KEY }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SF_SSH_KEY" > ~/.ssh/sf && chmod 600 ~/.ssh/sf
+          ssh-keygen -y -f ~/.ssh/sf > /dev/null || { echo "SF_SSH_KEY is not a valid private key"; exit 1; }
+          echo "key: $(ssh-keygen -l -f ~/.ssh/sf)"
+          ssh-keyscan -t ed25519,rsa frs.sourceforge.net >> ~/.ssh/known_hosts 2>/dev/null
+          # offer only our key (otherwise ssh tries others first and SourceForge
+          # disconnects with "Too many authentication failures")
+          SSH="ssh -i $HOME/.ssh/sf -o IdentitiesOnly=yes -o IdentityAgent=none -o BatchMode=yes"
+          if [[ $GITHUB_REF == refs/tags/v* ]]; then
+            dir="${GITHUB_REF_NAME#v}"; default=1
+          else
+            dir="weekly/$BRANCH"
+            # until the first release, the weekly testing build is the default download
+            default=0
+            [[ $BRANCH == testing && -z $(git ls-remote --tags "https://github.com/$GITHUB_REPOSITORY" 'v*') ]] && default=1
+          fi
+          root="/home/frs/project/$SF_PROJECT"
+          mkdir -p "upload/$dir"
+          mv out/iso/*.iso out/iso/*.sha256 "upload/$dir/"
+          iso=$(basename upload/"$dir"/*.iso)
+          # --delete only inside $dir: the weekly folder keeps just the newest build
+          for try in 1 2 3; do
+            rsync -rv --relative --delete -e "$SSH" \
+              "upload/./$dir/" "$SF_USER@frs.sourceforge.net:$root/" && break
+            [[ $try == 3 ]] && exit 1
+            echo "upload failed, retrying in 2 minutes"; sleep 120
+          done
+          url="https://sourceforge.net/projects/$SF_PROJECT/files/$dir/$iso/download"
+          echo "Uploaded: $url" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [[ $default == 1 && -n $SF_API_KEY ]]; then
+            curl -fsS -H "Accept: application/json" -X PUT \
+              -d "default=linux&default=windows&default=mac&default=bsd&default=solaris&default=others" \
+              -d "api_key=$SF_API_KEY" \
+              "https://sourceforge.net/projects/$SF_PROJECT/files/$dir/$iso"
+          fi
