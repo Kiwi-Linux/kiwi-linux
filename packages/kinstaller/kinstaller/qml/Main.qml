@@ -120,13 +120,16 @@ ApplicationWindow {
                 Layout.fillHeight: true
                 Layout.margins: 28
 
-                WelcomePage { }
-                LocationPage { }
-                DiskPage { id: disk }
-                AccountPage { id: account }
-                SystemPage { }
-                SummaryPage { }
-                InstallPage { }
+                // Each page scrolls on its own, so a page taller than the window (small or
+                // scaled screens) neither pushes the buttons off-screen nor, while hidden,
+                // resizes the page that is showing.
+                PageScroll { WelcomePage { } }
+                PageScroll { LocationPage { } }
+                PageScroll { DiskPage { id: disk } }
+                PageScroll { AccountPage { id: account } }
+                PageScroll { SystemPage { } }
+                PageScroll { SummaryPage { } }
+                PageScroll { InstallPage { } }
             }
 
             // ---- navigation ------------------------------------------------
@@ -199,5 +202,32 @@ ApplicationWindow {
         if (d.mode === "alongside") return qsTr("%1 will be shrunk to %2. Have a backup ready.").arg(d.alongside.partition).arg(human(d.alongside.shrink_to_mib * 1048576))
         if (d.mode === "free") return qsTr("Kiwi Linux will be installed into the free space on %1.").arg(d.device)
         return qsTr("The partitions marked for formatting will be erased.")
+    }
+
+    // A page fills the view when it fits and scrolls when it does not.
+    component PageScroll: Flickable {
+        id: ps
+        default property Item content
+        clip: true
+        contentWidth: width
+        contentHeight: content ? Math.max(height, content.implicitHeight) : height
+        boundsBehavior: Flickable.StopAtBounds
+        ScrollBar.vertical: ScrollBar { }
+        onContentChanged: if (content) {
+            content.parent = ps.contentItem
+            content.width = Qt.binding(() => ps.width)
+            content.height = Qt.binding(() => ps.contentHeight)
+        }
+        // Keep the field being typed in visible.
+        function reveal(item) {
+            var y = item.mapToItem(ps.contentItem, 0, 0).y
+            if (y < contentY) contentY = Math.max(0, y - 8)
+            else if (y + item.height > contentY + height)
+                contentY = Math.min(contentHeight - height, y + item.height - height + 8)
+        }
+    }
+    onActiveFocusItemChanged: {
+        for (var p = activeFocusItem; p; p = p.parent)
+            if (p.reveal !== undefined && p.content !== undefined) { p.reveal(activeFocusItem); break }
     }
 }
