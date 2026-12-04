@@ -112,6 +112,5 @@ wget
 git
 nano
 htop
-fastfetch
 bash-completion
 command-not-found
