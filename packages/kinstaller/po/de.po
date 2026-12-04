@@ -240,9 +240,17 @@ msgstr "Optionen"
 msgid "File system"
 msgstr "Dateisystem"
 
+#: kinstaller/qml/DiskPage.qml:232
+msgid "Btrfs with snapshots (recommended)"
+msgstr "Btrfs mit Schnappschüssen (empfohlen)"
+
 #: kinstaller/qml/DiskPage.qml:237 kinstaller/qml/SummaryPage.qml:22
 msgid "Boot loader"
 msgstr "Bootloader"
+
+#: kinstaller/qml/DiskPage.qml:240
+msgid "GRUB (recommended)"
+msgstr "GRUB (empfohlen)"
 
 #: kinstaller/qml/DiskPage.qml:247
 msgid "Encrypt the system (asks for a passphrase at every start)"

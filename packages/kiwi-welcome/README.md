@@ -8,7 +8,7 @@ The first-login guide of [Kiwi Linux](https://kiwi-linux.github.io) (PySide6/QML
 - Choose the Debian branch (Stable, Testing, Sid) and switch later.
 - Turn automatic CachyOS kernel updates on or off.
 
-Translations: German, Spanish, French, Italian, Polish, Swedish, Brazilian Portuguese (`po/`).
+Translations: German, Spanish, French, Italian, Polish, Swedish, Brazilian Portuguese, Russian, Japanese (`po/`).
 
 ## Where it is developed
 

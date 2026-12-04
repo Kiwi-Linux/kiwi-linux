@@ -8,7 +8,7 @@ BIOS. It writes an `install.json` and runs `kiwi-install` from
 [kiwi-install-core](https://github.com/Kiwi-Linux/kiwi-install-core) to do the work, and
 can hand over to the terminal installer, [kiwiinstall](https://github.com/Kiwi-Linux/kiwiinstall).
 
-Translations: German, Spanish, French, Italian, Polish, Swedish, Brazilian Portuguese (`po/`). The interface
+Translations: German, Spanish, French, Italian, Polish, Swedish, Brazilian Portuguese, Russian, Japanese (`po/`). The interface
 switches language as soon as one is picked.
 
 ## Where it is developed

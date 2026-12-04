@@ -229,7 +229,7 @@ ScrollView {
                 Label { text: qsTr("File system") }
                 ComboBox {
                     Layout.fillWidth: true
-                    model: ["Btrfs with snapshots (recommended)", "ext4"]
+                    model: [qsTr("Btrfs with snapshots (recommended)"), "ext4"]
                     currentIndex: d.filesystem === "ext4" ? 1 : 0
                     enabled: d.mode !== "manual"
                     onActivated: backend.set("disk.filesystem", currentIndex === 1 ? "ext4" : "btrfs")
@@ -237,7 +237,7 @@ ScrollView {
                 Label { text: qsTr("Boot loader") }
                 ComboBox {
                     Layout.fillWidth: true
-                    model: backend.firmware === "uefi" ? ["GRUB (recommended)", "systemd-boot"] : ["GRUB"]
+                    model: backend.firmware === "uefi" ? [qsTr("GRUB (recommended)"), "systemd-boot"] : ["GRUB"]
                     currentIndex: d.bootloader === "systemd-boot" ? 1 : 0
                     onActivated: backend.set("disk.bootloader", currentIndex === 1 ? "systemd-boot" : "grub")
                 }

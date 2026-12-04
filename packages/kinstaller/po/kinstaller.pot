@@ -225,8 +225,16 @@ msgstr ""
 msgid "File system"
 msgstr ""
 
+#: kinstaller/qml/DiskPage.qml:232
+msgid "Btrfs with snapshots (recommended)"
+msgstr ""
+
 #: kinstaller/qml/DiskPage.qml:237 kinstaller/qml/SummaryPage.qml:22
 msgid "Boot loader"
+msgstr ""
+
+#: kinstaller/qml/DiskPage.qml:240
+msgid "GRUB (recommended)"
 msgstr ""
 
 #: kinstaller/qml/DiskPage.qml:247

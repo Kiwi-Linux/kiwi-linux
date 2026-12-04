@@ -1,0 +1,675 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: kinstaller\n"
+"PO-Revision-Date: 2026-12-04 12:32+0000\n"
+"Last-Translator: Kiwi Linux\n"
+"Language-Team: Kiwi Linux\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: kinstaller/backend.py:119 kinstaller/backend.py:120
+msgid "Default"
+msgstr "デフォルト"
+
+#: kinstaller/backend.py:23
+msgid "Preparing the disk"
+msgstr "ディスクを準備中"
+
+#: kinstaller/backend.py:23
+msgid "Creating file systems"
+msgstr "ファイルシステムを作成中"
+
+#: kinstaller/backend.py:24
+msgid "Copying Kiwi Linux to the disk"
+msgstr "Kiwi Linux をディスクにコピー中"
+
+#: kinstaller/backend.py:24
+msgid "Setting up the system"
+msgstr "システムを設定中"
+
+#: kinstaller/backend.py:25
+msgid "Creating your account"
+msgstr "アカウントを作成中"
+
+#: kinstaller/backend.py:25
+msgid "Removing live-session software"
+msgstr "ライブセッション用ソフトウェアを削除中"
+
+#: kinstaller/backend.py:26
+msgid "Preparing the boot files"
+msgstr "起動ファイルを準備中"
+
+#: kinstaller/backend.py:26
+msgid "Installing the boot loader"
+msgstr "ブートローダーをインストール中"
+
+#: kinstaller/backend.py:27
+msgid "Finishing"
+msgstr "仕上げ中"
+
+#: kinstaller/backend.py:38
+msgid "no disk selected"
+msgstr "ディスクが選択されていません"
+
+#: kinstaller/backend.py:38
+msgid "filesystem must be btrfs or ext4"
+msgstr "ファイルシステムは btrfs か ext4 にしてください"
+
+#: kinstaller/backend.py:39
+msgid "bootloader must be grub or systemd-boot"
+msgstr "ブートローダーは GRUB か systemd-boot にしてください"
+
+#: kinstaller/backend.py:39
+msgid "systemd-boot needs a UEFI system; use GRUB on BIOS"
+msgstr ""
+"systemd-boot には UEFI システムが必要です。BIOS では GRUB を使ってください"
+
+#: kinstaller/backend.py:40
+msgid "encryption needs a passphrase"
+msgstr "暗号化にはパスフレーズが必要です"
+
+#: kinstaller/backend.py:40
+msgid "encryption is only available with automatic partitioning"
+msgstr "暗号化は自動パーティション分割でのみ使えます"
+
+#: kinstaller/backend.py:41
+msgid "choose the partition to shrink"
+msgstr "縮小するパーティションを選んでください"
+
+#: kinstaller/backend.py:41
+msgid "choose the new size of the partition to shrink"
+msgstr "縮小するパーティションの新しいサイズを選んでください"
+
+#: kinstaller/backend.py:42
+msgid "manual partitioning needs a partition mounted at /"
+msgstr "手動パーティション分割には / にマウントするパーティションが必要です"
+
+#: kinstaller/backend.py:43
+msgid "manual partitioning on UEFI needs an EFI system partition at /boot/efi"
+msgstr ""
+"UEFI での手動パーティション分割には /boot/efi に EFI システムパーティションが"
+"必要です"
+
+#: kinstaller/backend.py:44
+msgid "a mount point is used twice"
+msgstr "同じマウントポイントが 2 回使われています"
+
+#: kinstaller/backend.py:45
+msgid "user name must start with a letter and use only a-z, 0-9, '-' and '_'"
+msgstr "ユーザー名は英字で始め、a-z、0-9、'-'、'_' のみを使ってください"
+
+#: kinstaller/backend.py:46
+msgid "the user needs a password"
+msgstr "ユーザーにはパスワードが必要です"
+
+#: kinstaller/backend.py:46
+msgid "computer name may use letters, digits and '-' (max 63)"
+msgstr "コンピューター名には英字、数字、'-' が使えます (最大 63 文字)"
+
+#: kinstaller/backend.py:53
+#, python-brace-format
+msgid "user name '{name}' is reserved"
+msgstr "ユーザー名 '{name}' は予約されています"
+
+#: kinstaller/main.py:29 kinstaller/qml/Main.qml:12
+msgid "Install Kiwi Linux"
+msgstr "Kiwi Linux をインストール"
+
+#: kinstaller/qml/AccountPage.qml:106
+msgid "Root password"
+msgstr "root パスワード"
+
+#: kinstaller/qml/AccountPage.qml:114
+msgid ""
+"Your account can administer the system with sudo; the root account stays "
+"locked."
+msgstr ""
+"あなたのアカウントは sudo でシステムを管理できます。root アカウントはロックさ"
+"れたままです。"
+
+#: kinstaller/qml/AccountPage.qml:27
+msgid "Who will use this computer?"
+msgstr "このコンピューターを使うのは誰ですか?"
+
+#: kinstaller/qml/AccountPage.qml:42
+msgid "Your name"
+msgstr "名前"
+
+#: kinstaller/qml/AccountPage.qml:46
+msgid "Ada Lovelace"
+msgstr ""
+
+#: kinstaller/qml/AccountPage.qml:54
+msgid "User name"
+msgstr "ユーザー名"
+
+#: kinstaller/qml/AccountPage.qml:64
+msgid "Lowercase letters, digits, '-' and '_', starting with a letter."
+msgstr "小文字の英字、数字、'-'、'_'。英字で始めてください。"
+
+#: kinstaller/qml/AccountPage.qml:67 kinstaller/qml/SummaryPage.qml:27
+msgid "Computer name"
+msgstr "コンピューター名"
+
+#: kinstaller/qml/AccountPage.qml:78
+msgid "Letters, digits and '-' only."
+msgstr "英字、数字、'-' のみ。"
+
+#: kinstaller/qml/AccountPage.qml:81 kinstaller/qml/AccountPage.qml:84
+msgid "Password"
+msgstr "パスワード"
+
+#: kinstaller/qml/AccountPage.qml:85 kinstaller/qml/AccountPage.qml:107
+#: kinstaller/qml/DiskPage.qml:266
+msgid "Repeat"
+msgstr "確認"
+
+#: kinstaller/qml/AccountPage.qml:88
+msgid "The passwords do not match."
+msgstr "パスワードが一致しません。"
+
+#: kinstaller/qml/AccountPage.qml:92
+msgid "Log in automatically"
+msgstr "自動的にログイン"
+
+#: kinstaller/qml/AccountPage.qml:99
+msgid "Use a separate administrator (root) password"
+msgstr "別の管理者 (root) パスワードを使う"
+
+#: kinstaller/qml/DiskPage.qml:100
+msgid "Choose partitions and mount points yourself."
+msgstr "パーティションとマウントポイントを自分で選びます。"
+
+#: kinstaller/qml/DiskPage.qml:113
+msgid "Choose the partition to shrink…"
+msgstr "縮小するパーティションを選ぶ…"
+
+#: kinstaller/qml/DiskPage.qml:123
+msgid "Checking how far it can shrink…"
+msgstr "どこまで縮小できるか確認中…"
+
+#: kinstaller/qml/DiskPage.qml:148
+msgid "This partition is too full to give up 20 GiB."
+msgstr "このパーティションは空きが少なく、20 GiB を確保できません。"
+
+#: kinstaller/qml/DiskPage.qml:160
+msgid "Open partition editor"
+msgstr "パーティションエディターを開く"
+
+#: kinstaller/qml/DiskPage.qml:164
+msgid "Reload partitions"
+msgstr "パーティションを再読み込み"
+
+#: kinstaller/qml/DiskPage.qml:165
+msgid "No partition editor installed."
+msgstr "パーティションエディターがインストールされていません。"
+
+#: kinstaller/qml/DiskPage.qml:180
+msgid "(not used)"
+msgstr "(使用しない)"
+
+#: kinstaller/qml/DiskPage.qml:194
+msgid "Format"
+msgstr "フォーマット"
+
+#: kinstaller/qml/DiskPage.qml:214
+msgid ""
+"A partition for / is required, and the EFI system partition at /boot/efi "
+"(keep it unformatted if another system uses it)."
+msgstr ""
+"/ 用のパーティションと、/boot/efi の EFI システムパーティションが必要です (他"
+"のシステムが使っている場合はフォーマットしないでください)。"
+
+#: kinstaller/qml/DiskPage.qml:214
+msgid "A partition for / is required."
+msgstr "/ 用のパーティションが必要です。"
+
+#: kinstaller/qml/DiskPage.qml:218
+msgid "After"
+msgstr "変更後"
+
+#: kinstaller/qml/DiskPage.qml:223
+msgid "Options"
+msgstr "オプション"
+
+#: kinstaller/qml/DiskPage.qml:229 kinstaller/qml/SummaryPage.qml:21
+msgid "File system"
+msgstr "ファイルシステム"
+
+#: kinstaller/qml/DiskPage.qml:232
+msgid "Btrfs with snapshots (recommended)"
+msgstr "スナップショット付き Btrfs (推奨)"
+
+#: kinstaller/qml/DiskPage.qml:237 kinstaller/qml/SummaryPage.qml:22
+msgid "Boot loader"
+msgstr "ブートローダー"
+
+#: kinstaller/qml/DiskPage.qml:240
+msgid "GRUB (recommended)"
+msgstr "GRUB (推奨)"
+
+#: kinstaller/qml/DiskPage.qml:247
+msgid "Encrypt the system (asks for a passphrase at every start)"
+msgstr "システムを暗号化 (起動のたびにパスフレーズを入力)"
+
+#: kinstaller/qml/DiskPage.qml:252 kinstaller/qml/DiskPage.qml:259
+msgid "Passphrase"
+msgstr "パスフレーズ"
+
+#: kinstaller/qml/DiskPage.qml:273
+msgid "The passphrases do not match."
+msgstr "パスフレーズが一致しません。"
+
+#: kinstaller/qml/DiskPage.qml:52
+msgid "Where should Kiwi Linux go?"
+msgstr "Kiwi Linux をどこにインストールしますか?"
+
+#: kinstaller/qml/DiskPage.qml:53
+msgid "Looking at your disks…"
+msgstr "ディスクを調べています…"
+
+#: kinstaller/qml/DiskPage.qml:66
+msgid "Rescan"
+msgstr "再スキャン"
+
+#: kinstaller/qml/DiskPage.qml:68
+msgid "Look for disks again"
+msgstr "ディスクをもう一度探す"
+
+#: kinstaller/qml/DiskPage.qml:74
+msgid "Now"
+msgstr "現在"
+
+#: kinstaller/qml/DiskPage.qml:80
+msgid "Erase disk and install Kiwi Linux"
+msgstr "ディスクを消去して Kiwi Linux をインストール"
+
+#: kinstaller/qml/DiskPage.qml:81
+#, qt-format
+msgid "Everything on %1 will be deleted."
+msgstr "%1 のすべてのデータが削除されます。"
+
+#: kinstaller/qml/DiskPage.qml:81
+msgid "Everything on the disk will be deleted."
+msgstr "ディスクのすべてのデータが削除されます。"
+
+#: kinstaller/qml/DiskPage.qml:86
+msgid "Install alongside the existing system"
+msgstr "既存のシステムと並べてインストール"
+
+#: kinstaller/qml/DiskPage.qml:87
+msgid ""
+"Shrink a partition to make room. You choose which system to start at boot."
+msgstr ""
+"パーティションを縮小して場所を作ります。起動時にどのシステムを使うか選べま"
+"す。"
+
+#: kinstaller/qml/DiskPage.qml:88
+msgid "There is no partition here that can be shrunk."
+msgstr "ここには縮小できるパーティションがありません。"
+
+#: kinstaller/qml/DiskPage.qml:93
+msgid "Use the free space"
+msgstr "空き領域を使う"
+
+#: kinstaller/qml/DiskPage.qml:94
+#, qt-format
+msgid "%1 not used by any partition."
+msgstr "%1 がどのパーティションにも使われていません。"
+
+#: kinstaller/qml/DiskPage.qml:95
+msgid "There is no unpartitioned space of 20 GiB or more."
+msgstr "20 GiB 以上の未割り当て領域がありません。"
+
+#: kinstaller/qml/DiskPage.qml:99
+msgid "Manual partitioning"
+msgstr "手動パーティション分割"
+
+#: kinstaller/qml/InstallPage.qml:12
+msgid ""
+"Kiwi the Bird can't fly, but your new kernel is quick: it uses CachyOS's "
+"BORE scheduler."
+msgstr ""
+"鳥の Kiwi は飛べませんが、新しいカーネルは速いです。CachyOS の BORE スケ"
+"ジューラーを使っています。"
+
+#: kinstaller/qml/InstallPage.qml:13
+msgid ""
+"Btrfs snapshots are taken before every upgrade. Pick one in the GRUB menu to "
+"go back in time."
+msgstr ""
+"アップグレードのたびに Btrfs スナップショットを作成します。GRUB メニューで選"
+"べば過去に戻れます。"
+
+#: kinstaller/qml/InstallPage.qml:14
+msgid "Kiwi Orchard installs apps from Debian and Flathub in one place."
+msgstr ""
+"Kiwi Orchard は Debian と Flathub のアプリを 1 か所でインストールします。"
+
+#: kinstaller/qml/InstallPage.qml:15
+msgid ""
+"Switch between Debian Stable, Testing and Sid any time from Kiwi Welcome."
+msgstr ""
+"Kiwi Welcome からいつでも Debian Stable、Testing、Sid を切り替えられます。"
+
+#: kinstaller/qml/InstallPage.qml:16
+msgid "Real kiwis lay the largest eggs relative to body size of any bird."
+msgstr ""
+"本物のキーウィは、体の大きさに対してすべての鳥の中で最も大きな卵を産みます。"
+
+#: kinstaller/qml/InstallPage.qml:46
+msgid "All done!"
+msgstr "完了しました!"
+
+#: kinstaller/qml/InstallPage.qml:46
+msgid "The installation failed"
+msgstr "インストールに失敗しました"
+
+#: kinstaller/qml/InstallPage.qml:61
+msgid "Kiwi Linux is installed. Restart and remove the installation medium."
+msgstr ""
+"Kiwi Linux がインストールされました。再起動して、インストールメディアを取り外"
+"してください。"
+
+#: kinstaller/qml/InstallPage.qml:62
+msgid "The full log is in /var/log/kiwi-install.log."
+msgstr "詳しいログは /var/log/kiwi-install.log にあります。"
+
+#: kinstaller/qml/InstallPage.qml:68
+msgid "Keep trying Kiwi Linux"
+msgstr "Kiwi Linux を引き続き試す"
+
+#: kinstaller/qml/InstallPage.qml:69
+msgid "Restart now"
+msgstr "今すぐ再起動"
+
+#: kinstaller/qml/InstallPage.qml:70
+msgid "Back to the summary"
+msgstr "概要に戻る"
+
+#: kinstaller/qml/InstallPage.qml:75
+msgid "Hide details"
+msgstr "詳細を隠す"
+
+#: kinstaller/qml/InstallPage.qml:75
+msgid "Show details"
+msgstr "詳細を表示"
+
+#: kinstaller/qml/InstallPage.qml:9
+msgid "Starting…"
+msgstr "開始中…"
+
+#: kinstaller/qml/LocationPage.qml:16 kinstaller/qml/SummaryPage.qml:23
+msgid "Language"
+msgstr "言語"
+
+#: kinstaller/qml/LocationPage.qml:24
+msgid "Region"
+msgstr "地域"
+
+#: kinstaller/qml/LocationPage.qml:37 kinstaller/qml/SummaryPage.qml:25
+msgid "Time zone"
+msgstr "タイムゾーン"
+
+#: kinstaller/qml/LocationPage.qml:47 kinstaller/qml/SummaryPage.qml:24
+msgid "Keyboard"
+msgstr "キーボード"
+
+#: kinstaller/qml/LocationPage.qml:62
+msgid "Variant"
+msgstr "バリアント"
+
+#: kinstaller/qml/LocationPage.qml:75
+msgid "Type here to test your keyboard"
+msgstr "ここに入力してキーボードをテスト"
+
+#: kinstaller/qml/LocationPage.qml:8
+msgid "Language, time and keyboard"
+msgstr "言語、時刻、キーボード"
+
+#: kinstaller/qml/Main.qml:104
+#, qt-format
+msgid "Firmware: %1"
+msgstr "ファームウェア: %1"
+
+#: kinstaller/qml/Main.qml:140
+msgid "Terminal installer"
+msgstr "ターミナルインストーラー"
+
+#: kinstaller/qml/Main.qml:147
+msgid "Back"
+msgstr "戻る"
+
+#: kinstaller/qml/Main.qml:154
+msgid "Next"
+msgstr "次へ"
+
+#: kinstaller/qml/Main.qml:168
+msgid "Start the installation?"
+msgstr "インストールを開始しますか?"
+
+#: kinstaller/qml/Main.qml:173
+msgid "This cannot be undone."
+msgstr "この操作は元に戻せません。"
+
+#: kinstaller/qml/Main.qml:186
+msgid "Use the terminal installer?"
+msgstr "ターミナルインストーラーを使いますか?"
+
+#: kinstaller/qml/Main.qml:191
+msgid ""
+"Kinstaller will close and kiwiinstall will open in a terminal. It offers the "
+"same options as a menu, and can save and load install.json files."
+msgstr ""
+"Kinstaller が閉じ、kiwiinstall がターミナルで開きます。同じオプションをメ"
+"ニューで選べ、install.json ファイルの保存と読み込みもできます。"
+
+#: kinstaller/qml/Main.qml:198
+#, qt-format
+msgid "Everything on %1 will be erased."
+msgstr "%1 のすべてのデータが消去されます。"
+
+#: kinstaller/qml/Main.qml:199
+#, qt-format
+msgid "%1 will be shrunk to %2. Have a backup ready."
+msgstr "%1 は %2 に縮小されます。バックアップを用意してください。"
+
+#: kinstaller/qml/Main.qml:200
+#, qt-format
+msgid "Kiwi Linux will be installed into the free space on %1."
+msgstr "Kiwi Linux は %1 の空き領域にインストールされます。"
+
+#: kinstaller/qml/Main.qml:201
+msgid "The partitions marked for formatting will be erased."
+msgstr "フォーマット対象のパーティションは消去されます。"
+
+#: kinstaller/qml/Main.qml:24
+msgid "Welcome"
+msgstr "ようこそ"
+
+#: kinstaller/qml/Main.qml:24
+msgid "Location"
+msgstr "場所"
+
+#: kinstaller/qml/Main.qml:24 kinstaller/qml/SummaryPage.qml:16
+msgid "Disk"
+msgstr "ディスク"
+
+#: kinstaller/qml/Main.qml:24
+msgid "Account"
+msgstr "アカウント"
+
+#: kinstaller/qml/Main.qml:24
+msgid "System"
+msgstr "システム"
+
+#: kinstaller/qml/Main.qml:24
+msgid "Summary"
+msgstr "概要"
+
+#: kinstaller/qml/Main.qml:24 kinstaller/qml/Main.qml:154
+msgid "Install"
+msgstr "インストール"
+
+#: kinstaller/qml/Main.qml:27
+#, qt-format
+msgid "%1 GiB"
+msgstr "%1 GiB"
+
+#: kinstaller/qml/Main.qml:27
+#, qt-format
+msgid "%1 MiB"
+msgstr "%1 MiB"
+
+#: kinstaller/qml/SummaryPage.qml:10
+msgid "Ready to install"
+msgstr "インストールの準備ができました"
+
+#: kinstaller/qml/SummaryPage.qml:10
+msgid "Check that everything looks right."
+msgstr "内容に問題がないか確認してください。"
+
+#: kinstaller/qml/SummaryPage.qml:18
+#, qt-format
+msgid "(format %1)"
+msgstr "(%1 でフォーマット)"
+
+#: kinstaller/qml/SummaryPage.qml:19
+#, qt-format
+msgid "%1, erase everything"
+msgstr "%1、すべて消去"
+
+#: kinstaller/qml/SummaryPage.qml:19
+#, qt-format
+msgid "%1, alongside %2"
+msgstr "%1、%2 と並べて"
+
+#: kinstaller/qml/SummaryPage.qml:19
+#, qt-format
+msgid "%1, free space"
+msgstr "%1、空き領域"
+
+#: kinstaller/qml/SummaryPage.qml:21
+#, qt-format
+msgid "%1, encrypted"
+msgstr "%1、暗号化"
+
+#: kinstaller/qml/SummaryPage.qml:26
+msgid "User"
+msgstr "ユーザー"
+
+#: kinstaller/qml/SummaryPage.qml:28
+msgid "Debian branch"
+msgstr "Debian ブランチ"
+
+#: kinstaller/qml/SummaryPage.qml:29
+msgid "Kernel updates"
+msgstr "カーネルの更新"
+
+#: kinstaller/qml/SummaryPage.qml:29
+msgid "on"
+msgstr "オン"
+
+#: kinstaller/qml/SummaryPage.qml:29
+msgid "off"
+msgstr "オフ"
+
+#: kinstaller/qml/SummaryPage.qml:37
+msgid "Before you can install:"
+msgstr "インストールの前に:"
+
+#: kinstaller/qml/SummaryPage.qml:42
+msgid "Save these settings…"
+msgstr "この設定を保存…"
+
+#: kinstaller/qml/SummaryPage.qml:46
+msgid ""
+"Saved to /tmp/kiwi-install.json (passwords as hashes, no passphrase). "
+"kiwiinstall --config can use it."
+msgstr ""
+"/tmp/kiwi-install.json に保存しました (パスワードはハッシュ、パスフレーズは含"
+"みません)。kiwiinstall --config で使えます。"
+
+#: kinstaller/qml/SummaryPage.qml:47
+msgid "Could not save."
+msgstr "保存できませんでした。"
+
+#: kinstaller/qml/SystemPage.qml:10
+msgid ""
+"Kiwi Linux follows a Debian branch. You can switch later in Kiwi Welcome."
+msgstr ""
+"Kiwi Linux は Debian のブランチに従います。後から Kiwi Welcome で切り替えられ"
+"ます。"
+
+#: kinstaller/qml/SystemPage.qml:16
+msgid "Stable"
+msgstr "Stable"
+
+#: kinstaller/qml/SystemPage.qml:16
+msgid "Changes rarely. Security and bug fixes only."
+msgstr "変更はまれです。セキュリティとバグの修正のみ。"
+
+#: kinstaller/qml/SystemPage.qml:17
+msgid "Testing (recommended)"
+msgstr "Testing (推奨)"
+
+#: kinstaller/qml/SystemPage.qml:17
+msgid "Recent software that has been tried for a while."
+msgstr "しばらく試された最近のソフトウェア。"
+
+#: kinstaller/qml/SystemPage.qml:18
+msgid "Sid"
+msgstr "Sid"
+
+#: kinstaller/qml/SystemPage.qml:18
+msgid "The newest packages first. Things break now and then."
+msgstr "最新のパッケージを最初に。ときどき壊れます。"
+
+#: kinstaller/qml/SystemPage.qml:37
+msgid "Keep the CachyOS kernel up to date"
+msgstr "CachyOS カーネルを最新に保つ"
+
+#: kinstaller/qml/SystemPage.qml:46
+msgid ""
+"Kiwi checks for a new BORE kernel a couple of minutes after every start and "
+"installs it in the background. A snapshot is taken first."
+msgstr ""
+"Kiwi は起動のたびに数分後に新しい BORE カーネルを確認し、バックグラウンドでイ"
+"ンストールします。先にスナップショットを作成します。"
+
+#: kinstaller/qml/SystemPage.qml:9
+msgid "Updates"
+msgstr "更新"
+
+#: kinstaller/qml/WelcomePage.qml:17
+msgid "Welcome to Kiwi Linux"
+msgstr "Kiwi Linux へようこそ"
+
+#: kinstaller/qml/WelcomePage.qml:26
+msgid ""
+"Kiwi the Bird will walk you through a few questions, then copy Kiwi Linux to "
+"your computer. It takes about ten minutes. Nothing changes on your disks "
+"until you press Install."
+msgstr ""
+"鳥の Kiwi がいくつか質問をしてから、Kiwi Linux をコンピューターにコピーしま"
+"す。約 10 分かかります。「インストール」を押すまでディスクには何も変更されま"
+"せん。"
+
+#: kinstaller/qml/WelcomePage.qml:36
+msgid "Looking for disks…"
+msgstr "ディスクを探しています…"
+
+#: kinstaller/qml/WelcomePage.qml:36
+msgid "A disk with at least 20 GiB"
+msgstr "20 GiB 以上のディスク"
+
+#: kinstaller/qml/WelcomePage.qml:38
+#, qt-format
+msgid "At least 2 GiB of memory (%1)"
+msgstr "2 GiB 以上のメモリー (%1)"
+
+#: kinstaller/qml/WelcomePage.qml:39
+msgid "Internet connection (optional)"
+msgstr "インターネット接続 (任意)"

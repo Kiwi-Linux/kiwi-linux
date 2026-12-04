@@ -4,9 +4,9 @@ msgstr ""
 "PO-Revision-Date: 2026-12-04 12:28+0000\n"
 "Last-Translator: Kiwi Linux\n"
 "Language-Team: Kiwi Linux\n"
+"Language: it\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Language: it\n"
 "Content-Transfer-Encoding: 8bit\n"
 
 #: kinstaller/backend.py:119 kinstaller/backend.py:120
@@ -87,7 +87,9 @@ msgstr "il partizionamento manuale richiede una partizione montata su /"
 
 #: kinstaller/backend.py:43
 msgid "manual partitioning on UEFI needs an EFI system partition at /boot/efi"
-msgstr "il partizionamento manuale su UEFI richiede una partizione di sistema EFI su /boot/efi"
+msgstr ""
+"il partizionamento manuale su UEFI richiede una partizione di sistema EFI "
+"su /boot/efi"
 
 #: kinstaller/backend.py:44
 msgid "a mount point is used twice"
@@ -95,7 +97,8 @@ msgstr "un punto di mount è usato due volte"
 
 #: kinstaller/backend.py:45
 msgid "user name must start with a letter and use only a-z, 0-9, '-' and '_'"
-msgstr "il nome utente deve iniziare con una lettera e usare solo a-z, 0-9, '-' e '_'"
+msgstr ""
+"il nome utente deve iniziare con una lettera e usare solo a-z, 0-9, '-' e '_'"
 
 #: kinstaller/backend.py:46
 msgid "the user needs a password"
@@ -119,8 +122,12 @@ msgid "Root password"
 msgstr "Password di root"
 
 #: kinstaller/qml/AccountPage.qml:114
-msgid "Your account can administer the system with sudo; the root account stays locked."
-msgstr "Il tuo account può amministrare il sistema con sudo; l'account root resta bloccato."
+msgid ""
+"Your account can administer the system with sudo; the root account stays "
+"locked."
+msgstr ""
+"Il tuo account può amministrare il sistema con sudo; l'account root resta "
+"bloccato."
 
 #: kinstaller/qml/AccountPage.qml:27
 msgid "Who will use this computer?"
@@ -154,7 +161,8 @@ msgstr "Solo lettere, cifre e '-'."
 msgid "Password"
 msgstr "Password"
 
-#: kinstaller/qml/AccountPage.qml:85 kinstaller/qml/AccountPage.qml:107 kinstaller/qml/DiskPage.qml:266
+#: kinstaller/qml/AccountPage.qml:85 kinstaller/qml/AccountPage.qml:107
+#: kinstaller/qml/DiskPage.qml:266
 msgid "Repeat"
 msgstr "Ripeti"
 
@@ -207,8 +215,12 @@ msgid "Format"
 msgstr "Formatta"
 
 #: kinstaller/qml/DiskPage.qml:214
-msgid "A partition for / is required, and the EFI system partition at /boot/efi (keep it unformatted if another system uses it)."
-msgstr "Serve una partizione per /, e la partizione di sistema EFI su /boot/efi (lasciala non formattata se un altro sistema la usa)."
+msgid ""
+"A partition for / is required, and the EFI system partition at /boot/efi "
+"(keep it unformatted if another system uses it)."
+msgstr ""
+"Serve una partizione per /, e la partizione di sistema EFI su /boot/efi "
+"(lasciala non formattata se un altro sistema la usa)."
 
 #: kinstaller/qml/DiskPage.qml:214
 msgid "A partition for / is required."
@@ -226,9 +238,17 @@ msgstr "Opzioni"
 msgid "File system"
 msgstr "File system"
 
+#: kinstaller/qml/DiskPage.qml:232
+msgid "Btrfs with snapshots (recommended)"
+msgstr "Btrfs con snapshot (consigliato)"
+
 #: kinstaller/qml/DiskPage.qml:237 kinstaller/qml/SummaryPage.qml:22
 msgid "Boot loader"
 msgstr "Boot loader"
+
+#: kinstaller/qml/DiskPage.qml:240
+msgid "GRUB (recommended)"
+msgstr "GRUB (consigliato)"
 
 #: kinstaller/qml/DiskPage.qml:247
 msgid "Encrypt the system (asks for a passphrase at every start)"
@@ -280,8 +300,10 @@ msgid "Install alongside the existing system"
 msgstr "Installa accanto al sistema esistente"
 
 #: kinstaller/qml/DiskPage.qml:87
-msgid "Shrink a partition to make room. You choose which system to start at boot."
-msgstr "Riduci una partizione per fare spazio. All'avvio scegli quale sistema usare."
+msgid ""
+"Shrink a partition to make room. You choose which system to start at boot."
+msgstr ""
+"Riduci una partizione per fare spazio. All'avvio scegli quale sistema usare."
 
 #: kinstaller/qml/DiskPage.qml:88
 msgid "There is no partition here that can be shrunk."
@@ -305,24 +327,35 @@ msgid "Manual partitioning"
 msgstr "Partizionamento manuale"
 
 #: kinstaller/qml/InstallPage.qml:12
-msgid "Kiwi the Bird can't fly, but your new kernel is quick: it uses CachyOS's BORE scheduler."
-msgstr "Kiwi l'uccello non sa volare, ma il tuo nuovo kernel è veloce: usa lo scheduler BORE di CachyOS."
+msgid ""
+"Kiwi the Bird can't fly, but your new kernel is quick: it uses CachyOS's "
+"BORE scheduler."
+msgstr ""
+"Kiwi l'uccello non sa volare, ma il tuo nuovo kernel è veloce: usa lo "
+"scheduler BORE di CachyOS."
 
 #: kinstaller/qml/InstallPage.qml:13
-msgid "Btrfs snapshots are taken before every upgrade. Pick one in the GRUB menu to go back in time."
-msgstr "Prima di ogni aggiornamento vengono creati snapshot Btrfs. Scegline uno nel menu di GRUB per tornare indietro nel tempo."
+msgid ""
+"Btrfs snapshots are taken before every upgrade. Pick one in the GRUB menu to "
+"go back in time."
+msgstr ""
+"Prima di ogni aggiornamento vengono creati snapshot Btrfs. Scegline uno nel "
+"menu di GRUB per tornare indietro nel tempo."
 
 #: kinstaller/qml/InstallPage.qml:14
 msgid "Kiwi Orchard installs apps from Debian and Flathub in one place."
 msgstr "Kiwi Orchard installa app da Debian e Flathub in un unico posto."
 
 #: kinstaller/qml/InstallPage.qml:15
-msgid "Switch between Debian Stable, Testing and Sid any time from Kiwi Welcome."
+msgid ""
+"Switch between Debian Stable, Testing and Sid any time from Kiwi Welcome."
 msgstr "Passa tra Debian Stable, Testing e Sid quando vuoi da Kiwi Welcome."
 
 #: kinstaller/qml/InstallPage.qml:16
 msgid "Real kiwis lay the largest eggs relative to body size of any bird."
-msgstr "In proporzione al corpo, i veri kiwi depongono le uova più grandi di tutti gli uccelli."
+msgstr ""
+"In proporzione al corpo, i veri kiwi depongono le uova più grandi di tutti "
+"gli uccelli."
 
 #: kinstaller/qml/InstallPage.qml:46
 msgid "All done!"
@@ -334,7 +367,8 @@ msgstr "L'installazione non è riuscita"
 
 #: kinstaller/qml/InstallPage.qml:61
 msgid "Kiwi Linux is installed. Restart and remove the installation medium."
-msgstr "Kiwi Linux è installato. Riavvia e rimuovi il supporto di installazione."
+msgstr ""
+"Kiwi Linux è installato. Riavvia e rimuovi il supporto di installazione."
 
 #: kinstaller/qml/InstallPage.qml:62
 msgid "The full log is in /var/log/kiwi-install.log."
@@ -422,8 +456,12 @@ msgid "Use the terminal installer?"
 msgstr "Usare l'installer da terminale?"
 
 #: kinstaller/qml/Main.qml:191
-msgid "Kinstaller will close and kiwiinstall will open in a terminal. It offers the same options as a menu, and can save and load install.json files."
-msgstr "Kinstaller si chiuderà e kiwiinstall si aprirà in un terminale. Offre le stesse opzioni come menu e può salvare e caricare file install.json."
+msgid ""
+"Kinstaller will close and kiwiinstall will open in a terminal. It offers the "
+"same options as a menu, and can save and load install.json files."
+msgstr ""
+"Kinstaller si chiuderà e kiwiinstall si aprirà in un terminale. Offre le "
+"stesse opzioni come menu e può salvare e caricare file install.json."
 
 #: kinstaller/qml/Main.qml:198
 #, qt-format
@@ -544,16 +582,22 @@ msgid "Save these settings…"
 msgstr "Salva queste impostazioni…"
 
 #: kinstaller/qml/SummaryPage.qml:46
-msgid "Saved to /tmp/kiwi-install.json (passwords as hashes, no passphrase). kiwiinstall --config can use it."
-msgstr "Salvato in /tmp/kiwi-install.json (password come hash, senza passphrase). kiwiinstall --config può usarlo."
+msgid ""
+"Saved to /tmp/kiwi-install.json (passwords as hashes, no passphrase). "
+"kiwiinstall --config can use it."
+msgstr ""
+"Salvato in /tmp/kiwi-install.json (password come hash, senza passphrase). "
+"kiwiinstall --config può usarlo."
 
 #: kinstaller/qml/SummaryPage.qml:47
 msgid "Could not save."
 msgstr "Impossibile salvare."
 
 #: kinstaller/qml/SystemPage.qml:10
-msgid "Kiwi Linux follows a Debian branch. You can switch later in Kiwi Welcome."
-msgstr "Kiwi Linux segue un ramo di Debian. Puoi cambiarlo più tardi in Kiwi Welcome."
+msgid ""
+"Kiwi Linux follows a Debian branch. You can switch later in Kiwi Welcome."
+msgstr ""
+"Kiwi Linux segue un ramo di Debian. Puoi cambiarlo più tardi in Kiwi Welcome."
 
 #: kinstaller/qml/SystemPage.qml:16
 msgid "Stable"
@@ -584,8 +628,12 @@ msgid "Keep the CachyOS kernel up to date"
 msgstr "Mantieni aggiornato il kernel CachyOS"
 
 #: kinstaller/qml/SystemPage.qml:46
-msgid "Kiwi checks for a new BORE kernel a couple of minutes after every start and installs it in the background. A snapshot is taken first."
-msgstr "Kiwi cerca un nuovo kernel BORE un paio di minuti dopo ogni avvio e lo installa in background. Prima viene creato uno snapshot."
+msgid ""
+"Kiwi checks for a new BORE kernel a couple of minutes after every start and "
+"installs it in the background. A snapshot is taken first."
+msgstr ""
+"Kiwi cerca un nuovo kernel BORE un paio di minuti dopo ogni avvio e lo "
+"installa in background. Prima viene creato uno snapshot."
 
 #: kinstaller/qml/SystemPage.qml:9
 msgid "Updates"
@@ -596,8 +644,14 @@ msgid "Welcome to Kiwi Linux"
 msgstr "Benvenuto in Kiwi Linux"
 
 #: kinstaller/qml/WelcomePage.qml:26
-msgid "Kiwi the Bird will walk you through a few questions, then copy Kiwi Linux to your computer. It takes about ten minutes. Nothing changes on your disks until you press Install."
-msgstr "Kiwi l'uccello ti farà qualche domanda, poi copierà Kiwi Linux sul tuo computer. Ci vogliono circa dieci minuti. Sui tuoi dischi non cambia nulla finché non premi Installa."
+msgid ""
+"Kiwi the Bird will walk you through a few questions, then copy Kiwi Linux to "
+"your computer. It takes about ten minutes. Nothing changes on your disks "
+"until you press Install."
+msgstr ""
+"Kiwi l'uccello ti farà qualche domanda, poi copierà Kiwi Linux sul tuo "
+"computer. Ci vogliono circa dieci minuti. Sui tuoi dischi non cambia nulla "
+"finché non premi Installa."
 
 #: kinstaller/qml/WelcomePage.qml:36
 msgid "Looking for disks…"
@@ -615,4 +669,3 @@ msgstr "Almeno 2 GiB di memoria (%1)"
 #: kinstaller/qml/WelcomePage.qml:39
 msgid "Internet connection (optional)"
 msgstr "Connessione a Internet (facoltativa)"
-
