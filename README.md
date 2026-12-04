@@ -24,7 +24,7 @@ Website: <https://kiwi-linux.github.io>
 | `build/` | Live ISO: Docker + live-build config, `build.sh`, VM and install tests |
 | `apt-repo/` | Published to [Kiwi-Linux/apt](https://github.com/Kiwi-Linux/apt): repo scripts and CI |
 | `website/` | Published to [Kiwi-Linux/kiwi-linux.github.io](https://github.com/Kiwi-Linux/kiwi-linux.github.io) |
-| `.github/workflows/iso.yml` | Weekly and on-demand ISO builds |
+| `.github/workflows/iso.yml` | Weekly, on-demand and tagged ISO builds, uploaded to [SourceForge](https://sourceforge.net/projects/kiwi-linux/files/) |
 
 ### Packages
 

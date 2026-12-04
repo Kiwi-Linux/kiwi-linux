@@ -89,4 +89,4 @@ welcome, Plymouth), wallpapers, SDDM theme, Plymouth theme, Plasma color scheme
 6. ✅ `kiwi-orchard` (package manager: `kiwi-orchard` window + `orchard` CLI, AppStream catalog over apt + Flathub)
 7. ✅ `kiwi-welcome`
 8. Apt repo publishing CI ✅, ISO CI ✅ (`.github/workflows/iso.yml`), README ✅;
-   open: ISO hosting (GitHub release assets max 2 GiB), more polish
+   ISO hosting on SourceForge (`releases/<tag>/`, `weekly/<branch>/`; needs the `SF_*` secrets); open: more polish
