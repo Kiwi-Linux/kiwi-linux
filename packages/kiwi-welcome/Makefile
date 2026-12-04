@@ -11,8 +11,10 @@ install:
 	install -m644 kiwi_welcome/*.py kiwi_welcome/apps.json $(PYDIR)/
 	install -m644 kiwi_welcome/qml/*.qml $(PYDIR)/qml/
 	install -Dm755 bin/kiwi-welcome $(DESTDIR)/usr/bin/kiwi-welcome
-	install -Dm644 data/org.kiwilinux.welcome.desktop $(DESTDIR)/usr/share/applications/org.kiwilinux.welcome.desktop
-	install -Dm644 data/org.kiwilinux.welcome-autostart.desktop $(DESTDIR)/etc/xdg/autostart/org.kiwilinux.welcome.desktop
+	install -d $(DESTDIR)/usr/share/applications
+	msgfmt --desktop --template data/org.kiwilinux.welcome.desktop -d po -o $(DESTDIR)/usr/share/applications/org.kiwilinux.welcome.desktop
+	install -d $(DESTDIR)/etc/xdg/autostart
+	msgfmt --desktop --template data/org.kiwilinux.welcome-autostart.desktop -d po -o $(DESTDIR)/etc/xdg/autostart/org.kiwilinux.welcome.desktop
 clean:
 	rm -rf kiwi_welcome/__pycache__
 .PHONY: all install clean

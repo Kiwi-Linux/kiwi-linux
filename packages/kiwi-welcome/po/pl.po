@@ -4,10 +4,27 @@ msgstr ""
 "PO-Revision-Date: 2026-12-04 12:28+0000\n"
 "Last-Translator: Kiwi Linux\n"
 "Language-Team: Kiwi Linux\n"
+"Language: pl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Language: pl\n"
 "Content-Transfer-Encoding: 8bit\n"
+
+#: data/org.kiwilinux.welcome-autostart.desktop:3
+#: data/org.kiwilinux.welcome.desktop:3
+msgid "Kiwi Welcome"
+msgstr "Kiwi Welcome"
+
+#: data/org.kiwilinux.welcome.desktop:10
+msgid "welcome;setup;drivers;nvidia;branch;stable;testing;sid;kernel;"
+msgstr "powitanie;konfiguracja;sterowniki;gałąź;jądro;welcome;setup;drivers;nvidia;branch;stable;testing;sid;kernel;"
+
+#: data/org.kiwilinux.welcome.desktop:4
+msgid "Welcome and setup"
+msgstr "Powitanie i konfiguracja"
+
+#: data/org.kiwilinux.welcome.desktop:5
+msgid "Pick apps, install drivers, choose the Debian branch and kernel updates"
+msgstr "Wybierz aplikacje, zainstaluj sterowniki, wybierz gałąź Debiana i aktualizacje jądra"
 
 #: kiwi_welcome/app.py:134
 msgid "Installing 1 app from Debian"
@@ -293,8 +310,11 @@ msgid "Gaming tools"
 msgstr "Narzędzia dla graczy"
 
 #: kiwi_welcome/drivers.py:103
-msgid "GameMode (lets games ask for full CPU speed) and MangoHud (FPS overlay)."
-msgstr "GameMode (pozwala grom prosić o pełną moc procesora) i MangoHud (licznik FPS)."
+msgid ""
+"GameMode (lets games ask for full CPU speed) and MangoHud (FPS overlay)."
+msgstr ""
+"GameMode (pozwala grom prosić o pełną moc procesora) i MangoHud (licznik "
+"FPS)."
 
 #: kiwi_welcome/drivers.py:62
 msgid "NVIDIA graphics driver"
@@ -302,8 +322,12 @@ msgstr "Sterownik graficzny NVIDIA"
 
 #: kiwi_welcome/drivers.py:63
 #, python-brace-format
-msgid "For {device}. NVIDIA's own driver from Debian, built for your kernel. Needed for good 3D performance, CUDA and most games."
-msgstr "Dla {device}. Własny sterownik NVIDIA z Debiana, zbudowany dla twojego jądra. Potrzebny do dobrej wydajności 3D, CUDA i większości gier."
+msgid ""
+"For {device}. NVIDIA's own driver from Debian, built for your kernel. Needed "
+"for good 3D performance, CUDA and most games."
+msgstr ""
+"Dla {device}. Własny sterownik NVIDIA z Debiana, zbudowany dla twojego "
+"jądra. Potrzebny do dobrej wydajności 3D, CUDA i większości gier."
 
 #: kiwi_welcome/drivers.py:69
 msgid "AMD graphics extras"
@@ -338,7 +362,8 @@ msgstr "Aktualizacje procesora Intel"
 
 #: kiwi_welcome/drivers.py:91 kiwi_welcome/drivers.py:95
 msgid "Microcode with fixes for stability and security problems in the CPU."
-msgstr "Mikrokod z poprawkami problemów ze stabilnością i bezpieczeństwem procesora."
+msgstr ""
+"Mikrokod z poprawkami problemów ze stabilnością i bezpieczeństwem procesora."
 
 #: kiwi_welcome/drivers.py:94
 msgid "AMD processor updates"
@@ -350,7 +375,8 @@ msgstr "Obsługa drukarek i skanerów"
 
 #: kiwi_welcome/drivers.py:99
 msgid "Drivers for most printers and scanners, and the printer settings page."
-msgstr "Sterowniki do większości drukarek i skanerów oraz strona ustawień drukarek."
+msgstr ""
+"Sterowniki do większości drukarek i skanerów oraz strona ustawień drukarek."
 
 #: kiwi_welcome/qml/AppsPage.qml:13
 msgid "Pick your apps"
@@ -358,7 +384,9 @@ msgstr "Wybierz aplikacje"
 
 #: kiwi_welcome/qml/AppsPage.qml:18
 msgid "Tick what you want and press Install. Kiwi Orchard has thousands more."
-msgstr "Zaznacz, co chcesz, i naciśnij Zainstaluj. Kiwi Orchard ma ich jeszcze tysiące."
+msgstr ""
+"Zaznacz, co chcesz, i naciśnij Zainstaluj. Kiwi Orchard ma ich jeszcze "
+"tysiące."
 
 #: kiwi_welcome/qml/AppsPage.qml:21
 msgid "Open Orchard"
@@ -398,8 +426,12 @@ msgid "Snapshots and recovery"
 msgstr "Migawki i przywracanie"
 
 #: kiwi_welcome/qml/DonePage.qml:40
-msgid "In a terminal: orchard install, orchard upgrade, kiwi-branch, kiwi-kernel-update"
-msgstr "W terminalu: orchard install, orchard upgrade, kiwi-branch, kiwi-kernel-update"
+msgid ""
+"In a terminal: orchard install, orchard upgrade, kiwi-branch, kiwi-kernel-"
+"update"
+msgstr ""
+"W terminalu: orchard install, orchard upgrade, kiwi-branch, kiwi-kernel-"
+"update"
 
 #: kiwi_welcome/qml/DriversPage.qml:14 kiwi_welcome/qml/Main.qml:19
 msgid "Drivers"
@@ -414,8 +446,14 @@ msgid "Recommended"
 msgstr "Zalecane"
 
 #: kiwi_welcome/qml/DriversPage.qml:81
-msgid "Some of these come from Debian's non-free section. NVIDIA's driver is compiled for your kernel during installation, which takes a few minutes; restart afterwards."
-msgstr "Niektóre pochodzą z sekcji non-free Debiana. Sterownik NVIDIA jest kompilowany dla twojego jądra podczas instalacji, co zajmuje kilka minut; potem uruchom komputer ponownie."
+msgid ""
+"Some of these come from Debian's non-free section. NVIDIA's driver is "
+"compiled for your kernel during installation, which takes a few minutes; "
+"restart afterwards."
+msgstr ""
+"Niektóre pochodzą z sekcji non-free Debiana. Sterownik NVIDIA jest "
+"kompilowany dla twojego jądra podczas instalacji, co zajmuje kilka minut; "
+"potem uruchom komputer ponownie."
 
 #: kiwi_welcome/qml/Main.qml:117
 msgid "Finished"
@@ -472,8 +510,12 @@ msgstr "Gałąź Debiana"
 
 #: kiwi_welcome/qml/SystemPage.qml:23
 #, qt-format
-msgid "Kiwi Linux is built on Debian and follows one of its branches. You are on <b>%1</b>."
-msgstr "Kiwi Linux bazuje na Debianie i podąża za jedną z jego gałęzi. Używasz gałęzi <b>%1</b>."
+msgid ""
+"Kiwi Linux is built on Debian and follows one of its branches. You are on "
+"<b>%1</b>."
+msgstr ""
+"Kiwi Linux bazuje na Debianie i podąża za jedną z jego gałęzi. Używasz "
+"gałęzi <b>%1</b>."
 
 #: kiwi_welcome/qml/SystemPage.qml:29
 msgid "Stable"
@@ -481,7 +523,9 @@ msgstr "Stable"
 
 #: kiwi_welcome/qml/SystemPage.qml:29
 msgid "Changes rarely: security and bug fixes. The safest choice."
-msgstr "Zmienia się rzadko: poprawki bezpieczeństwa i błędów. Najbezpieczniejszy wybór."
+msgstr ""
+"Zmienia się rzadko: poprawki bezpieczeństwa i błędów. Najbezpieczniejszy "
+"wybór."
 
 #: kiwi_welcome/qml/SystemPage.qml:30
 msgid "Testing"
@@ -506,8 +550,12 @@ msgstr "%1 (obecna)"
 
 #: kiwi_welcome/qml/SystemPage.qml:51
 #, qt-format
-msgid "Moving to an older branch does not downgrade anything: your packages stay at their current versions until %1 catches up with them."
-msgstr "Przejście na starszą gałąź niczego nie obniża: pakiety zostają w obecnych wersjach, dopóki %1 ich nie dogoni."
+msgid ""
+"Moving to an older branch does not downgrade anything: your packages stay at "
+"their current versions until %1 catches up with them."
+msgstr ""
+"Przejście na starszą gałąź niczego nie obniża: pakiety zostają w obecnych "
+"wersjach, dopóki %1 ich nie dogoni."
 
 #: kiwi_welcome/qml/SystemPage.qml:55
 #, qt-format
@@ -524,7 +572,8 @@ msgstr "Jądro CachyOS"
 
 #: kiwi_welcome/qml/SystemPage.qml:68
 msgid "Check for a new BORE kernel after every start and install it"
-msgstr "Po każdym uruchomieniu sprawdzaj, czy jest nowe jądro BORE, i instaluj je"
+msgstr ""
+"Po każdym uruchomieniu sprawdzaj, czy jest nowe jądro BORE, i instaluj je"
 
 #: kiwi_welcome/qml/SystemPage.qml:78
 msgid "Update now"
@@ -545,18 +594,29 @@ msgstr "Przejść na Debiana %1?"
 
 #: kiwi_welcome/qml/SystemPage.qml:99
 #, qt-format
-msgid "Kiwi will take a snapshot, point apt at %1 and run a full upgrade. This downloads a lot and can take a while. Keep the computer plugged in."
-msgstr "Kiwi utworzy migawkę, przestawi apt na %1 i wykona pełną aktualizację. To dużo pobierania i może potrwać. Nie odłączaj komputera od zasilania."
+msgid ""
+"Kiwi will take a snapshot, point apt at %1 and run a full upgrade. This "
+"downloads a lot and can take a while. Keep the computer plugged in."
+msgstr ""
+"Kiwi utworzy migawkę, przestawi apt na %1 i wykona pełną aktualizację. To "
+"dużo pobierania i może potrwać. Nie odłączaj komputera od zasilania."
 
 #: kiwi_welcome/qml/WelcomePage.qml:15
 msgid "Hello! I'm Kiwi."
 msgstr "Cześć! Jestem Kiwi."
 
 #: kiwi_welcome/qml/WelcomePage.qml:24
-msgid "Let's get your new system ready. In a few steps you can pick your apps, install drivers for your hardware and choose how Kiwi Linux keeps itself up to date. Everything here can be changed later: open Kiwi Welcome from the app menu any time."
-msgstr "Przygotujmy twój nowy system. W kilku krokach wybierzesz aplikacje, zainstalujesz sterowniki do swojego sprzętu i zdecydujesz, jak Kiwi Linux ma się aktualizować. Wszystko można później zmienić: otwórz Kiwi Welcome z menu aplikacji w dowolnej chwili."
+msgid ""
+"Let's get your new system ready. In a few steps you can pick your apps, "
+"install drivers for your hardware and choose how Kiwi Linux keeps itself up "
+"to date. Everything here can be changed later: open Kiwi Welcome from the "
+"app menu any time."
+msgstr ""
+"Przygotujmy twój nowy system. W kilku krokach wybierzesz aplikacje, "
+"zainstalujesz sterowniki do swojego sprzętu i zdecydujesz, jak Kiwi Linux ma "
+"się aktualizować. Wszystko można później zmienić: otwórz Kiwi Welcome z menu "
+"aplikacji w dowolnej chwili."
 
 #: kiwi_welcome/qml/WelcomePage.qml:29
 msgid "You are in the live session: changes here are lost when you restart."
 msgstr "Jesteś w sesji live: zmiany przepadną po ponownym uruchomieniu."
-

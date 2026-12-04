@@ -10,8 +10,10 @@ install:
 	install -m644 kinstaller/*.py $(PYDIR)/
 	install -m644 kinstaller/qml/*.qml $(PYDIR)/qml/
 	install -Dm755 bin/kinstaller $(DESTDIR)/usr/bin/kinstaller
-	install -Dm644 data/org.kiwilinux.kinstaller.desktop $(DESTDIR)/usr/share/applications/org.kiwilinux.kinstaller.desktop
-	install -Dm644 data/kiwiinstall.desktop $(DESTDIR)/usr/share/applications/kiwiinstall.desktop
+	install -d $(DESTDIR)/usr/share/applications
+	msgfmt --desktop --template data/org.kiwilinux.kinstaller.desktop -d po -o $(DESTDIR)/usr/share/applications/org.kiwilinux.kinstaller.desktop
+	install -d $(DESTDIR)/usr/share/applications
+	msgfmt --desktop --template data/kiwiinstall.desktop -d po -o $(DESTDIR)/usr/share/applications/kiwiinstall.desktop
 clean:
 	rm -rf kinstaller/__pycache__
 .PHONY: all install clean

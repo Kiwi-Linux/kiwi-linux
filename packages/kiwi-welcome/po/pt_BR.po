@@ -9,6 +9,23 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+#: data/org.kiwilinux.welcome-autostart.desktop:3
+#: data/org.kiwilinux.welcome.desktop:3
+msgid "Kiwi Welcome"
+msgstr "Kiwi Welcome"
+
+#: data/org.kiwilinux.welcome.desktop:10
+msgid "welcome;setup;drivers;nvidia;branch;stable;testing;sid;kernel;"
+msgstr "boas-vindas;configuração;drivers;ramo;kernel;welcome;setup;drivers;nvidia;branch;stable;testing;sid;kernel;"
+
+#: data/org.kiwilinux.welcome.desktop:4
+msgid "Welcome and setup"
+msgstr "Boas-vindas e configuração"
+
+#: data/org.kiwilinux.welcome.desktop:5
+msgid "Pick apps, install drivers, choose the Debian branch and kernel updates"
+msgstr "Escolha aplicativos, instale drivers, escolha o ramo do Debian e as atualizações do kernel"
+
 #: kiwi_welcome/app.py:134
 msgid "Installing 1 app from Debian"
 msgstr "Instalando 1 aplicativo do Debian"

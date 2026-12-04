@@ -9,6 +9,26 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+#: data/kiwiinstall.desktop:3
+msgid "Kiwi terminal installer"
+msgstr "Установщик Kiwi в терминале"
+
+#: data/kiwiinstall.desktop:4
+msgid "Install Kiwi Linux from a terminal menu"
+msgstr "Установка Kiwi Linux через меню в терминале"
+
+#: data/org.kiwilinux.kinstaller.desktop:10
+msgid "install;installer;setup;disk;"
+msgstr "установка;установщик;настройка;диск;install;installer;setup;disk;"
+
+#: data/org.kiwilinux.kinstaller.desktop:4
+msgid "System installer"
+msgstr "Установщик системы"
+
+#: data/org.kiwilinux.kinstaller.desktop:5
+msgid "Install Kiwi Linux on this computer"
+msgstr "Установить Kiwi Linux на этот компьютер"
+
 #: kinstaller/backend.py:119 kinstaller/backend.py:120
 msgid "Default"
 msgstr "По умолчанию"
@@ -113,6 +133,7 @@ msgid "user name '{name}' is reserved"
 msgstr "имя пользователя '{name}' зарезервировано"
 
 #: kinstaller/main.py:29 kinstaller/qml/Main.qml:12
+#: data/org.kiwilinux.kinstaller.desktop:3
 msgid "Install Kiwi Linux"
 msgstr "Установка Kiwi Linux"
 

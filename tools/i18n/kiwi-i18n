@@ -7,8 +7,9 @@
   tools/i18n/kiwi-i18n new LANG [APP...] start po/LANG.po from the template
   tools/i18n/kiwi-i18n stats [APP...]    how much of each language is translated
 
-Strings are found in qsTr("...") in QML, _("...") in Python, and (kiwi-welcome)
-the "name"/"description" fields of apps.json. Needs gettext (msgmerge, msgfmt).
+Strings are found in qsTr("...") in QML, _("...") in Python, the Name, GenericName,
+Comment and Keywords of data/*.desktop, and (kiwi-welcome) the category names and app
+summaries of apps.json. Needs gettext (msgmerge, msgfmt).
 """
 import json
 import os
@@ -26,6 +27,7 @@ APPS = {  # app -> (python package dir, gettext domain)
 }
 QS = re.compile(r'qsTr\(\s*"((?:[^"\\]|\\.)*)"')
 MORE = re.compile(r'\s*(?:"((?:[^"\\]|\\.)*)"|\'((?:[^\'\\]|\\.)*)\')')
+DESKTOP_KEYS = ("Name", "GenericName", "Comment", "Keywords")   # translated in data/*.desktop
 PY = re.compile(r'(?<![A-Za-z0-9_])(?:N_|_)\(\s*(?:"((?:[^"\\]|\\.)*)"|\'((?:[^\'\\]|\\.)*)\')')
 
 
@@ -69,7 +71,22 @@ def strings(app):
                     for a in c.get("apps", []):
                         if a.get("summary"):
                             found.setdefault(a["summary"], []).append(f"{rel}:app")
+    data = os.path.join(base, "data")
+    for f in sorted(os.listdir(data)) if os.path.isdir(data) else []:
+        if f.endswith(".desktop"):
+            for n, line in enumerate(open(os.path.join(data, f), encoding="utf-8"), 1):
+                key, _sep, value = line.rstrip("\n").partition("=")
+                if key in DESKTOP_KEYS and value:
+                    found.setdefault(value, []).append(f"data/{f}:{n}")
     return found
+
+
+def linguas(app):
+    """po/LINGUAS lists the languages; msgfmt --desktop needs it."""
+    podir = os.path.join(ROOT, "packages", app, "po")
+    langs = sorted(f[:-3] for f in os.listdir(podir) if f.endswith(".po"))
+    with open(os.path.join(podir, "LINGUAS"), "w") as fh:
+        fh.write("\n".join(langs) + "\n")
 
 
 def extract(app):
@@ -99,6 +116,7 @@ def update(app):
         if f.endswith(".po"):
             subprocess.run(["msgmerge", "-q", "--backup=none", "--no-fuzzy-matching", "-U",
                             os.path.join(podir, f), pot], check=True)
+    linguas(app)
 
 
 def new(lang, app):
@@ -112,6 +130,7 @@ def new(lang, app):
         f'"Content-Type: text/plain; charset=UTF-8\\n"\n"Language: {lang}\\n"', 1).replace(
         "YEAR-MO-DA HO:MI+ZONE", time.strftime("%Y-%m-%d %H:%M+0000", time.gmtime()), 1)
     open(po, "w", encoding="utf-8").write(text)
+    linguas(app)
     print(f"created {os.path.relpath(po, ROOT)}")
 
 

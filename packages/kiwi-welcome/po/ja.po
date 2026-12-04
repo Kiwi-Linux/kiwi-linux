@@ -4,10 +4,27 @@ msgstr ""
 "PO-Revision-Date: 2026-12-04 12:32+0000\n"
 "Last-Translator: Kiwi Linux\n"
 "Language-Team: Kiwi Linux\n"
+"Language: ja\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Language: ja\n"
 "Content-Transfer-Encoding: 8bit\n"
+
+#: data/org.kiwilinux.welcome-autostart.desktop:3
+#: data/org.kiwilinux.welcome.desktop:3
+msgid "Kiwi Welcome"
+msgstr "Kiwi Welcome"
+
+#: data/org.kiwilinux.welcome.desktop:10
+msgid "welcome;setup;drivers;nvidia;branch;stable;testing;sid;kernel;"
+msgstr "ようこそ;セットアップ;ドライバー;ブランチ;カーネル;welcome;setup;drivers;nvidia;branch;stable;testing;sid;kernel;"
+
+#: data/org.kiwilinux.welcome.desktop:4
+msgid "Welcome and setup"
+msgstr "ようこそとセットアップ"
+
+#: data/org.kiwilinux.welcome.desktop:5
+msgid "Pick apps, install drivers, choose the Debian branch and kernel updates"
+msgstr "アプリの選択、ドライバーのインストール、Debian ブランチとカーネル更新の設定"
 
 #: kiwi_welcome/app.py:134
 msgid "Installing 1 app from Debian"
@@ -293,8 +310,11 @@ msgid "Gaming tools"
 msgstr "ゲーム用ツール"
 
 #: kiwi_welcome/drivers.py:103
-msgid "GameMode (lets games ask for full CPU speed) and MangoHud (FPS overlay)."
-msgstr "GameMode (ゲームが CPU の全性能を要求できるようにする) と MangoHud (FPS 表示)。"
+msgid ""
+"GameMode (lets games ask for full CPU speed) and MangoHud (FPS overlay)."
+msgstr ""
+"GameMode (ゲームが CPU の全性能を要求できるようにする) と MangoHud (FPS 表"
+"示)。"
 
 #: kiwi_welcome/drivers.py:62
 msgid "NVIDIA graphics driver"
@@ -302,8 +322,12 @@ msgstr "NVIDIA グラフィックスドライバー"
 
 #: kiwi_welcome/drivers.py:63
 #, python-brace-format
-msgid "For {device}. NVIDIA's own driver from Debian, built for your kernel. Needed for good 3D performance, CUDA and most games."
-msgstr "{device} 用。Debian が提供する NVIDIA 純正ドライバーを、お使いのカーネル向けにビルドします。3D 性能、CUDA、多くのゲームに必要です。"
+msgid ""
+"For {device}. NVIDIA's own driver from Debian, built for your kernel. Needed "
+"for good 3D performance, CUDA and most games."
+msgstr ""
+"{device} 用。Debian が提供する NVIDIA 純正ドライバーを、お使いのカーネル向け"
+"にビルドします。3D 性能、CUDA、多くのゲームに必要です。"
 
 #: kiwi_welcome/drivers.py:69
 msgid "AMD graphics extras"
@@ -350,7 +374,8 @@ msgstr "プリンターとスキャナーのサポート"
 
 #: kiwi_welcome/drivers.py:99
 msgid "Drivers for most printers and scanners, and the printer settings page."
-msgstr "ほとんどのプリンターとスキャナーのドライバー、およびプリンター設定ページ。"
+msgstr ""
+"ほとんどのプリンターとスキャナーのドライバー、およびプリンター設定ページ。"
 
 #: kiwi_welcome/qml/AppsPage.qml:13
 msgid "Pick your apps"
@@ -358,7 +383,9 @@ msgstr "アプリを選ぶ"
 
 #: kiwi_welcome/qml/AppsPage.qml:18
 msgid "Tick what you want and press Install. Kiwi Orchard has thousands more."
-msgstr "必要なものにチェックを入れて「インストール」を押してください。Kiwi Orchard には他にも数千のアプリがあります。"
+msgstr ""
+"必要なものにチェックを入れて「インストール」を押してください。Kiwi Orchard に"
+"は他にも数千のアプリがあります。"
 
 #: kiwi_welcome/qml/AppsPage.qml:21
 msgid "Open Orchard"
@@ -398,8 +425,12 @@ msgid "Snapshots and recovery"
 msgstr "スナップショットと復元"
 
 #: kiwi_welcome/qml/DonePage.qml:40
-msgid "In a terminal: orchard install, orchard upgrade, kiwi-branch, kiwi-kernel-update"
-msgstr "ターミナルでは: orchard install、orchard upgrade、kiwi-branch、kiwi-kernel-update"
+msgid ""
+"In a terminal: orchard install, orchard upgrade, kiwi-branch, kiwi-kernel-"
+"update"
+msgstr ""
+"ターミナルでは: orchard install、orchard upgrade、kiwi-branch、kiwi-kernel-"
+"update"
 
 #: kiwi_welcome/qml/DriversPage.qml:14 kiwi_welcome/qml/Main.qml:19
 msgid "Drivers"
@@ -407,15 +438,22 @@ msgstr "ドライバー"
 
 #: kiwi_welcome/qml/DriversPage.qml:19
 msgid "Kiwi looked at your hardware. The recommended ones are already ticked."
-msgstr "Kiwi がハードウェアを調べました。推奨のものには既にチェックが入っています。"
+msgstr ""
+"Kiwi がハードウェアを調べました。推奨のものには既にチェックが入っています。"
 
 #: kiwi_welcome/qml/DriversPage.qml:64
 msgid "Recommended"
 msgstr "推奨"
 
 #: kiwi_welcome/qml/DriversPage.qml:81
-msgid "Some of these come from Debian's non-free section. NVIDIA's driver is compiled for your kernel during installation, which takes a few minutes; restart afterwards."
-msgstr "一部は Debian の non-free セクションから提供されます。NVIDIA ドライバーはインストール中にお使いのカーネル向けにコンパイルされるため数分かかります。完了後に再起動してください。"
+msgid ""
+"Some of these come from Debian's non-free section. NVIDIA's driver is "
+"compiled for your kernel during installation, which takes a few minutes; "
+"restart afterwards."
+msgstr ""
+"一部は Debian の non-free セクションから提供されます。NVIDIA ドライバーはイン"
+"ストール中にお使いのカーネル向けにコンパイルされるため数分かかります。完了後"
+"に再起動してください。"
 
 #: kiwi_welcome/qml/Main.qml:117
 msgid "Finished"
@@ -472,8 +510,12 @@ msgstr "Debian ブランチ"
 
 #: kiwi_welcome/qml/SystemPage.qml:23
 #, qt-format
-msgid "Kiwi Linux is built on Debian and follows one of its branches. You are on <b>%1</b>."
-msgstr "Kiwi Linux は Debian をベースにしており、そのブランチの 1 つに従います。現在は <b>%1</b> です。"
+msgid ""
+"Kiwi Linux is built on Debian and follows one of its branches. You are on "
+"<b>%1</b>."
+msgstr ""
+"Kiwi Linux は Debian をベースにしており、そのブランチの 1 つに従います。現在"
+"は <b>%1</b> です。"
 
 #: kiwi_welcome/qml/SystemPage.qml:29
 msgid "Stable"
@@ -506,8 +548,12 @@ msgstr "%1 (現在)"
 
 #: kiwi_welcome/qml/SystemPage.qml:51
 #, qt-format
-msgid "Moving to an older branch does not downgrade anything: your packages stay at their current versions until %1 catches up with them."
-msgstr "古いブランチに移ってもダウングレードはされません。%1 が追いつくまで、パッケージは現在のバージョンのままです。"
+msgid ""
+"Moving to an older branch does not downgrade anything: your packages stay at "
+"their current versions until %1 catches up with them."
+msgstr ""
+"古いブランチに移ってもダウングレードはされません。%1 が追いつくまで、パッケー"
+"ジは現在のバージョンのままです。"
 
 #: kiwi_welcome/qml/SystemPage.qml:55
 #, qt-format
@@ -536,7 +582,8 @@ msgstr "すべて更新"
 
 #: kiwi_welcome/qml/SystemPage.qml:86
 msgid "Debian packages and Flatpak apps. Kiwi Orchard shows the details."
-msgstr "Debian パッケージと Flatpak アプリ。詳細は Kiwi Orchard で確認できます。"
+msgstr ""
+"Debian パッケージと Flatpak アプリ。詳細は Kiwi Orchard で確認できます。"
 
 #: kiwi_welcome/qml/SystemPage.qml:94
 #, qt-format
@@ -545,18 +592,30 @@ msgstr "Debian %1 に切り替えますか?"
 
 #: kiwi_welcome/qml/SystemPage.qml:99
 #, qt-format
-msgid "Kiwi will take a snapshot, point apt at %1 and run a full upgrade. This downloads a lot and can take a while. Keep the computer plugged in."
-msgstr "Kiwi はスナップショットを作成し、apt を %1 に向けて完全アップグレードを実行します。大量のダウンロードがあり、時間がかかることがあります。電源に接続したままにしてください。"
+msgid ""
+"Kiwi will take a snapshot, point apt at %1 and run a full upgrade. This "
+"downloads a lot and can take a while. Keep the computer plugged in."
+msgstr ""
+"Kiwi はスナップショットを作成し、apt を %1 に向けて完全アップグレードを実行し"
+"ます。大量のダウンロードがあり、時間がかかることがあります。電源に接続したま"
+"まにしてください。"
 
 #: kiwi_welcome/qml/WelcomePage.qml:15
 msgid "Hello! I'm Kiwi."
 msgstr "こんにちは! Kiwi です。"
 
 #: kiwi_welcome/qml/WelcomePage.qml:24
-msgid "Let's get your new system ready. In a few steps you can pick your apps, install drivers for your hardware and choose how Kiwi Linux keeps itself up to date. Everything here can be changed later: open Kiwi Welcome from the app menu any time."
-msgstr "新しいシステムの準備をしましょう。数ステップでアプリを選び、ハードウェア用のドライバーをインストールし、Kiwi Linux の更新方法を決められます。ここでの設定は後から変更できます。アプリメニューからいつでも Kiwi Welcome を開いてください。"
+msgid ""
+"Let's get your new system ready. In a few steps you can pick your apps, "
+"install drivers for your hardware and choose how Kiwi Linux keeps itself up "
+"to date. Everything here can be changed later: open Kiwi Welcome from the "
+"app menu any time."
+msgstr ""
+"新しいシステムの準備をしましょう。数ステップでアプリを選び、ハードウェア用の"
+"ドライバーをインストールし、Kiwi Linux の更新方法を決められます。ここでの設定"
+"は後から変更できます。アプリメニューからいつでも Kiwi Welcome を開いてくださ"
+"い。"
 
 #: kiwi_welcome/qml/WelcomePage.qml:29
 msgid "You are in the live session: changes here are lost when you restart."
 msgstr "ライブセッション中です。再起動すると変更は失われます。"
-
