@@ -83,7 +83,7 @@ release notes as the folder's README) and creates a GitHub release with the note
 ## Translations
 
 Welcome, Orchard and Kinstaller use gettext catalogs in `packages/<app>/po/`
-(currently de, es, fr, pt_BR). QML marks strings with `qsTr()`, Python with `_()`.
+(currently de, es, fr, it, pl, pt_BR, sv). QML marks strings with `qsTr()`, Python with `_()`.
 
 ```
 tools/i18n/kiwi-i18n new it            # start po/it.po in every app

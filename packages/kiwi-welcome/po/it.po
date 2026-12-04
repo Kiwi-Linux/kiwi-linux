@@ -1,0 +1,562 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: kiwi-welcome\n"
+"PO-Revision-Date: 2026-12-04 12:28+0000\n"
+"Last-Translator: Kiwi Linux\n"
+"Language-Team: Kiwi Linux\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: it\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: kiwi_welcome/app.py:134
+msgid "Installing 1 app from Debian"
+msgstr "Installazione di 1 app da Debian"
+
+#: kiwi_welcome/app.py:135
+#, python-brace-format
+msgid "Installing {n} apps from Debian"
+msgstr "Installazione di {n} app da Debian"
+
+#: kiwi_welcome/app.py:138
+msgid "Installing 1 app from Flathub"
+msgstr "Installazione di 1 app da Flathub"
+
+#: kiwi_welcome/app.py:139
+#, python-brace-format
+msgid "Installing {n} apps from Flathub"
+msgstr "Installazione di {n} app da Flathub"
+
+#: kiwi_welcome/app.py:163
+msgid "Installing drivers"
+msgstr "Installazione dei driver"
+
+#: kiwi_welcome/app.py:193
+#, python-brace-format
+msgid "Running {running}, installed CachyOS {installed}"
+msgstr "In uso: {running}; installato: CachyOS {installed}"
+
+#: kiwi_welcome/app.py:195
+#, python-brace-format
+msgid "Running {running}"
+msgstr "In uso: {running}"
+
+#: kiwi_welcome/app.py:199
+#, python-brace-format
+msgid "Switching to Debian {branch}"
+msgstr "Passaggio a Debian {branch}"
+
+#: kiwi_welcome/app.py:204
+msgid "Turning kernel updates on"
+msgstr "Attivazione degli aggiornamenti del kernel"
+
+#: kiwi_welcome/app.py:204
+msgid "Turning kernel updates off"
+msgstr "Disattivazione degli aggiornamenti del kernel"
+
+#: kiwi_welcome/app.py:209 kiwi_welcome/app.py:288
+msgid "Refreshing package lists"
+msgstr "Aggiornamento degli elenchi dei pacchetti"
+
+#: kiwi_welcome/app.py:210
+msgid "Updating Debian packages"
+msgstr "Aggiornamento dei pacchetti Debian"
+
+#: kiwi_welcome/app.py:212
+msgid "Updating Flatpak apps"
+msgstr "Aggiornamento delle app Flatpak"
+
+#: kiwi_welcome/app.py:287
+msgid "Taking a snapshot"
+msgstr "Creazione di uno snapshot"
+
+#: kiwi_welcome/app.py:287
+msgid "Writing the new sources"
+msgstr "Scrittura delle nuove sorgenti"
+
+#: kiwi_welcome/app.py:289
+msgid "Upgrading the system (this can take a while)"
+msgstr "Aggiornamento del sistema (può richiedere un po' di tempo)"
+
+#: kiwi_welcome/app.py:316
+msgid "permission was not granted"
+msgstr "il permesso non è stato concesso"
+
+#: kiwi_welcome/app.py:317
+#, python-brace-format
+msgid "{task} failed: {reason}"
+msgstr "{task} non riuscito: {reason}"
+
+#: kiwi_welcome/app.py:318
+#, python-brace-format
+msgid "exit code {code}"
+msgstr "codice di uscita {code}"
+
+#: kiwi_welcome/apps.json:app
+msgid "Mozilla's long-term support browser."
+msgstr "Il browser di Mozilla con supporto esteso."
+
+#: kiwi_welcome/apps.json:app
+msgid "The latest Firefox, from Mozilla."
+msgstr "L'ultimo Firefox, di Mozilla."
+
+#: kiwi_welcome/apps.json:app
+msgid "The open-source base of Google Chrome."
+msgstr "La base open source di Google Chrome."
+
+#: kiwi_welcome/apps.json:app
+msgid "Chromium-based browser that blocks ads."
+msgstr "Browser basato su Chromium che blocca le pubblicità."
+
+#: kiwi_welcome/apps.json:app
+msgid "Google's browser."
+msgstr "Il browser di Google."
+
+#: kiwi_welcome/apps.json:app
+msgid "Email, calendar and contacts."
+msgstr "Email, calendario e contatti."
+
+#: kiwi_welcome/apps.json:app
+msgid "Fast, cloud-based messaging."
+msgstr "Messaggistica veloce basata sul cloud."
+
+#: kiwi_welcome/apps.json:app
+msgid "Voice, video and text chat for communities."
+msgstr "Chat vocale, video e testuale per community."
+
+#: kiwi_welcome/apps.json:app
+msgid "Private messaging."
+msgstr "Messaggistica privata."
+
+#: kiwi_welcome/apps.json:app
+msgid "Secure chat on the Matrix network."
+msgstr "Chat sicura sulla rete Matrix."
+
+#: kiwi_welcome/apps.json:app
+msgid "Documents, spreadsheets and presentations."
+msgstr "Documenti, fogli di calcolo e presentazioni."
+
+#: kiwi_welcome/apps.json:app
+msgid "Office suite that keeps close to Microsoft formats."
+msgstr "Suite per ufficio fedele ai formati Microsoft."
+
+#: kiwi_welcome/apps.json:app
+msgid "Read PDFs and e-books, fill in forms."
+msgstr "Leggi PDF ed e-book, compila moduli."
+
+#: kiwi_welcome/apps.json:app
+msgid "Notes in plain Markdown files."
+msgstr "Note in semplici file Markdown."
+
+#: kiwi_welcome/apps.json:app
+msgid "Plays nearly every audio and video format."
+msgstr "Riproduce quasi tutti i formati audio e video."
+
+#: kiwi_welcome/apps.json:app
+msgid "Small, fast video player."
+msgstr "Lettore video piccolo e veloce."
+
+#: kiwi_welcome/apps.json:app
+msgid "KDE's music player."
+msgstr "Il lettore musicale di KDE."
+
+#: kiwi_welcome/apps.json:app
+msgid "Music streaming."
+msgstr "Musica in streaming."
+
+#: kiwi_welcome/apps.json:app
+msgid "Record your screen and stream live."
+msgstr "Registra lo schermo e trasmetti in diretta."
+
+#: kiwi_welcome/apps.json:app
+msgid "Video editor."
+msgstr "Editor video."
+
+#: kiwi_welcome/apps.json:app
+msgid "Record and edit audio."
+msgstr "Registra e modifica audio."
+
+#: kiwi_welcome/apps.json:app
+msgid "Photo editing and retouching."
+msgstr "Modifica e ritocco delle foto."
+
+#: kiwi_welcome/apps.json:app
+msgid "Digital painting."
+msgstr "Pittura digitale."
+
+#: kiwi_welcome/apps.json:app
+msgid "Vector drawing."
+msgstr "Disegno vettoriale."
+
+#: kiwi_welcome/apps.json:app
+msgid "3D modelling, animation and rendering."
+msgstr "Modellazione 3D, animazione e rendering."
+
+#: kiwi_welcome/apps.json:app
+msgid "Organise a large photo collection."
+msgstr "Organizza una grande raccolta di foto."
+
+#: kiwi_welcome/apps.json:app
+msgid "Valve's game store and launcher, with Proton for Windows games."
+msgstr "Il negozio e launcher di giochi di Valve, con Proton per i giochi Windows."
+
+#: kiwi_welcome/apps.json:app
+msgid "Games from Epic, GOG and Amazon."
+msgstr "Giochi da Epic, GOG e Amazon."
+
+#: kiwi_welcome/apps.json:app
+msgid "One launcher for games from everywhere."
+msgstr "Un unico launcher per giochi da ogni dove."
+
+#: kiwi_welcome/apps.json:app
+msgid "Install and update Proton versions."
+msgstr "Installa e aggiorna le versioni di Proton."
+
+#: kiwi_welcome/apps.json:app
+msgid "Emulators for classic consoles."
+msgstr "Emulatori di console classiche."
+
+#: kiwi_welcome/apps.json:app
+msgid "Microsoft's code editor."
+msgstr "L'editor di codice di Microsoft."
+
+#: kiwi_welcome/apps.json:app
+msgid "KDE's programmer's editor."
+msgstr "L'editor per programmatori di KDE."
+
+#: kiwi_welcome/apps.json:app
+msgid "Version control."
+msgstr "Controllo di versione."
+
+#: kiwi_welcome/apps.json:app
+msgid "Run containers without a daemon."
+msgstr "Esegui container senza un demone."
+
+#: kiwi_welcome/apps.json:app
+msgid "GCC, make and the basics for compiling software."
+msgstr "GCC, make e l'essenziale per compilare software."
+
+#: kiwi_welcome/apps.json:app
+msgid "Password manager that works offline."
+msgstr "Gestore di password che funziona offline."
+
+#: kiwi_welcome/apps.json:app
+msgid "BitTorrent client."
+msgstr "Client BitTorrent."
+
+#: kiwi_welcome/apps.json:app
+msgid "Sync folders between your devices."
+msgstr "Sincronizza cartelle tra i tuoi dispositivi."
+
+#: kiwi_welcome/apps.json:app
+msgid "See what fills your disk."
+msgstr "Scopri cosa riempie il tuo disco."
+
+#: kiwi_welcome/apps.json:app
+msgid "Change Flatpak app permissions."
+msgstr "Modifica i permessi delle app Flatpak."
+
+#: kiwi_welcome/apps.json:category
+msgid "Web browsers"
+msgstr "Browser web"
+
+#: kiwi_welcome/apps.json:category
+msgid "Chat and mail"
+msgstr "Chat e posta"
+
+#: kiwi_welcome/apps.json:category
+msgid "Office"
+msgstr "Ufficio"
+
+#: kiwi_welcome/apps.json:category
+msgid "Music and video"
+msgstr "Musica e video"
+
+#: kiwi_welcome/apps.json:category
+msgid "Graphics"
+msgstr "Grafica"
+
+#: kiwi_welcome/apps.json:category
+msgid "Games"
+msgstr "Giochi"
+
+#: kiwi_welcome/apps.json:category
+msgid "Development"
+msgstr "Sviluppo"
+
+#: kiwi_welcome/apps.json:category
+msgid "Tools"
+msgstr "Strumenti"
+
+#: kiwi_welcome/drivers.py:102
+msgid "Gaming tools"
+msgstr "Strumenti per il gioco"
+
+#: kiwi_welcome/drivers.py:103
+msgid "GameMode (lets games ask for full CPU speed) and MangoHud (FPS overlay)."
+msgstr "GameMode (permette ai giochi di chiedere tutta la potenza della CPU) e MangoHud (indicatore FPS)."
+
+#: kiwi_welcome/drivers.py:62
+msgid "NVIDIA graphics driver"
+msgstr "Driver grafico NVIDIA"
+
+#: kiwi_welcome/drivers.py:63
+#, python-brace-format
+msgid "For {device}. NVIDIA's own driver from Debian, built for your kernel. Needed for good 3D performance, CUDA and most games."
+msgstr "Per {device}. Il driver proprietario NVIDIA da Debian, compilato per il tuo kernel. Necessario per buone prestazioni 3D, CUDA e la maggior parte dei giochi."
+
+#: kiwi_welcome/drivers.py:69
+msgid "AMD graphics extras"
+msgstr "Extra grafici AMD"
+
+#: kiwi_welcome/drivers.py:70
+#, python-brace-format
+msgid "For {device}. Firmware, Vulkan and hardware video decoding."
+msgstr "Per {device}. Firmware, Vulkan e decodifica video hardware."
+
+#: kiwi_welcome/drivers.py:75
+msgid "Intel graphics extras"
+msgstr "Extra grafici Intel"
+
+#: kiwi_welcome/drivers.py:76
+#, python-brace-format
+msgid "For {device}. Vulkan and hardware video decoding."
+msgstr "Per {device}. Vulkan e decodifica video hardware."
+
+#: kiwi_welcome/drivers.py:83
+msgid "Broadcom Wi-Fi driver"
+msgstr "Driver Wi-Fi Broadcom"
+
+#: kiwi_welcome/drivers.py:84
+#, python-brace-format
+msgid "For {device}. Only needed if Wi-Fi does not work yet."
+msgstr "Per {device}. Serve solo se il Wi-Fi non funziona ancora."
+
+#: kiwi_welcome/drivers.py:90
+msgid "Intel processor updates"
+msgstr "Aggiornamenti del processore Intel"
+
+#: kiwi_welcome/drivers.py:91 kiwi_welcome/drivers.py:95
+msgid "Microcode with fixes for stability and security problems in the CPU."
+msgstr "Microcodice con correzioni per problemi di stabilità e sicurezza della CPU."
+
+#: kiwi_welcome/drivers.py:94
+msgid "AMD processor updates"
+msgstr "Aggiornamenti del processore AMD"
+
+#: kiwi_welcome/drivers.py:98
+msgid "Printer and scanner support"
+msgstr "Supporto per stampanti e scanner"
+
+#: kiwi_welcome/drivers.py:99
+msgid "Drivers for most printers and scanners, and the printer settings page."
+msgstr "Driver per la maggior parte di stampanti e scanner, e la pagina delle impostazioni della stampante."
+
+#: kiwi_welcome/qml/AppsPage.qml:13
+msgid "Pick your apps"
+msgstr "Scegli le tue app"
+
+#: kiwi_welcome/qml/AppsPage.qml:18
+msgid "Tick what you want and press Install. Kiwi Orchard has thousands more."
+msgstr "Spunta quello che vuoi e premi Installa. Kiwi Orchard ne ha altre migliaia."
+
+#: kiwi_welcome/qml/AppsPage.qml:21
+msgid "Open Orchard"
+msgstr "Apri Orchard"
+
+#: kiwi_welcome/qml/AppsPage.qml:23
+#, qt-format
+msgid "Install (%1)"
+msgstr "Installa (%1)"
+
+#: kiwi_welcome/qml/AppsPage.qml:23 kiwi_welcome/qml/DriversPage.qml:23
+msgid "Install"
+msgstr "Installa"
+
+#: kiwi_welcome/qml/AppsPage.qml:78 kiwi_welcome/qml/DriversPage.qml:66
+msgid "Installed"
+msgstr "Installata"
+
+#: kiwi_welcome/qml/DonePage.qml:15
+msgid "You're all set"
+msgstr "Tutto pronto"
+
+#: kiwi_welcome/qml/DonePage.qml:24
+msgid "Enjoy Kiwi Linux. A few places worth knowing:"
+msgstr "Goditi Kiwi Linux. Alcuni posti che vale la pena conoscere:"
+
+#: kiwi_welcome/qml/DonePage.qml:31
+msgid "System Settings"
+msgstr "Impostazioni di sistema"
+
+#: kiwi_welcome/qml/DonePage.qml:32
+msgid "Kiwi Linux website"
+msgstr "Sito web di Kiwi Linux"
+
+#: kiwi_welcome/qml/DonePage.qml:33
+msgid "Snapshots and recovery"
+msgstr "Snapshot e ripristino"
+
+#: kiwi_welcome/qml/DonePage.qml:40
+msgid "In a terminal: orchard install, orchard upgrade, kiwi-branch, kiwi-kernel-update"
+msgstr "In un terminale: orchard install, orchard upgrade, kiwi-branch, kiwi-kernel-update"
+
+#: kiwi_welcome/qml/DriversPage.qml:14 kiwi_welcome/qml/Main.qml:19
+msgid "Drivers"
+msgstr "Driver"
+
+#: kiwi_welcome/qml/DriversPage.qml:19
+msgid "Kiwi looked at your hardware. The recommended ones are already ticked."
+msgstr "Kiwi ha esaminato il tuo hardware. Quelli consigliati sono già spuntati."
+
+#: kiwi_welcome/qml/DriversPage.qml:64
+msgid "Recommended"
+msgstr "Consigliato"
+
+#: kiwi_welcome/qml/DriversPage.qml:81
+msgid "Some of these come from Debian's non-free section. NVIDIA's driver is compiled for your kernel during installation, which takes a few minutes; restart afterwards."
+msgstr "Alcuni provengono dalla sezione non-free di Debian. Il driver NVIDIA viene compilato per il tuo kernel durante l'installazione, il che richiede qualche minuto; riavvia al termine."
+
+#: kiwi_welcome/qml/Main.qml:117
+msgid "Finished"
+msgstr "Completato"
+
+#: kiwi_welcome/qml/Main.qml:125
+#, qt-format
+msgid "%1 more"
+msgstr "altri %1"
+
+#: kiwi_welcome/qml/Main.qml:126
+msgid "Hide details"
+msgstr "Nascondi dettagli"
+
+#: kiwi_welcome/qml/Main.qml:126
+msgid "Details"
+msgstr "Dettagli"
+
+#: kiwi_welcome/qml/Main.qml:149
+msgid "Back"
+msgstr "Indietro"
+
+#: kiwi_welcome/qml/Main.qml:151
+msgid "Close"
+msgstr "Chiudi"
+
+#: kiwi_welcome/qml/Main.qml:151
+msgid "Next"
+msgstr "Avanti"
+
+#: kiwi_welcome/qml/Main.qml:17
+msgid "Welcome"
+msgstr "Benvenuto"
+
+#: kiwi_welcome/qml/Main.qml:18
+msgid "Apps"
+msgstr "App"
+
+#: kiwi_welcome/qml/Main.qml:20 kiwi_welcome/qml/SystemPage.qml:15
+msgid "Updates"
+msgstr "Aggiornamenti"
+
+#: kiwi_welcome/qml/Main.qml:21
+msgid "All set"
+msgstr "Tutto pronto"
+
+#: kiwi_welcome/qml/Main.qml:76
+msgid "Show at login"
+msgstr "Mostra all'accesso"
+
+#: kiwi_welcome/qml/SystemPage.qml:18
+msgid "Debian branch"
+msgstr "Ramo di Debian"
+
+#: kiwi_welcome/qml/SystemPage.qml:23
+#, qt-format
+msgid "Kiwi Linux is built on Debian and follows one of its branches. You are on <b>%1</b>."
+msgstr "Kiwi Linux è basato su Debian e ne segue uno dei rami. Sei su <b>%1</b>."
+
+#: kiwi_welcome/qml/SystemPage.qml:29
+msgid "Stable"
+msgstr "Stable"
+
+#: kiwi_welcome/qml/SystemPage.qml:29
+msgid "Changes rarely: security and bug fixes. The safest choice."
+msgstr "Cambia raramente: correzioni di sicurezza e di bug. La scelta più sicura."
+
+#: kiwi_welcome/qml/SystemPage.qml:30
+msgid "Testing"
+msgstr "Testing"
+
+#: kiwi_welcome/qml/SystemPage.qml:30
+msgid "Recent software that has spent some days in Sid first."
+msgstr "Software recente che ha già passato qualche giorno in Sid."
+
+#: kiwi_welcome/qml/SystemPage.qml:31
+msgid "Sid (unstable)"
+msgstr "Sid (unstable)"
+
+#: kiwi_welcome/qml/SystemPage.qml:31
+msgid "The newest packages straight away. Expect the odd breakage."
+msgstr "I pacchetti più recenti, subito. Mettiti in conto qualche rottura."
+
+#: kiwi_welcome/qml/SystemPage.qml:41
+#, qt-format
+msgid "%1 (current)"
+msgstr "%1 (attuale)"
+
+#: kiwi_welcome/qml/SystemPage.qml:51
+#, qt-format
+msgid "Moving to an older branch does not downgrade anything: your packages stay at their current versions until %1 catches up with them."
+msgstr "Passare a un ramo più vecchio non declassa nulla: i tuoi pacchetti restano alle versioni attuali finché %1 non li raggiunge."
+
+#: kiwi_welcome/qml/SystemPage.qml:55
+#, qt-format
+msgid "Switch to %1"
+msgstr "Passa a %1"
+
+#: kiwi_welcome/qml/SystemPage.qml:60
+msgid "A snapshot is taken first, so you can go back from the boot menu."
+msgstr "Prima viene creato uno snapshot, così puoi tornare indietro dal menu di avvio."
+
+#: kiwi_welcome/qml/SystemPage.qml:66
+msgid "CachyOS kernel"
+msgstr "Kernel CachyOS"
+
+#: kiwi_welcome/qml/SystemPage.qml:68
+msgid "Check for a new BORE kernel after every start and install it"
+msgstr "Cerca un nuovo kernel BORE dopo ogni avvio e installalo"
+
+#: kiwi_welcome/qml/SystemPage.qml:78
+msgid "Update now"
+msgstr "Aggiorna ora"
+
+#: kiwi_welcome/qml/SystemPage.qml:81
+msgid "Update everything"
+msgstr "Aggiorna tutto"
+
+#: kiwi_welcome/qml/SystemPage.qml:86
+msgid "Debian packages and Flatpak apps. Kiwi Orchard shows the details."
+msgstr "Pacchetti Debian e app Flatpak. Kiwi Orchard mostra i dettagli."
+
+#: kiwi_welcome/qml/SystemPage.qml:94
+#, qt-format
+msgid "Switch to Debian %1?"
+msgstr "Passare a Debian %1?"
+
+#: kiwi_welcome/qml/SystemPage.qml:99
+#, qt-format
+msgid "Kiwi will take a snapshot, point apt at %1 and run a full upgrade. This downloads a lot and can take a while. Keep the computer plugged in."
+msgstr "Kiwi creerà uno snapshot, configurerà apt per %1 ed eseguirà un aggiornamento completo. Scarica parecchi dati e può richiedere tempo. Tieni il computer collegato alla corrente."
+
+#: kiwi_welcome/qml/WelcomePage.qml:15
+msgid "Hello! I'm Kiwi."
+msgstr "Ciao! Sono Kiwi."
+
+#: kiwi_welcome/qml/WelcomePage.qml:24
+msgid "Let's get your new system ready. In a few steps you can pick your apps, install drivers for your hardware and choose how Kiwi Linux keeps itself up to date. Everything here can be changed later: open Kiwi Welcome from the app menu any time."
+msgstr "Prepariamo il tuo nuovo sistema. In pochi passi puoi scegliere le tue app, installare i driver per il tuo hardware e decidere come Kiwi Linux si tiene aggiornato. Tutto si può cambiare in seguito: apri Kiwi Welcome dal menu delle applicazioni quando vuoi."
+
+#: kiwi_welcome/qml/WelcomePage.qml:29
+msgid "You are in the live session: changes here are lost when you restart."
+msgstr "Sei nella sessione live: le modifiche vanno perse al riavvio."
+

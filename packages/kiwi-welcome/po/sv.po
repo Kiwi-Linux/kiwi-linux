@@ -1,0 +1,562 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: kiwi-welcome\n"
+"PO-Revision-Date: 2026-12-04 12:28+0000\n"
+"Last-Translator: Kiwi Linux\n"
+"Language-Team: Kiwi Linux\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sv\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: kiwi_welcome/app.py:134
+msgid "Installing 1 app from Debian"
+msgstr "Installerar 1 app från Debian"
+
+#: kiwi_welcome/app.py:135
+#, python-brace-format
+msgid "Installing {n} apps from Debian"
+msgstr "Installerar {n} appar från Debian"
+
+#: kiwi_welcome/app.py:138
+msgid "Installing 1 app from Flathub"
+msgstr "Installerar 1 app från Flathub"
+
+#: kiwi_welcome/app.py:139
+#, python-brace-format
+msgid "Installing {n} apps from Flathub"
+msgstr "Installerar {n} appar från Flathub"
+
+#: kiwi_welcome/app.py:163
+msgid "Installing drivers"
+msgstr "Installerar drivrutiner"
+
+#: kiwi_welcome/app.py:193
+#, python-brace-format
+msgid "Running {running}, installed CachyOS {installed}"
+msgstr "Kör {running}, installerad: CachyOS {installed}"
+
+#: kiwi_welcome/app.py:195
+#, python-brace-format
+msgid "Running {running}"
+msgstr "Kör {running}"
+
+#: kiwi_welcome/app.py:199
+#, python-brace-format
+msgid "Switching to Debian {branch}"
+msgstr "Byter till Debian {branch}"
+
+#: kiwi_welcome/app.py:204
+msgid "Turning kernel updates on"
+msgstr "Slår på kärnuppdateringar"
+
+#: kiwi_welcome/app.py:204
+msgid "Turning kernel updates off"
+msgstr "Slår av kärnuppdateringar"
+
+#: kiwi_welcome/app.py:209 kiwi_welcome/app.py:288
+msgid "Refreshing package lists"
+msgstr "Uppdaterar paketlistorna"
+
+#: kiwi_welcome/app.py:210
+msgid "Updating Debian packages"
+msgstr "Uppdaterar Debian-paket"
+
+#: kiwi_welcome/app.py:212
+msgid "Updating Flatpak apps"
+msgstr "Uppdaterar Flatpak-appar"
+
+#: kiwi_welcome/app.py:287
+msgid "Taking a snapshot"
+msgstr "Tar en ögonblicksbild"
+
+#: kiwi_welcome/app.py:287
+msgid "Writing the new sources"
+msgstr "Skriver de nya källorna"
+
+#: kiwi_welcome/app.py:289
+msgid "Upgrading the system (this can take a while)"
+msgstr "Uppgraderar systemet (det kan ta en stund)"
+
+#: kiwi_welcome/app.py:316
+msgid "permission was not granted"
+msgstr "behörighet beviljades inte"
+
+#: kiwi_welcome/app.py:317
+#, python-brace-format
+msgid "{task} failed: {reason}"
+msgstr "{task} misslyckades: {reason}"
+
+#: kiwi_welcome/app.py:318
+#, python-brace-format
+msgid "exit code {code}"
+msgstr "slutkod {code}"
+
+#: kiwi_welcome/apps.json:app
+msgid "Mozilla's long-term support browser."
+msgstr "Mozillas webbläsare med långtidsstöd."
+
+#: kiwi_welcome/apps.json:app
+msgid "The latest Firefox, from Mozilla."
+msgstr "Senaste Firefox, från Mozilla."
+
+#: kiwi_welcome/apps.json:app
+msgid "The open-source base of Google Chrome."
+msgstr "Öppen källkods-grunden för Google Chrome."
+
+#: kiwi_welcome/apps.json:app
+msgid "Chromium-based browser that blocks ads."
+msgstr "Chromium-baserad webbläsare som blockerar annonser."
+
+#: kiwi_welcome/apps.json:app
+msgid "Google's browser."
+msgstr "Googles webbläsare."
+
+#: kiwi_welcome/apps.json:app
+msgid "Email, calendar and contacts."
+msgstr "E-post, kalender och kontakter."
+
+#: kiwi_welcome/apps.json:app
+msgid "Fast, cloud-based messaging."
+msgstr "Snabba meddelanden i molnet."
+
+#: kiwi_welcome/apps.json:app
+msgid "Voice, video and text chat for communities."
+msgstr "Röst-, video- och textchatt för gemenskaper."
+
+#: kiwi_welcome/apps.json:app
+msgid "Private messaging."
+msgstr "Privata meddelanden."
+
+#: kiwi_welcome/apps.json:app
+msgid "Secure chat on the Matrix network."
+msgstr "Säker chatt i Matrix-nätverket."
+
+#: kiwi_welcome/apps.json:app
+msgid "Documents, spreadsheets and presentations."
+msgstr "Dokument, kalkylblad och presentationer."
+
+#: kiwi_welcome/apps.json:app
+msgid "Office suite that keeps close to Microsoft formats."
+msgstr "Kontorspaket som håller sig nära Microsofts format."
+
+#: kiwi_welcome/apps.json:app
+msgid "Read PDFs and e-books, fill in forms."
+msgstr "Läs PDF:er och e-böcker, fyll i formulär."
+
+#: kiwi_welcome/apps.json:app
+msgid "Notes in plain Markdown files."
+msgstr "Anteckningar i vanliga Markdown-filer."
+
+#: kiwi_welcome/apps.json:app
+msgid "Plays nearly every audio and video format."
+msgstr "Spelar nästan alla ljud- och videoformat."
+
+#: kiwi_welcome/apps.json:app
+msgid "Small, fast video player."
+msgstr "Liten, snabb videospelare."
+
+#: kiwi_welcome/apps.json:app
+msgid "KDE's music player."
+msgstr "KDE:s musikspelare."
+
+#: kiwi_welcome/apps.json:app
+msgid "Music streaming."
+msgstr "Musikstreaming."
+
+#: kiwi_welcome/apps.json:app
+msgid "Record your screen and stream live."
+msgstr "Spela in skärmen och streama live."
+
+#: kiwi_welcome/apps.json:app
+msgid "Video editor."
+msgstr "Videoredigerare."
+
+#: kiwi_welcome/apps.json:app
+msgid "Record and edit audio."
+msgstr "Spela in och redigera ljud."
+
+#: kiwi_welcome/apps.json:app
+msgid "Photo editing and retouching."
+msgstr "Fotoredigering och retusch."
+
+#: kiwi_welcome/apps.json:app
+msgid "Digital painting."
+msgstr "Digitalt måleri."
+
+#: kiwi_welcome/apps.json:app
+msgid "Vector drawing."
+msgstr "Vektorritning."
+
+#: kiwi_welcome/apps.json:app
+msgid "3D modelling, animation and rendering."
+msgstr "3D-modellering, animering och rendering."
+
+#: kiwi_welcome/apps.json:app
+msgid "Organise a large photo collection."
+msgstr "Organisera en stor fotosamling."
+
+#: kiwi_welcome/apps.json:app
+msgid "Valve's game store and launcher, with Proton for Windows games."
+msgstr "Valves spelbutik och startprogram, med Proton för Windows-spel."
+
+#: kiwi_welcome/apps.json:app
+msgid "Games from Epic, GOG and Amazon."
+msgstr "Spel från Epic, GOG och Amazon."
+
+#: kiwi_welcome/apps.json:app
+msgid "One launcher for games from everywhere."
+msgstr "Ett startprogram för spel från överallt."
+
+#: kiwi_welcome/apps.json:app
+msgid "Install and update Proton versions."
+msgstr "Installera och uppdatera Proton-versioner."
+
+#: kiwi_welcome/apps.json:app
+msgid "Emulators for classic consoles."
+msgstr "Emulatorer för klassiska konsoler."
+
+#: kiwi_welcome/apps.json:app
+msgid "Microsoft's code editor."
+msgstr "Microsofts kodredigerare."
+
+#: kiwi_welcome/apps.json:app
+msgid "KDE's programmer's editor."
+msgstr "KDE:s redigerare för programmerare."
+
+#: kiwi_welcome/apps.json:app
+msgid "Version control."
+msgstr "Versionshantering."
+
+#: kiwi_welcome/apps.json:app
+msgid "Run containers without a daemon."
+msgstr "Kör containrar utan en daemon."
+
+#: kiwi_welcome/apps.json:app
+msgid "GCC, make and the basics for compiling software."
+msgstr "GCC, make och grunderna för att kompilera program."
+
+#: kiwi_welcome/apps.json:app
+msgid "Password manager that works offline."
+msgstr "Lösenordshanterare som fungerar offline."
+
+#: kiwi_welcome/apps.json:app
+msgid "BitTorrent client."
+msgstr "BitTorrent-klient."
+
+#: kiwi_welcome/apps.json:app
+msgid "Sync folders between your devices."
+msgstr "Synkronisera mappar mellan dina enheter."
+
+#: kiwi_welcome/apps.json:app
+msgid "See what fills your disk."
+msgstr "Se vad som fyller disken."
+
+#: kiwi_welcome/apps.json:app
+msgid "Change Flatpak app permissions."
+msgstr "Ändra behörigheter för Flatpak-appar."
+
+#: kiwi_welcome/apps.json:category
+msgid "Web browsers"
+msgstr "Webbläsare"
+
+#: kiwi_welcome/apps.json:category
+msgid "Chat and mail"
+msgstr "Chatt och e-post"
+
+#: kiwi_welcome/apps.json:category
+msgid "Office"
+msgstr "Kontor"
+
+#: kiwi_welcome/apps.json:category
+msgid "Music and video"
+msgstr "Musik och video"
+
+#: kiwi_welcome/apps.json:category
+msgid "Graphics"
+msgstr "Grafik"
+
+#: kiwi_welcome/apps.json:category
+msgid "Games"
+msgstr "Spel"
+
+#: kiwi_welcome/apps.json:category
+msgid "Development"
+msgstr "Utveckling"
+
+#: kiwi_welcome/apps.json:category
+msgid "Tools"
+msgstr "Verktyg"
+
+#: kiwi_welcome/drivers.py:102
+msgid "Gaming tools"
+msgstr "Spelverktyg"
+
+#: kiwi_welcome/drivers.py:103
+msgid "GameMode (lets games ask for full CPU speed) and MangoHud (FPS overlay)."
+msgstr "GameMode (låter spel be om full processorkraft) och MangoHud (FPS-visning)."
+
+#: kiwi_welcome/drivers.py:62
+msgid "NVIDIA graphics driver"
+msgstr "NVIDIA-grafikdrivrutin"
+
+#: kiwi_welcome/drivers.py:63
+#, python-brace-format
+msgid "For {device}. NVIDIA's own driver from Debian, built for your kernel. Needed for good 3D performance, CUDA and most games."
+msgstr "För {device}. NVIDIAs egen drivrutin från Debian, byggd för din kärna. Behövs för bra 3D-prestanda, CUDA och de flesta spel."
+
+#: kiwi_welcome/drivers.py:69
+msgid "AMD graphics extras"
+msgstr "AMD-grafiktillägg"
+
+#: kiwi_welcome/drivers.py:70
+#, python-brace-format
+msgid "For {device}. Firmware, Vulkan and hardware video decoding."
+msgstr "För {device}. Firmware, Vulkan och hårdvaruavkodning av video."
+
+#: kiwi_welcome/drivers.py:75
+msgid "Intel graphics extras"
+msgstr "Intel-grafiktillägg"
+
+#: kiwi_welcome/drivers.py:76
+#, python-brace-format
+msgid "For {device}. Vulkan and hardware video decoding."
+msgstr "För {device}. Vulkan och hårdvaruavkodning av video."
+
+#: kiwi_welcome/drivers.py:83
+msgid "Broadcom Wi-Fi driver"
+msgstr "Broadcom Wi-Fi-drivrutin"
+
+#: kiwi_welcome/drivers.py:84
+#, python-brace-format
+msgid "For {device}. Only needed if Wi-Fi does not work yet."
+msgstr "För {device}. Behövs bara om Wi-Fi inte fungerar än."
+
+#: kiwi_welcome/drivers.py:90
+msgid "Intel processor updates"
+msgstr "Intel-processoruppdateringar"
+
+#: kiwi_welcome/drivers.py:91 kiwi_welcome/drivers.py:95
+msgid "Microcode with fixes for stability and security problems in the CPU."
+msgstr "Mikrokod med rättningar av stabilitets- och säkerhetsproblem i processorn."
+
+#: kiwi_welcome/drivers.py:94
+msgid "AMD processor updates"
+msgstr "AMD-processoruppdateringar"
+
+#: kiwi_welcome/drivers.py:98
+msgid "Printer and scanner support"
+msgstr "Stöd för skrivare och skannrar"
+
+#: kiwi_welcome/drivers.py:99
+msgid "Drivers for most printers and scanners, and the printer settings page."
+msgstr "Drivrutiner för de flesta skrivare och skannrar, och sidan med skrivarinställningar."
+
+#: kiwi_welcome/qml/AppsPage.qml:13
+msgid "Pick your apps"
+msgstr "Välj dina appar"
+
+#: kiwi_welcome/qml/AppsPage.qml:18
+msgid "Tick what you want and press Install. Kiwi Orchard has thousands more."
+msgstr "Kryssa i det du vill ha och tryck på Installera. Kiwi Orchard har tusentals fler."
+
+#: kiwi_welcome/qml/AppsPage.qml:21
+msgid "Open Orchard"
+msgstr "Öppna Orchard"
+
+#: kiwi_welcome/qml/AppsPage.qml:23
+#, qt-format
+msgid "Install (%1)"
+msgstr "Installera (%1)"
+
+#: kiwi_welcome/qml/AppsPage.qml:23 kiwi_welcome/qml/DriversPage.qml:23
+msgid "Install"
+msgstr "Installera"
+
+#: kiwi_welcome/qml/AppsPage.qml:78 kiwi_welcome/qml/DriversPage.qml:66
+msgid "Installed"
+msgstr "Installerad"
+
+#: kiwi_welcome/qml/DonePage.qml:15
+msgid "You're all set"
+msgstr "Allt är klart"
+
+#: kiwi_welcome/qml/DonePage.qml:24
+msgid "Enjoy Kiwi Linux. A few places worth knowing:"
+msgstr "Njut av Kiwi Linux. Några ställen som är bra att känna till:"
+
+#: kiwi_welcome/qml/DonePage.qml:31
+msgid "System Settings"
+msgstr "Systeminställningar"
+
+#: kiwi_welcome/qml/DonePage.qml:32
+msgid "Kiwi Linux website"
+msgstr "Kiwi Linux webbplats"
+
+#: kiwi_welcome/qml/DonePage.qml:33
+msgid "Snapshots and recovery"
+msgstr "Ögonblicksbilder och återställning"
+
+#: kiwi_welcome/qml/DonePage.qml:40
+msgid "In a terminal: orchard install, orchard upgrade, kiwi-branch, kiwi-kernel-update"
+msgstr "I en terminal: orchard install, orchard upgrade, kiwi-branch, kiwi-kernel-update"
+
+#: kiwi_welcome/qml/DriversPage.qml:14 kiwi_welcome/qml/Main.qml:19
+msgid "Drivers"
+msgstr "Drivrutiner"
+
+#: kiwi_welcome/qml/DriversPage.qml:19
+msgid "Kiwi looked at your hardware. The recommended ones are already ticked."
+msgstr "Kiwi har tittat på din hårdvara. De rekommenderade är redan ikryssade."
+
+#: kiwi_welcome/qml/DriversPage.qml:64
+msgid "Recommended"
+msgstr "Rekommenderas"
+
+#: kiwi_welcome/qml/DriversPage.qml:81
+msgid "Some of these come from Debian's non-free section. NVIDIA's driver is compiled for your kernel during installation, which takes a few minutes; restart afterwards."
+msgstr "Vissa kommer från Debians non-free-avdelning. NVIDIAs drivrutin kompileras för din kärna under installationen, vilket tar några minuter; starta om efteråt."
+
+#: kiwi_welcome/qml/Main.qml:117
+msgid "Finished"
+msgstr "Klart"
+
+#: kiwi_welcome/qml/Main.qml:125
+#, qt-format
+msgid "%1 more"
+msgstr "%1 till"
+
+#: kiwi_welcome/qml/Main.qml:126
+msgid "Hide details"
+msgstr "Dölj detaljer"
+
+#: kiwi_welcome/qml/Main.qml:126
+msgid "Details"
+msgstr "Detaljer"
+
+#: kiwi_welcome/qml/Main.qml:149
+msgid "Back"
+msgstr "Tillbaka"
+
+#: kiwi_welcome/qml/Main.qml:151
+msgid "Close"
+msgstr "Stäng"
+
+#: kiwi_welcome/qml/Main.qml:151
+msgid "Next"
+msgstr "Nästa"
+
+#: kiwi_welcome/qml/Main.qml:17
+msgid "Welcome"
+msgstr "Välkommen"
+
+#: kiwi_welcome/qml/Main.qml:18
+msgid "Apps"
+msgstr "Appar"
+
+#: kiwi_welcome/qml/Main.qml:20 kiwi_welcome/qml/SystemPage.qml:15
+msgid "Updates"
+msgstr "Uppdateringar"
+
+#: kiwi_welcome/qml/Main.qml:21
+msgid "All set"
+msgstr "Klart"
+
+#: kiwi_welcome/qml/Main.qml:76
+msgid "Show at login"
+msgstr "Visa vid inloggning"
+
+#: kiwi_welcome/qml/SystemPage.qml:18
+msgid "Debian branch"
+msgstr "Debian-gren"
+
+#: kiwi_welcome/qml/SystemPage.qml:23
+#, qt-format
+msgid "Kiwi Linux is built on Debian and follows one of its branches. You are on <b>%1</b>."
+msgstr "Kiwi Linux bygger på Debian och följer en av dess grenar. Du använder <b>%1</b>."
+
+#: kiwi_welcome/qml/SystemPage.qml:29
+msgid "Stable"
+msgstr "Stable"
+
+#: kiwi_welcome/qml/SystemPage.qml:29
+msgid "Changes rarely: security and bug fixes. The safest choice."
+msgstr "Ändras sällan: säkerhets- och felrättningar. Det säkraste valet."
+
+#: kiwi_welcome/qml/SystemPage.qml:30
+msgid "Testing"
+msgstr "Testing"
+
+#: kiwi_welcome/qml/SystemPage.qml:30
+msgid "Recent software that has spent some days in Sid first."
+msgstr "Aktuella program som först har tillbringat några dagar i Sid."
+
+#: kiwi_welcome/qml/SystemPage.qml:31
+msgid "Sid (unstable)"
+msgstr "Sid (unstable)"
+
+#: kiwi_welcome/qml/SystemPage.qml:31
+msgid "The newest packages straight away. Expect the odd breakage."
+msgstr "De nyaste paketen direkt. Räkna med att något går sönder ibland."
+
+#: kiwi_welcome/qml/SystemPage.qml:41
+#, qt-format
+msgid "%1 (current)"
+msgstr "%1 (nuvarande)"
+
+#: kiwi_welcome/qml/SystemPage.qml:51
+#, qt-format
+msgid "Moving to an older branch does not downgrade anything: your packages stay at their current versions until %1 catches up with them."
+msgstr "Att byta till en äldre gren nedgraderar ingenting: dina paket stannar på sina nuvarande versioner tills %1 kommer ikapp."
+
+#: kiwi_welcome/qml/SystemPage.qml:55
+#, qt-format
+msgid "Switch to %1"
+msgstr "Byt till %1"
+
+#: kiwi_welcome/qml/SystemPage.qml:60
+msgid "A snapshot is taken first, so you can go back from the boot menu."
+msgstr "Först tas en ögonblicksbild, så att du kan gå tillbaka från startmenyn."
+
+#: kiwi_welcome/qml/SystemPage.qml:66
+msgid "CachyOS kernel"
+msgstr "CachyOS-kärna"
+
+#: kiwi_welcome/qml/SystemPage.qml:68
+msgid "Check for a new BORE kernel after every start and install it"
+msgstr "Leta efter en ny BORE-kärna efter varje start och installera den"
+
+#: kiwi_welcome/qml/SystemPage.qml:78
+msgid "Update now"
+msgstr "Uppdatera nu"
+
+#: kiwi_welcome/qml/SystemPage.qml:81
+msgid "Update everything"
+msgstr "Uppdatera allt"
+
+#: kiwi_welcome/qml/SystemPage.qml:86
+msgid "Debian packages and Flatpak apps. Kiwi Orchard shows the details."
+msgstr "Debian-paket och Flatpak-appar. Kiwi Orchard visar detaljerna."
+
+#: kiwi_welcome/qml/SystemPage.qml:94
+#, qt-format
+msgid "Switch to Debian %1?"
+msgstr "Byta till Debian %1?"
+
+#: kiwi_welcome/qml/SystemPage.qml:99
+#, qt-format
+msgid "Kiwi will take a snapshot, point apt at %1 and run a full upgrade. This downloads a lot and can take a while. Keep the computer plugged in."
+msgstr "Kiwi tar en ögonblicksbild, pekar apt mot %1 och kör en fullständig uppgradering. Det laddar ner mycket och kan ta en stund. Håll datorn ansluten till ström."
+
+#: kiwi_welcome/qml/WelcomePage.qml:15
+msgid "Hello! I'm Kiwi."
+msgstr "Hej! Jag är Kiwi."
+
+#: kiwi_welcome/qml/WelcomePage.qml:24
+msgid "Let's get your new system ready. In a few steps you can pick your apps, install drivers for your hardware and choose how Kiwi Linux keeps itself up to date. Everything here can be changed later: open Kiwi Welcome from the app menu any time."
+msgstr "Nu gör vi ditt nya system redo. I några få steg kan du välja appar, installera drivrutiner för din hårdvara och bestämma hur Kiwi Linux håller sig uppdaterat. Allt här kan ändras senare: öppna Kiwi Welcome från programmenyn när du vill."
+
+#: kiwi_welcome/qml/WelcomePage.qml:29
+msgid "You are in the live session: changes here are lost when you restart."
+msgstr "Du är i live-sessionen: ändringar försvinner när du startar om."
+
