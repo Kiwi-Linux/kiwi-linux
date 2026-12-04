@@ -5,7 +5,7 @@
 #
 #   --bios          legacy BIOS instead of UEFI (OVMF)
 #   --disk SIZE     attach a blank virtio disk (e.g. 40G), kept in out/vm/
-#   --disk-image F  boot an installed raw disk image instead of the ISO
+#   --disk-image F  boot an installed disk image (raw, or .qcow2) instead of the ISO
 #                   (fresh UEFI variables, so it must boot via the fallback path)
 #   --headless DIR  no window; serial log + a screenshot every 15 s into DIR
 #                   (stops after $KIWI_VM_TIMEOUT seconds, default 300)
@@ -39,7 +39,8 @@ args=("${accel[@]}" -machine q35 -smp 4 -m 6144
       -device virtio-vga -device virtio-net-pci,netdev=n0 -netdev user,id=n0
       -device qemu-xhci -device usb-tablet)
 if [[ -n $IMAGE ]]; then
-    args+=(-drive "file=$IMAGE,if=virtio,format=raw" -boot order=c)
+    fmt=raw; [[ $IMAGE == *.qcow2 ]] && fmt=qcow2
+    args+=(-drive "file=$IMAGE,if=virtio,format=$fmt" -boot order=c)
 else
     args+=(-cdrom "$ISO" -boot order=dc)
 fi
