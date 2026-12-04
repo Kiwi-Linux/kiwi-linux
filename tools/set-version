@@ -12,7 +12,7 @@ msg=${2:-"Kiwi Linux $v."}
     || { echo "version must look like 13.26.12 or 13.26.12.1" >&2; exit 2; }
 cl=$ROOT/packages/kiwi-base/debian/changelog
 cur=$(sed -n '1s/.*(\([^)]*\)).*/\1/p' "$cl")
-if [[ $cur != "$v" ]]; then
+if [[ ${cur%%[+~]*} != "$v" ]]; then
     dpkg --compare-versions "$v" gt "$cur" || { echo "$v is not newer than kiwi-base $cur" >&2; exit 2; }
     { printf 'kiwi-base (%s) unstable; urgency=medium\n\n  * %s\n\n -- Kiwi Linux Team <team@kiwi-linux.github.io>  %s\n\n' \
         "$v" "$msg" "$(date -R)"; cat "$cl"; } > "$cl.new" && mv "$cl.new" "$cl"

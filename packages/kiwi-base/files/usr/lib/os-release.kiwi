@@ -7,6 +7,6 @@ VERSION_ID="@VERSION@"
 ANSI_COLOR="0;32"
 LOGO=kiwi-logo
 HOME_URL="https://kiwi-linux.github.io/"
-DOCUMENTATION_URL="https://kiwi-linux.github.io/docs/"
+DOCUMENTATION_URL="https://github.com/Kiwi-Linux/kiwi-linux#readme"
 SUPPORT_URL="https://github.com/Kiwi-Linux/kiwi-linux/discussions"
 BUG_REPORT_URL="https://github.com/Kiwi-Linux/kiwi-linux/issues"
