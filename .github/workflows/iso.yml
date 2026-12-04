@@ -1,7 +1,7 @@
 # Build the Kiwi Linux live ISO: weekly, on demand, and for tags (v*).
 # The ISO is kept as a workflow artifact and, when the SourceForge secrets are set,
 # uploaded to SourceForge (GitHub release assets are limited to 2 GiB):
-#   tags (v*)        -> releases/<tag>/       (becomes the default download)
+#   tags (vX.Y.Z)    -> X.Y.Z/                (becomes the default download)
 #   weekly/on demand -> weekly/<branch>/      (replaces the previous build)
 # Secrets: SF_USER (SourceForge user name), SF_SSH_KEY (private key whose public
 # half is in the SourceForge account), SF_API_KEY (optional, Release API key used
@@ -88,7 +88,7 @@ jobs:
           printf '%s\n' "$SF_SSH_KEY" > ~/.ssh/sf && chmod 600 ~/.ssh/sf
           ssh-keyscan -t ed25519,rsa frs.sourceforge.net >> ~/.ssh/known_hosts 2>/dev/null
           if [[ $GITHUB_REF == refs/tags/v* ]]; then
-            dir="releases/$GITHUB_REF_NAME"; default=1
+            dir="${GITHUB_REF_NAME#v}"; default=1
           else
             dir="weekly/$BRANCH"
             # until the first release, the weekly testing build is the default download

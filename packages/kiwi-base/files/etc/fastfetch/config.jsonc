@@ -1,0 +1,27 @@
+// Kiwi Linux system-wide fastfetch defaults.
+// Your own ~/.config/fastfetch/config.jsonc takes precedence over this file.
+{
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
+    "logo": {
+        "type": "file",
+        "source": "/usr/share/kiwi/fastfetch/kiwi.txt",
+        "color": {
+            "1": "38;5;94",
+            "2": "38;5;112",
+            "3": "90",
+            "4": "38;5;187"
+        },
+        "padding": { "top": 1, "right": 2 }
+    },
+    "display": {
+        "color": { "keys": "38;5;112", "title": "38;5;112" }
+    },
+    "modules": [
+        "title", "separator",
+        "os", "host", "kernel", "uptime", "packages", "shell",
+        "display", "de", "wm", "wmtheme", "theme", "icons", "font", "cursor",
+        "terminal", "terminalfont",
+        "cpu", "gpu", "memory", "swap", "disk", "localip", "battery", "poweradapter", "locale",
+        "break", "colors"
+    ]
+}
