@@ -1,10 +1,12 @@
 #!/bin/bash
 # Build the Kiwi Linux live ISO.
-#   build/build.sh [--branch stable|testing|sid] [--release] [--no-packages] [--debian-kernel] [--clean]
+#   build/build.sh [--branch stable|testing|sid] [--release] [--no-packages]
+#                  [--local-kernel | --debian-kernel] [--clean]
 #
-# Kernel: the CachyOS BORE kernel .debs from out/kernel/ (kernel/build.sh), or,
-# if there are none, the newest kernel-* release of Kiwi-Linux/apt.
-# --debian-kernel uses Debian's stock kernel instead.
+# Kernel: the newest kernel-* release of Kiwi-Linux/apt (the same packages the apt
+# repo serves, so installed systems don't see them as updates). --local-kernel uses
+# out/kernel/ from kernel/build.sh instead; --debian-kernel uses Debian's stock kernel.
+# Kiwi packages are built with a +git<time>.<commit> version suffix, like the apt repo.
 # Output: out/iso/kiwi-linux-<branch>-<date>-amd64.iso (+ .sha256, .log)
 # --release names it after VERSION instead: kiwi-linux-<version>[-<branch>]-amd64.iso
 # (branch only when it is not testing).
@@ -18,6 +20,7 @@ while (($#)); do
         --clean) CLEAN=1;;
         --release) RELEASE=1;;
         --debian-kernel) KERNEL=debian;;
+        --local-kernel) KERNEL=local;;
         *) echo "unknown option $1" >&2; exit 2;;
     esac; shift
 done
@@ -33,7 +36,12 @@ if ((RELEASE)); then
     [[ $BRANCH == testing ]] || ISO_NAME=kiwi-linux-$VERSION-$BRANCH-amd64
 fi
 
-if ((PACKAGES)); then "$ROOT/packages/build.sh"; fi
+if ((PACKAGES)); then
+    # Same version scheme as the apt repo's package CI, so the ISO and the repo agree
+    suffix=git$(date -u +%Y%m%d%H%M)
+    rev=$(git -C "$ROOT" rev-parse --short HEAD 2>/dev/null || true)
+    KIWI_VERSION_SUFFIX=${KIWI_VERSION_SUFFIX:-$suffix${rev:+.$rev}} "$ROOT/packages/build.sh"
+fi
 ls "$ROOT"/out/debs/*.deb >/dev/null
 
 # Packages that go into the image: Kiwi packages (+ the CachyOS kernel)
@@ -41,16 +49,23 @@ STAGE=$ROOT/out/iso-debs
 rm -rf "$STAGE"; mkdir -p "$STAGE"
 cp "$ROOT"/out/debs/*.deb "$STAGE"/
 if [[ $KERNEL == cachyos ]]; then
-    if ! ls "$ROOT"/out/kernel/linux-image-cachyos-bore_*.deb >/dev/null 2>&1; then
-        echo "No local kernel in out/kernel: downloading the newest Kiwi kernel release"
-        tag=$(gh release list --repo Kiwi-Linux/apt --limit 100 --json tagName,createdAt \
-              --jq '[.[] | select(.tagName | startswith("kernel-"))] | sort_by(.createdAt) | reverse | .[0].tagName')
-        [[ -n $tag ]] || { echo "no kernel release found; run kernel/build.sh or use --debian-kernel" >&2; exit 1; }
-        mkdir -p "$ROOT/out/kernel"
-        gh release download "$tag" --repo Kiwi-Linux/apt -p '*.deb' -D "$ROOT/out/kernel" --clobber
+    tag=$(gh release list --repo Kiwi-Linux/apt --limit 100 --json tagName,createdAt \
+          --jq '[.[] | select(.tagName | startswith("kernel-"))] | sort_by(.createdAt) | reverse | .[0].tagName')
+    [[ -n $tag ]] || { echo "no kernel release found; use --local-kernel or --debian-kernel" >&2; exit 1; }
+    KDIR=$ROOT/out/kernel-release/$tag
+    if ! ls "$KDIR"/linux-image-*.deb >/dev/null 2>&1; then
+        echo "Downloading kernel release $tag"
+        mkdir -p "$KDIR"
+        gh release download "$tag" --repo Kiwi-Linux/apt -p 'linux-image-*.deb' -D "$KDIR" --clobber
     fi
+elif [[ $KERNEL == local ]]; then
+    KDIR=$ROOT/out/kernel
+    ls "$KDIR"/linux-image-*.deb >/dev/null || { echo "no kernel in out/kernel; run kernel/build.sh" >&2; exit 1; }
+    KERNEL=cachyos
+fi
+if [[ $KERNEL == cachyos ]]; then
     # live-build installs every .deb it is given: only the image, not the headers
-    cp "$ROOT"/out/kernel/linux-image-*.deb "$STAGE"/
+    cp "$KDIR"/linux-image-*.deb "$STAGE"/
 fi
 
 docker build -q -t kiwi-livebuild "$ROOT/build" >/dev/null

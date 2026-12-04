@@ -40,17 +40,6 @@ jobs:
 
       - uses: actions/checkout@v4
 
-      - name: Build Kiwi packages
-        run: packages/build.sh
-
-      - name: Get the newest CachyOS kernel
-        run: |
-          tag=$(gh release list --repo Kiwi-Linux/apt --limit 100 --json tagName,createdAt \
-                --jq '[.[] | select(.tagName | startswith("kernel-"))] | sort_by(.createdAt) | reverse | .[0].tagName')
-          echo "kernel release: $tag"
-          mkdir -p out/kernel
-          gh release download "$tag" --repo Kiwi-Linux/apt -p '*.deb' -D out/kernel
-
       - name: Build the ISO
         run: |
           if [[ $GITHUB_REF == refs/tags/v* ]]; then
