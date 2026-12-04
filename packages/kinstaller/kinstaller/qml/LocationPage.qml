@@ -5,7 +5,7 @@ import QtQuick.Layouts
 ColumnLayout {
     spacing: 14
 
-    PageTitle { text: "Language, time and keyboard" }
+    PageTitle { text: qsTr("Language, time and keyboard") }
 
     GridLayout {
         columns: 2
@@ -13,15 +13,15 @@ ColumnLayout {
         rowSpacing: 12
         Layout.fillWidth: true
 
-        Label { text: "Language" }
+        Label { text: qsTr("Language") }
         ComboBox {
             Layout.fillWidth: true
             model: backend.locales
             currentIndex: backend.locales.indexOf(win.cfg.locale)
-            onActivated: backend.set("locale", currentText)
+            onActivated: { backend.set("locale", currentText); backend.setUiLanguage(currentText) }
         }
 
-        Label { text: "Region" }
+        Label { text: qsTr("Region") }
         ComboBox {
             id: region
             Layout.fillWidth: true
@@ -34,7 +34,7 @@ ColumnLayout {
             }
         }
 
-        Label { text: "Time zone"; visible: city.visible }
+        Label { text: qsTr("Time zone"); visible: city.visible }
         ComboBox {
             id: city
             Layout.fillWidth: true
@@ -44,7 +44,7 @@ ColumnLayout {
             onActivated: backend.set("timezone", region.currentText + "/" + currentText)
         }
 
-        Label { text: "Keyboard" }
+        Label { text: qsTr("Keyboard") }
         ComboBox {
             id: layout
             Layout.fillWidth: true
@@ -59,7 +59,7 @@ ColumnLayout {
             }
         }
 
-        Label { text: "Variant" }
+        Label { text: qsTr("Variant") }
         ComboBox {
             Layout.fillWidth: true
             model: backend.variants(win.cfg.keyboard.layout)
@@ -72,7 +72,7 @@ ColumnLayout {
         Item { width: 1 }
         TextField {
             Layout.fillWidth: true
-            placeholderText: "Type here to test your keyboard"
+            placeholderText: qsTr("Type here to test your keyboard")
         }
     }
     Item { Layout.fillHeight: true }

@@ -7,6 +7,7 @@ from PySide6.QtCore import QUrl
 from PySide6.QtGui import QGuiApplication, QIcon
 from PySide6.QtQml import QQmlApplicationEngine
 
+from . import i18n
 from .backend import Backend
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -24,12 +25,14 @@ def main():
 
     app = QGuiApplication([sys.argv[0]] + qt_args)
     app.setApplicationName("kinstaller")
-    app.setApplicationDisplayName("Install Kiwi Linux")
+    i18n.install(app, "kinstaller", HERE)
+    app.setApplicationDisplayName(i18n._("Install Kiwi Linux"))
     app.setDesktopFileName("org.kiwilinux.kinstaller")
     app.setWindowIcon(QIcon.fromTheme("kiwi-logo"))
 
     backend = Backend(demo=a.demo)
     engine = QQmlApplicationEngine()
+    backend.engine = engine
     engine.rootContext().setContextProperty("backend", backend)
     engine.rootContext().setContextProperty("startPage", a.page)
     engine.rootContext().setContextProperty("artDir", QUrl.fromLocalFile(_art_dir()).toString())

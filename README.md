@@ -74,6 +74,20 @@ git add -A && git commit -m "Kiwi Linux 13.27.1" && git tag v13.27.1 && git push
 The tag builds `kiwi-linux-13.27.1-amd64.iso`, uploads it to SourceForge (with the
 release notes as the folder's README) and creates a GitHub release with the notes.
 
+## Translations
+
+Welcome, Orchard and Kinstaller use gettext catalogs in `packages/<app>/po/`
+(currently de, es, fr, pt_BR). QML marks strings with `qsTr()`, Python with `_()`.
+
+```
+tools/i18n/kiwi-i18n new it            # start po/it.po in every app
+tools/i18n/kiwi-i18n update            # after changing strings: refresh templates and catalogs
+tools/i18n/kiwi-i18n stats             # what is left to translate
+```
+
+Keep `{name}` and `%1` placeholders as they are. Catalogs are compiled when the
+packages build.
+
 ## Installing unattended
 
 ```sh

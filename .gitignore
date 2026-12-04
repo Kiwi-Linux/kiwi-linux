@@ -2,5 +2,6 @@ out/
 packages/*/build/
 build/cache/
 *.iso
-CLAUDE.md__pycache__/
+CLAUDE.md
+__pycache__/
 *.pyc

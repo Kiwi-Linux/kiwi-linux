@@ -24,7 +24,7 @@ ColumnLayout {
         backend.set("root_password", rootBox.checked && rootOk ? rp1.text : "")
     }
 
-    PageTitle { text: "Who will use this computer?" }
+    PageTitle { text: qsTr("Who will use this computer?") }
 
     Component.onCompleted: {
         var u = win.cfg.user
@@ -39,11 +39,11 @@ ColumnLayout {
         rowSpacing: 10
         Layout.fillWidth: true
 
-        Label { text: "Your name" }
+        Label { text: qsTr("Your name") }
         TextField {
             id: full
             Layout.fillWidth: true
-            placeholderText: "Ada Lovelace"
+            placeholderText: qsTr("Ada Lovelace")
             onTextChanged: {
                 if (!page.nameEdited) user.text = page.slug(text.split(" ")[0])
                 if (!page.hostEdited && page.slug(text.split(" ")[0]) !== "") host.text = page.slug(text.split(" ")[0]) + "-pc"
@@ -51,7 +51,7 @@ ColumnLayout {
             }
         }
 
-        Label { text: "User name" }
+        Label { text: qsTr("User name") }
         ColumnLayout {
             spacing: 2
             Layout.fillWidth: true
@@ -61,10 +61,10 @@ ColumnLayout {
                 onTextEdited: page.nameEdited = true
                 onTextChanged: page.push()
             }
-            Hint { visible: user.text !== "" && !backend.validUser(user.text); text: "Lowercase letters, digits, '-' and '_', starting with a letter." }
+            Hint { visible: user.text !== "" && !backend.validUser(user.text); text: qsTr("Lowercase letters, digits, '-' and '_', starting with a letter.") }
         }
 
-        Label { text: "Computer name" }
+        Label { text: qsTr("Computer name") }
         ColumnLayout {
             spacing: 2
             Layout.fillWidth: true
@@ -75,43 +75,43 @@ ColumnLayout {
                 onTextEdited: page.hostEdited = true
                 onTextChanged: page.push()
             }
-            Hint { visible: !backend.validHost(host.text); text: "Letters, digits and '-' only." }
+            Hint { visible: !backend.validHost(host.text); text: qsTr("Letters, digits and '-' only.") }
         }
 
-        Label { text: "Password" }
+        Label { text: qsTr("Password") }
         RowLayout {
             Layout.fillWidth: true
-            TextField { id: pw1; Layout.fillWidth: true; echoMode: TextInput.Password; placeholderText: "Password"; onTextChanged: page.push() }
-            TextField { id: pw2; Layout.fillWidth: true; echoMode: TextInput.Password; placeholderText: "Repeat"; onTextChanged: page.push() }
+            TextField { id: pw1; Layout.fillWidth: true; echoMode: TextInput.Password; placeholderText: qsTr("Password"); onTextChanged: page.push() }
+            TextField { id: pw2; Layout.fillWidth: true; echoMode: TextInput.Password; placeholderText: qsTr("Repeat"); onTextChanged: page.push() }
         }
         Item { width: 1; visible: mismatch.visible }
-        Hint { id: mismatch; visible: pw2.text !== "" && pw1.text !== pw2.text; text: "The passwords do not match." }
+        Hint { id: mismatch; visible: pw2.text !== "" && pw1.text !== pw2.text; text: qsTr("The passwords do not match.") }
 
         Item { width: 1 }
         CheckBox {
-            text: "Log in automatically"
+            text: qsTr("Log in automatically")
             checked: win.cfg.user.autologin
             onToggled: backend.set("user.autologin", checked)
         }
         Item { width: 1 }
         CheckBox {
             id: rootBox
-            text: "Use a separate administrator (root) password"
+            text: qsTr("Use a separate administrator (root) password")
             onToggled: page.push()
         }
         Item { width: 1; visible: rootBox.checked }
         RowLayout {
             visible: rootBox.checked
             Layout.fillWidth: true
-            TextField { id: rp1; Layout.fillWidth: true; echoMode: TextInput.Password; placeholderText: "Root password"; onTextChanged: page.push() }
-            TextField { id: rp2; Layout.fillWidth: true; echoMode: TextInput.Password; placeholderText: "Repeat"; onTextChanged: page.push() }
+            TextField { id: rp1; Layout.fillWidth: true; echoMode: TextInput.Password; placeholderText: qsTr("Root password"); onTextChanged: page.push() }
+            TextField { id: rp2; Layout.fillWidth: true; echoMode: TextInput.Password; placeholderText: qsTr("Repeat"); onTextChanged: page.push() }
         }
     }
     Label {
         Layout.fillWidth: true
         wrapMode: Text.WordWrap
         opacity: 0.7
-        text: rootBox.checked ? "" : "Your account can administer the system with sudo; the root account stays locked."
+        text: rootBox.checked ? "" : qsTr("Your account can administer the system with sudo; the root account stays locked.")
     }
     Item { Layout.fillHeight: true }
 

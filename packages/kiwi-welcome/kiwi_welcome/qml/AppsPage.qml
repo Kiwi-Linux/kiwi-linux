@@ -10,17 +10,17 @@ ColumnLayout {
         ColumnLayout {
             Layout.fillWidth: true
             spacing: 2
-            Label { text: "Pick your apps"; font.pixelSize: 22; font.bold: true }
+            Label { text: qsTr("Pick your apps"); font.pixelSize: 22; font.bold: true }
             Label {
                 Layout.fillWidth: true
                 wrapMode: Text.WordWrap
                 opacity: 0.75
-                text: "Tick what you want and press Install. Kiwi Orchard has thousands more."
+                text: qsTr("Tick what you want and press Install. Kiwi Orchard has thousands more.")
             }
         }
-        Button { text: "Open Orchard"; icon.name: "kiwi-orchard"; onClicked: backend.openOrchard() }
+        Button { text: qsTr("Open Orchard"); icon.name: "kiwi-orchard"; onClicked: backend.openOrchard() }
         Button {
-            text: backend.selectedCount ? "Install " + backend.selectedCount : "Install"
+            text: backend.selectedCount ? qsTr("Install (%1)").arg(backend.selectedCount) : qsTr("Install")
             highlighted: true
             icon.name: "download"
             enabled: backend.selectedCount > 0
@@ -75,7 +75,7 @@ ColumnLayout {
                             Label { text: modelData.name; font.bold: true }
                             Label { text: modelData.summary; opacity: 0.75; elide: Text.ElideRight; Layout.fillWidth: true; font.pixelSize: 12 }
                             Label {
-                                text: modelData.installed ? "Installed" : modelData.source
+                                text: modelData.installed ? qsTr("Installed") : modelData.source
                                 color: modelData.installed ? win.accent : palette.text
                                 opacity: modelData.installed ? 1 : 0.55
                                 font.pixelSize: 11

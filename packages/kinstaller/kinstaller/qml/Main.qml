@@ -9,7 +9,7 @@ ApplicationWindow {
     minimumWidth: 820
     minimumHeight: 560
     visible: true
-    title: "Install Kiwi Linux"
+    title: qsTr("Install Kiwi Linux")
 
     readonly property color accent: "#5A8F29"
     readonly property color accentDark: "#1E4D2B"
@@ -21,10 +21,10 @@ ApplicationWindow {
     property bool failed: false
     property string errorText: ""
 
-    readonly property var steps: ["Welcome", "Location", "Disk", "Account", "System", "Summary", "Install"]
+    readonly property var steps: [qsTr("Welcome"), qsTr("Location"), qsTr("Disk"), qsTr("Account"), qsTr("System"), qsTr("Summary"), qsTr("Install")]
 
     function human(bytes) {
-        return bytes >= gib ? (bytes / gib).toFixed(1) + " GiB" : Math.round(bytes / 1048576) + " MiB"
+        return bytes >= gib ? qsTr("%1 GiB").arg((bytes / gib).toFixed(1)) : qsTr("%1 MiB").arg(Math.round(bytes / 1048576))
     }
 
     // Can the user leave page i?
@@ -101,7 +101,7 @@ ApplicationWindow {
                 }
                 Item { Layout.fillHeight: true }
                 Label {
-                    text: "Firmware: " + backend.firmware.toUpperCase()
+                    text: qsTr("Firmware: %1").arg(backend.firmware.toUpperCase())
                     color: "#a9c7b0"; font.pixelSize: 11
                 }
             }
@@ -137,21 +137,21 @@ ApplicationWindow {
                 visible: win.page < 6
                 spacing: 8
                 Button {
-                    text: "Terminal installer"
+                    text: qsTr("Terminal installer")
                     flat: true
                     icon.name: "utilities-terminal"
                     onClicked: quitDialog.open()
                 }
                 Item { Layout.fillWidth: true }
                 Button {
-                    text: "Back"
+                    text: qsTr("Back")
                     enabled: win.page > 0
                     icon.name: "go-previous"
                     onClicked: win.page--
                 }
                 Button {
                     id: next
-                    text: win.page === 5 ? "Install" : "Next"
+                    text: win.page === 5 ? qsTr("Install") : qsTr("Next")
                     highlighted: true
                     icon.name: win.page === 5 ? "run-install" : "go-next"
                     enabled: win.pageOk(win.page) && !backend.busy
@@ -165,12 +165,12 @@ ApplicationWindow {
         id: confirm
         anchors.centerIn: parent
         modal: true
-        title: "Start the installation?"
+        title: qsTr("Start the installation?")
         standardButtons: Dialog.Cancel | Dialog.Ok
         Label {
             width: 420
             wrapMode: Text.WordWrap
-            text: summaryWarning() + "\n\nThis cannot be undone."
+            text: summaryWarning() + "\n\n" + qsTr("This cannot be undone.")
         }
         onAccepted: {
             win.page = 6
@@ -183,23 +183,21 @@ ApplicationWindow {
         id: quitDialog
         anchors.centerIn: parent
         modal: true
-        title: "Use the terminal installer?"
+        title: qsTr("Use the terminal installer?")
         standardButtons: Dialog.Cancel | Dialog.Ok
         Label {
             width: 420
             wrapMode: Text.WordWrap
-            text: "Kinstaller will close and kiwiinstall will open in a terminal. It offers the same "
-                + "options as a menu, and can save and load install.json files."
+            text: qsTr("Kinstaller will close and kiwiinstall will open in a terminal. It offers the same options as a menu, and can save and load install.json files.")
         }
         onAccepted: { backend.terminalInstaller(); Qt.quit() }
     }
 
     function summaryWarning() {
         var d = cfg.disk
-        if (d.mode === "erase") return "Everything on " + d.device + " will be erased."
-        if (d.mode === "alongside") return d.alongside.partition + " will be shrunk to "
-                                          + human(d.alongside.shrink_to_mib * 1048576) + ". Have a backup ready."
-        if (d.mode === "free") return "Kiwi Linux will be installed into the free space on " + d.device + "."
-        return "The partitions marked for formatting will be erased."
+        if (d.mode === "erase") return qsTr("Everything on %1 will be erased.").arg(d.device)
+        if (d.mode === "alongside") return qsTr("%1 will be shrunk to %2. Have a backup ready.").arg(d.alongside.partition).arg(human(d.alongside.shrink_to_mib * 1048576))
+        if (d.mode === "free") return qsTr("Kiwi Linux will be installed into the free space on %1.").arg(d.device)
+        return qsTr("The partitions marked for formatting will be erased.")
     }
 }

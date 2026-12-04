@@ -1,4 +1,5 @@
 """Find hardware that benefits from extra Debian packages (drivers, firmware, microcode)."""
+from .i18n import _
 import re
 import shlex
 import os
@@ -58,48 +59,48 @@ def detect():
     for g in gpus:
         if g["vendor"] == "10de" and not any(i["id"] == "nvidia" for i in items):
             items.append({
-                "id": "nvidia", "title": "NVIDIA graphics driver",
-                "detail": f"For {g['name']}. NVIDIA's own driver from Debian, built for your kernel. "
-                          "Needed for good 3D performance, CUDA and most games.",
+                "id": "nvidia", "title": _("NVIDIA graphics driver"),
+                "detail": _("For {device}. NVIDIA's own driver from Debian, built for your kernel. "
+                            "Needed for good 3D performance, CUDA and most games.").format(device=g["name"]),
                 "packages": [HEADERS, "nvidia-driver", "firmware-misc-nonfree", "nvidia-vulkan-icd"],
                 "recommended": True})
         elif g["vendor"] == "1002" and not any(i["id"] == "amd" for i in items):
             items.append({
-                "id": "amd", "title": "AMD graphics extras",
-                "detail": f"For {g['name']}. Firmware, Vulkan and hardware video decoding.",
+                "id": "amd", "title": _("AMD graphics extras"),
+                "detail": _("For {device}. Firmware, Vulkan and hardware video decoding.").format(device=g["name"]),
                 "packages": ["firmware-amd-graphics", "mesa-vulkan-drivers", "mesa-va-drivers"],
                 "recommended": True})
         elif g["vendor"] == "8086" and not any(i["id"] == "intel" for i in items):
             items.append({
-                "id": "intel", "title": "Intel graphics extras",
-                "detail": f"For {g['name']}. Vulkan and hardware video decoding.",
+                "id": "intel", "title": _("Intel graphics extras"),
+                "detail": _("For {device}. Vulkan and hardware video decoding.").format(device=g["name"]),
                 "packages": ["mesa-vulkan-drivers", "intel-media-va-driver-non-free"],
                 "recommended": True})
 
     for d in devs:
         if d["vendor"] == "14e4" and d["class"] == "0280":
             items.append({
-                "id": "broadcom", "title": "Broadcom Wi-Fi driver",
-                "detail": f"For {d['name']}. Only needed if Wi-Fi does not work yet.",
+                "id": "broadcom", "title": _("Broadcom Wi-Fi driver"),
+                "detail": _("For {device}. Only needed if Wi-Fi does not work yet.").format(device=d["name"]),
                 "packages": [HEADERS, "broadcom-sta-dkms"], "recommended": False})
             break
 
     vendor = cpu_vendor()
     if vendor == "GenuineIntel":
-        items.append({"id": "microcode", "title": "Intel processor updates",
-                      "detail": "Microcode with fixes for stability and security problems in the CPU.",
+        items.append({"id": "microcode", "title": _("Intel processor updates"),
+                      "detail": _("Microcode with fixes for stability and security problems in the CPU."),
                       "packages": ["intel-microcode"], "recommended": True})
     elif vendor == "AuthenticAMD":
-        items.append({"id": "microcode", "title": "AMD processor updates",
-                      "detail": "Microcode with fixes for stability and security problems in the CPU.",
+        items.append({"id": "microcode", "title": _("AMD processor updates"),
+                      "detail": _("Microcode with fixes for stability and security problems in the CPU."),
                       "packages": ["amd64-microcode"], "recommended": True})
 
-    items.append({"id": "printers", "title": "Printer and scanner support",
-                  "detail": "Drivers for most printers and scanners, and the printer settings page.",
+    items.append({"id": "printers", "title": _("Printer and scanner support"),
+                  "detail": _("Drivers for most printers and scanners, and the printer settings page."),
                   "packages": ["cups", "printer-driver-all", "print-manager", "sane-utils", "skanlite"],
                   "recommended": False})
-    items.append({"id": "gaming", "title": "Gaming tools",
-                  "detail": "GameMode (lets games ask for full CPU speed) and MangoHud (FPS overlay).",
+    items.append({"id": "gaming", "title": _("Gaming tools"),
+                  "detail": _("GameMode (lets games ask for full CPU speed) and MangoHud (FPS overlay)."),
                   "packages": ["gamemode", "mangohud"], "recommended": False})
 
     have = installed([p for i in items for p in i["packages"]])

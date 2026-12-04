@@ -14,11 +14,11 @@ ApplicationWindow {
     readonly property color accent: "#5A8F29"
     readonly property color accentDark: "#1E4D2B"
     readonly property var pages: [
-        { id: "welcome", name: "Welcome", icon: "kiwi-mascot" },
-        { id: "apps", name: "Apps", icon: "applications-other" },
-        { id: "drivers", name: "Drivers", icon: "preferences-system" },
-        { id: "system", name: "Updates", icon: "update-none" },
-        { id: "done", name: "All set", icon: "dialog-ok" }
+        { id: "welcome", name: qsTr("Welcome"), icon: "kiwi-mascot" },
+        { id: "apps", name: qsTr("Apps"), icon: "applications-other" },
+        { id: "drivers", name: qsTr("Drivers"), icon: "preferences-system" },
+        { id: "system", name: qsTr("Updates"), icon: "update-none" },
+        { id: "done", name: qsTr("All set"), icon: "dialog-ok" }
     ]
     property int page: Math.max(0, pages.findIndex(p => p.id === startPage))
 
@@ -73,7 +73,7 @@ ApplicationWindow {
                         onToggled: backend.setAutostart(checked)
                     }
                     Label {
-                        text: "Show at login"
+                        text: qsTr("Show at login")
                         color: "#c4dcc9"
                         MouseArea { anchors.fill: parent; onClicked: { auto.toggle(); backend.setAutostart(auto.checked) } }
                     }
@@ -114,7 +114,7 @@ ApplicationWindow {
                         ColumnLayout {
                             Layout.fillWidth: true
                             spacing: 2
-                            Label { text: backend.working ? backend.status : "Finished"; elide: Text.ElideRight; Layout.fillWidth: true }
+                            Label { text: backend.working ? backend.status : qsTr("Finished"); elide: Text.ElideRight; Layout.fillWidth: true }
                             ProgressBar {
                                 Layout.fillWidth: true
                                 visible: backend.working
@@ -122,8 +122,8 @@ ApplicationWindow {
                                 value: Math.max(0, backend.progress)
                             }
                         }
-                        Label { visible: backend.waiting > 0; text: backend.waiting + " more"; opacity: 0.7 }
-                        Button { id: details; checkable: true; text: checked ? "Hide details" : "Details"; flat: true }
+                        Label { visible: backend.waiting > 0; text: qsTr("%1 more").arg(backend.waiting); opacity: 0.7 }
+                        Button { id: details; checkable: true; text: checked ? qsTr("Hide details") : qsTr("Details"); flat: true }
                     }
                     ScrollView {
                         visible: details.checked
@@ -146,9 +146,9 @@ ApplicationWindow {
                 Layout.fillWidth: true
                 Layout.margins: 12
                 Item { Layout.fillWidth: true }
-                Button { text: "Back"; visible: win.page > 0; icon.name: "go-previous"; onClicked: win.page-- }
+                Button { text: qsTr("Back"); visible: win.page > 0; icon.name: "go-previous"; onClicked: win.page-- }
                 Button {
-                    text: win.page === win.pages.length - 1 ? "Close" : "Next"
+                    text: win.page === win.pages.length - 1 ? qsTr("Close") : qsTr("Next")
                     highlighted: true
                     icon.name: win.page === win.pages.length - 1 ? "dialog-ok" : "go-next"
                     onClicked: win.page === win.pages.length - 1 ? Qt.quit() : win.page++

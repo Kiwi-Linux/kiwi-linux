@@ -4,6 +4,9 @@ all:
 	python3 -m py_compile kiwi_welcome/*.py
 	python3 -c 'import json; json.load(open("kiwi_welcome/apps.json"))'
 install:
+	for po in po/*.po; do [ -e "$$po" ] || continue; lang=$$(basename $$po .po); \
+		install -d $(DESTDIR)/usr/share/locale/$$lang/LC_MESSAGES; \
+		msgfmt --check -o $(DESTDIR)/usr/share/locale/$$lang/LC_MESSAGES/kiwi-welcome.mo $$po; done
 	install -d $(PYDIR)/qml
 	install -m644 kiwi_welcome/*.py kiwi_welcome/apps.json $(PYDIR)/
 	install -m644 kiwi_welcome/qml/*.qml $(PYDIR)/qml/

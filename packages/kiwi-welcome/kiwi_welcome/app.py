@@ -15,7 +15,8 @@ from orchard import ops
 from orchard.catalog import Catalog, installed_debs, installed_flatpaks
 from orchard.gui import ThemeIcons, icon_url
 
-from . import drivers
+from . import drivers, i18n
+from .i18n import _
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CONFIG = os.path.expanduser("~/.config/kiwi-welcome.conf")
@@ -109,10 +110,10 @@ class Backend(QObject):
                     v = self._catalog.resolve(a["ref"])
                     if v and v.get("icon") and not v["icon"].startswith("theme:"):
                         icon = icon_url(v["icon"])
-                apps.append({"name": a["name"], "ref": a["ref"], "summary": a["summary"], "icon": icon,
+                apps.append({"name": a["name"], "ref": a["ref"], "summary": _(a["summary"]), "icon": icon,
                              "source": "Flathub" if a["ref"].startswith("flatpak:") else "Debian",
                              "installed": self._installed(a["ref"]), "selected": a["ref"] in self._selected})
-            res.append({"id": g["id"], "name": g["name"], "icon": "image://theme/" + g["icon"], "apps": apps})
+            res.append({"id": g["id"], "name": _(g["name"]), "icon": "image://theme/" + g["icon"], "apps": apps})
         return res
 
     @Slot(str, bool)
@@ -130,10 +131,12 @@ class Backend(QObject):
         debs = [r.split(":", 1)[1] for r in refs if r.startswith("apt:")]
         fps = [r.split(":", 1)[1] for r in refs if r.startswith("flatpak:")]
         if debs:
-            self._enqueue("apps", f"Installing {len(debs)} app{'s' if len(debs) > 1 else ''} from Debian",
+            self._enqueue("apps", (_("Installing 1 app from Debian") if len(debs) == 1
+                           else _("Installing {n} apps from Debian").format(n=len(debs))),
                           ops.apt_cmd("install", debs), "apt")
         if fps:
-            self._enqueue("apps", f"Installing {len(fps)} app{'s' if len(fps) > 1 else ''} from Flathub",
+            self._enqueue("apps", (_("Installing 1 app from Flathub") if len(fps) == 1
+                           else _("Installing {n} apps from Flathub").format(n=len(fps))),
                           ops.flatpak_cmd("install", fps), "flatpak")
         self._selected.clear()
         self.appsChanged.emit()
@@ -157,7 +160,7 @@ class Backend(QObject):
         pkgs = sorted({p for d in self._drivers if d["id"] in self._driver_sel and not d["installed"]
                        for p in d["packages"]})
         if pkgs:
-            self._enqueue("drivers", "Installing drivers", ops.apt_cmd("install", pkgs), "apt")
+            self._enqueue("drivers", _("Installing drivers"), ops.apt_cmd("install", pkgs), "apt")
 
     # --- branch and kernel ------------------------------------------------------------
     def _read_branch(self):
@@ -186,24 +189,27 @@ class Backend(QObject):
     @Property(str, notify=systemChanged)
     def kernelInfo(self):
         k = self._kernel
-        return f"Running {k.get('running')}" + (f", installed CachyOS {k['installed']}" if k.get("installed") not in ("", "none") else "")
+        if k.get("installed") not in ("", "none", None):
+            return _("Running {running}, installed CachyOS {installed}").format(running=k.get("running"),
+                                                                                installed=k["installed"])
+        return _("Running {running}").format(running=k.get("running"))
 
     @Slot(str)
     def setBranch(self, branch):
-        self._enqueue("branch", f"Switching to Debian {branch}",
+        self._enqueue("branch", _("Switching to Debian {branch}").format(branch=branch),
                       root(["kiwi-branch", "set", branch, "--machine"]), "branch")
 
     @Slot(bool)
     def setKernelUpdates(self, on):
-        self._enqueue("kernel", "Turning kernel updates " + ("on" if on else "off"),
+        self._enqueue("kernel", _("Turning kernel updates on") if on else _("Turning kernel updates off"),
                       root(["kiwi-kernel-update", "enable" if on else "disable"]), "plain")
 
     @Slot()
     def updateEverything(self):
-        self._enqueue("update", "Refreshing package lists", ops.apt_cmd("refresh"), "apt")
-        self._enqueue("update", "Updating Debian packages", ops.apt_cmd("upgrade"), "apt")
+        self._enqueue("update", _("Refreshing package lists"), ops.apt_cmd("refresh"), "apt")
+        self._enqueue("update", _("Updating Debian packages"), ops.apt_cmd("upgrade"), "apt")
         if ops.has_flatpak():
-            self._enqueue("update", "Updating Flatpak apps", ops.flatpak_cmd("upgrade"), "flatpak")
+            self._enqueue("update", _("Updating Flatpak apps"), ops.flatpak_cmd("upgrade"), "flatpak")
 
     # --- settings -------------------------------------------------------------------------
     @Property(bool, constant=True)
@@ -278,9 +284,9 @@ class Backend(QObject):
                     steps = {"snapshot": 0.05, "sources": 0.1, "update": 0.15, "upgrade": 0.3}
                     sid = line.split()[1]
                     self._progress = steps.get(sid, self._progress)
-                    self._status = {"snapshot": "Taking a snapshot", "sources": "Writing the new sources",
-                                    "update": "Refreshing package lists",
-                                    "upgrade": "Upgrading the system (this can take a while)"}.get(sid, line)
+                    self._status = {"snapshot": _("Taking a snapshot"), "sources": _("Writing the new sources"),
+                                    "update": _("Refreshing package lists"),
+                                    "upgrade": _("Upgrading the system (this can take a while)")}.get(sid, line)
                     self.queueChanged.emit()
                 elif line.startswith("@error "):
                     self._error = line[7:]
@@ -307,8 +313,9 @@ class Backend(QObject):
         ok = code == 0
         if not ok:
             if code in (126, 127) and not self._error:
-                self._error = "permission was not granted"
-            self.message.emit(f"{t['title']} failed: {self._error or 'exit code ' + str(code)}")
+                self._error = _("permission was not granted")
+            self.message.emit(_("{task} failed: {reason}").format(
+                task=t["title"], reason=self._error or _("exit code {code}").format(code=code)))
         self._proc.deleteLater()
         self._proc = None
         # refresh what changed
@@ -341,6 +348,7 @@ def main():
     app = QGuiApplication([sys.argv[0]] + qt_args)
     app.setApplicationName("kiwi-welcome")
     app.setApplicationDisplayName("Kiwi Welcome")
+    i18n.install(app, "kiwi-welcome", HERE)
     app.setDesktopFileName("org.kiwilinux.welcome")
     app.setWindowIcon(QIcon.fromTheme("kiwi-mascot"))
 

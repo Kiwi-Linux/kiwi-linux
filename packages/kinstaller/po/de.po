@@ -1,0 +1,669 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: kinstaller\n"
+"PO-Revision-Date: 2026-12-04 09:34+0000\n"
+"Last-Translator: Kiwi Linux\n"
+"Language-Team: Kiwi Linux\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: kinstaller/backend.py:119 kinstaller/backend.py:120
+msgid "Default"
+msgstr "Standard"
+
+#: kinstaller/backend.py:23
+msgid "Preparing the disk"
+msgstr "Datenträger wird vorbereitet"
+
+#: kinstaller/backend.py:23
+msgid "Creating file systems"
+msgstr "Dateisysteme werden angelegt"
+
+#: kinstaller/backend.py:24
+msgid "Copying Kiwi Linux to the disk"
+msgstr "Kiwi Linux wird auf den Datenträger kopiert"
+
+#: kinstaller/backend.py:24
+msgid "Setting up the system"
+msgstr "System wird eingerichtet"
+
+#: kinstaller/backend.py:25
+msgid "Creating your account"
+msgstr "Dein Konto wird angelegt"
+
+#: kinstaller/backend.py:25
+msgid "Removing live-session software"
+msgstr "Software der Live-Sitzung wird entfernt"
+
+#: kinstaller/backend.py:26
+msgid "Preparing the boot files"
+msgstr "Boot-Dateien werden vorbereitet"
+
+#: kinstaller/backend.py:26
+msgid "Installing the boot loader"
+msgstr "Bootloader wird installiert"
+
+#: kinstaller/backend.py:27
+msgid "Finishing"
+msgstr "Abschluss"
+
+#: kinstaller/backend.py:38
+msgid "no disk selected"
+msgstr "kein Datenträger ausgewählt"
+
+#: kinstaller/backend.py:38
+msgid "filesystem must be btrfs or ext4"
+msgstr "das Dateisystem muss btrfs oder ext4 sein"
+
+#: kinstaller/backend.py:39
+msgid "bootloader must be grub or systemd-boot"
+msgstr "der Bootloader muss GRUB oder systemd-boot sein"
+
+#: kinstaller/backend.py:39
+msgid "systemd-boot needs a UEFI system; use GRUB on BIOS"
+msgstr "systemd-boot braucht ein UEFI-System; nimm GRUB bei BIOS"
+
+#: kinstaller/backend.py:40
+msgid "encryption needs a passphrase"
+msgstr "die Verschlüsselung braucht eine Passphrase"
+
+#: kinstaller/backend.py:40
+msgid "encryption is only available with automatic partitioning"
+msgstr "Verschlüsselung gibt es nur bei automatischer Partitionierung"
+
+#: kinstaller/backend.py:41
+msgid "choose the partition to shrink"
+msgstr "wähle die Partition, die verkleinert werden soll"
+
+#: kinstaller/backend.py:41
+msgid "choose the new size of the partition to shrink"
+msgstr "wähle die neue Größe der zu verkleinernden Partition"
+
+#: kinstaller/backend.py:42
+msgid "manual partitioning needs a partition mounted at /"
+msgstr "manuelle Partitionierung braucht eine unter / eingehängte Partition"
+
+#: kinstaller/backend.py:43
+msgid "manual partitioning on UEFI needs an EFI system partition at /boot/efi"
+msgstr ""
+"manuelle Partitionierung unter UEFI braucht eine EFI-Systempartition unter /"
+"boot/efi"
+
+#: kinstaller/backend.py:44
+msgid "a mount point is used twice"
+msgstr "ein Einhängepunkt wird doppelt verwendet"
+
+#: kinstaller/backend.py:45
+msgid "user name must start with a letter and use only a-z, 0-9, '-' and '_'"
+msgstr ""
+"der Benutzername muss mit einem Buchstaben beginnen und darf nur a-z, 0-9, "
+"„-“ und „_“ enthalten"
+
+#: kinstaller/backend.py:46
+msgid "the user needs a password"
+msgstr "der Benutzer braucht ein Passwort"
+
+#: kinstaller/backend.py:46
+msgid "computer name may use letters, digits and '-' (max 63)"
+msgstr ""
+"der Computername darf Buchstaben, Ziffern und „-“ enthalten (höchstens 63)"
+
+#: kinstaller/backend.py:53
+#, python-brace-format
+msgid "user name '{name}' is reserved"
+msgstr "der Benutzername „{name}“ ist reserviert"
+
+#: kinstaller/main.py:29 kinstaller/qml/Main.qml:12
+msgid "Install Kiwi Linux"
+msgstr "Kiwi Linux installieren"
+
+#: kinstaller/qml/AccountPage.qml:106
+msgid "Root password"
+msgstr "Root-Passwort"
+
+#: kinstaller/qml/AccountPage.qml:114
+msgid ""
+"Your account can administer the system with sudo; the root account stays "
+"locked."
+msgstr ""
+"Dein Konto kann das System mit sudo verwalten; das Root-Konto bleibt "
+"gesperrt."
+
+#: kinstaller/qml/AccountPage.qml:27
+msgid "Who will use this computer?"
+msgstr "Wer wird diesen Computer benutzen?"
+
+#: kinstaller/qml/AccountPage.qml:42
+msgid "Your name"
+msgstr "Dein Name"
+
+#: kinstaller/qml/AccountPage.qml:46
+msgid "Ada Lovelace"
+msgstr ""
+
+#: kinstaller/qml/AccountPage.qml:54
+msgid "User name"
+msgstr "Benutzername"
+
+#: kinstaller/qml/AccountPage.qml:64
+msgid "Lowercase letters, digits, '-' and '_', starting with a letter."
+msgstr "Kleinbuchstaben, Ziffern, „-“ und „_“, beginnend mit einem Buchstaben."
+
+#: kinstaller/qml/AccountPage.qml:67 kinstaller/qml/SummaryPage.qml:27
+msgid "Computer name"
+msgstr "Computername"
+
+#: kinstaller/qml/AccountPage.qml:78
+msgid "Letters, digits and '-' only."
+msgstr "Nur Buchstaben, Ziffern und „-“."
+
+#: kinstaller/qml/AccountPage.qml:81 kinstaller/qml/AccountPage.qml:84
+msgid "Password"
+msgstr "Passwort"
+
+#: kinstaller/qml/AccountPage.qml:85 kinstaller/qml/AccountPage.qml:107
+#: kinstaller/qml/DiskPage.qml:266
+msgid "Repeat"
+msgstr "Wiederholen"
+
+#: kinstaller/qml/AccountPage.qml:88
+msgid "The passwords do not match."
+msgstr "Die Passwörter stimmen nicht überein."
+
+#: kinstaller/qml/AccountPage.qml:92
+msgid "Log in automatically"
+msgstr "Automatisch anmelden"
+
+#: kinstaller/qml/AccountPage.qml:99
+msgid "Use a separate administrator (root) password"
+msgstr "Ein eigenes Administratorpasswort (root) verwenden"
+
+#: kinstaller/qml/DiskPage.qml:100
+msgid "Choose partitions and mount points yourself."
+msgstr "Partitionen und Einhängepunkte selbst wählen."
+
+#: kinstaller/qml/DiskPage.qml:113
+msgid "Choose the partition to shrink…"
+msgstr "Partition zum Verkleinern auswählen…"
+
+#: kinstaller/qml/DiskPage.qml:123
+msgid "Checking how far it can shrink…"
+msgstr "Prüfe, wie weit sie sich verkleinern lässt…"
+
+#: kinstaller/qml/DiskPage.qml:148
+msgid "This partition is too full to give up 20 GiB."
+msgstr "Diese Partition ist zu voll, um 20 GiB abzugeben."
+
+#: kinstaller/qml/DiskPage.qml:160
+msgid "Open partition editor"
+msgstr "Partitionseditor öffnen"
+
+#: kinstaller/qml/DiskPage.qml:164
+msgid "Reload partitions"
+msgstr "Partitionen neu laden"
+
+#: kinstaller/qml/DiskPage.qml:165
+msgid "No partition editor installed."
+msgstr "Kein Partitionseditor installiert."
+
+#: kinstaller/qml/DiskPage.qml:180
+msgid "(not used)"
+msgstr "(nicht verwendet)"
+
+#: kinstaller/qml/DiskPage.qml:194
+msgid "Format"
+msgstr "Formatieren"
+
+#: kinstaller/qml/DiskPage.qml:214
+msgid ""
+"A partition for / is required, and the EFI system partition at /boot/efi "
+"(keep it unformatted if another system uses it)."
+msgstr ""
+"Eine Partition für / ist erforderlich, dazu die EFI-Systempartition unter /"
+"boot/efi (nicht formatieren, wenn ein anderes System sie verwendet)."
+
+#: kinstaller/qml/DiskPage.qml:214
+msgid "A partition for / is required."
+msgstr "Eine Partition für / ist erforderlich."
+
+#: kinstaller/qml/DiskPage.qml:218
+msgid "After"
+msgstr "Danach"
+
+#: kinstaller/qml/DiskPage.qml:223
+msgid "Options"
+msgstr "Optionen"
+
+#: kinstaller/qml/DiskPage.qml:229 kinstaller/qml/SummaryPage.qml:21
+msgid "File system"
+msgstr "Dateisystem"
+
+#: kinstaller/qml/DiskPage.qml:237 kinstaller/qml/SummaryPage.qml:22
+msgid "Boot loader"
+msgstr "Bootloader"
+
+#: kinstaller/qml/DiskPage.qml:247
+msgid "Encrypt the system (asks for a passphrase at every start)"
+msgstr "System verschlüsseln (fragt bei jedem Start nach einer Passphrase)"
+
+#: kinstaller/qml/DiskPage.qml:252 kinstaller/qml/DiskPage.qml:259
+msgid "Passphrase"
+msgstr "Passphrase"
+
+#: kinstaller/qml/DiskPage.qml:273
+msgid "The passphrases do not match."
+msgstr "Die Passphrasen stimmen nicht überein."
+
+#: kinstaller/qml/DiskPage.qml:52
+msgid "Where should Kiwi Linux go?"
+msgstr "Wohin soll Kiwi Linux?"
+
+#: kinstaller/qml/DiskPage.qml:53
+msgid "Looking at your disks…"
+msgstr "Datenträger werden untersucht…"
+
+#: kinstaller/qml/DiskPage.qml:66
+msgid "Rescan"
+msgstr "Neu einlesen"
+
+#: kinstaller/qml/DiskPage.qml:68
+msgid "Look for disks again"
+msgstr "Erneut nach Datenträgern suchen"
+
+#: kinstaller/qml/DiskPage.qml:74
+msgid "Now"
+msgstr "Jetzt"
+
+#: kinstaller/qml/DiskPage.qml:80
+msgid "Erase disk and install Kiwi Linux"
+msgstr "Datenträger löschen und Kiwi Linux installieren"
+
+#: kinstaller/qml/DiskPage.qml:81
+#, qt-format
+msgid "Everything on %1 will be deleted."
+msgstr "Alles auf %1 wird gelöscht."
+
+#: kinstaller/qml/DiskPage.qml:81
+msgid "Everything on the disk will be deleted."
+msgstr "Alles auf dem Datenträger wird gelöscht."
+
+#: kinstaller/qml/DiskPage.qml:86
+msgid "Install alongside the existing system"
+msgstr "Neben dem vorhandenen System installieren"
+
+#: kinstaller/qml/DiskPage.qml:87
+msgid ""
+"Shrink a partition to make room. You choose which system to start at boot."
+msgstr ""
+"Eine Partition verkleinern, um Platz zu schaffen. Beim Start wählst du, "
+"welches System läuft."
+
+#: kinstaller/qml/DiskPage.qml:88
+msgid "There is no partition here that can be shrunk."
+msgstr "Hier gibt es keine Partition, die verkleinert werden kann."
+
+#: kinstaller/qml/DiskPage.qml:93
+msgid "Use the free space"
+msgstr "Freien Speicherplatz verwenden"
+
+#: kinstaller/qml/DiskPage.qml:94
+#, qt-format
+msgid "%1 not used by any partition."
+msgstr "%1 werden von keiner Partition genutzt."
+
+#: kinstaller/qml/DiskPage.qml:95
+msgid "There is no unpartitioned space of 20 GiB or more."
+msgstr ""
+"Es gibt keinen freien, nicht partitionierten Bereich von 20 GiB oder mehr."
+
+#: kinstaller/qml/DiskPage.qml:99
+msgid "Manual partitioning"
+msgstr "Manuelle Partitionierung"
+
+#: kinstaller/qml/InstallPage.qml:12
+msgid ""
+"Kiwi the Bird can't fly, but your new kernel is quick: it uses CachyOS's "
+"BORE scheduler."
+msgstr ""
+"Kiwi der Vogel kann nicht fliegen, aber dein neuer Kernel ist schnell: Er "
+"nutzt den BORE-Scheduler von CachyOS."
+
+#: kinstaller/qml/InstallPage.qml:13
+msgid ""
+"Btrfs snapshots are taken before every upgrade. Pick one in the GRUB menu to "
+"go back in time."
+msgstr ""
+"Vor jedem Upgrade werden Btrfs-Schnappschüsse erstellt. Wähle einen im GRUB-"
+"Menü, um in der Zeit zurückzureisen."
+
+#: kinstaller/qml/InstallPage.qml:14
+msgid "Kiwi Orchard installs apps from Debian and Flathub in one place."
+msgstr "Kiwi Orchard installiert Apps aus Debian und Flathub an einem Ort."
+
+#: kinstaller/qml/InstallPage.qml:15
+msgid ""
+"Switch between Debian Stable, Testing and Sid any time from Kiwi Welcome."
+msgstr ""
+"Wechsle jederzeit in Kiwi Welcome zwischen Debian Stable, Testing und Sid."
+
+#: kinstaller/qml/InstallPage.qml:16
+msgid "Real kiwis lay the largest eggs relative to body size of any bird."
+msgstr ""
+"Echte Kiwis legen im Verhältnis zur Körpergröße die größten Eier aller Vögel."
+
+#: kinstaller/qml/InstallPage.qml:46
+msgid "All done!"
+msgstr "Alles erledigt!"
+
+#: kinstaller/qml/InstallPage.qml:46
+msgid "The installation failed"
+msgstr "Die Installation ist fehlgeschlagen"
+
+#: kinstaller/qml/InstallPage.qml:61
+msgid "Kiwi Linux is installed. Restart and remove the installation medium."
+msgstr ""
+"Kiwi Linux ist installiert. Starte neu und entferne das Installationsmedium."
+
+#: kinstaller/qml/InstallPage.qml:62
+msgid "The full log is in /var/log/kiwi-install.log."
+msgstr "Das vollständige Protokoll liegt in /var/log/kiwi-install.log."
+
+#: kinstaller/qml/InstallPage.qml:68
+msgid "Keep trying Kiwi Linux"
+msgstr "Kiwi Linux weiter ausprobieren"
+
+#: kinstaller/qml/InstallPage.qml:69
+msgid "Restart now"
+msgstr "Jetzt neu starten"
+
+#: kinstaller/qml/InstallPage.qml:70
+msgid "Back to the summary"
+msgstr "Zurück zur Zusammenfassung"
+
+#: kinstaller/qml/InstallPage.qml:75
+msgid "Hide details"
+msgstr "Details ausblenden"
+
+#: kinstaller/qml/InstallPage.qml:75
+msgid "Show details"
+msgstr "Details anzeigen"
+
+#: kinstaller/qml/InstallPage.qml:9
+msgid "Starting…"
+msgstr "Wird gestartet…"
+
+#: kinstaller/qml/LocationPage.qml:16 kinstaller/qml/SummaryPage.qml:23
+msgid "Language"
+msgstr "Sprache"
+
+#: kinstaller/qml/LocationPage.qml:24
+msgid "Region"
+msgstr "Region"
+
+#: kinstaller/qml/LocationPage.qml:37 kinstaller/qml/SummaryPage.qml:25
+msgid "Time zone"
+msgstr "Zeitzone"
+
+#: kinstaller/qml/LocationPage.qml:47 kinstaller/qml/SummaryPage.qml:24
+msgid "Keyboard"
+msgstr "Tastatur"
+
+#: kinstaller/qml/LocationPage.qml:62
+msgid "Variant"
+msgstr "Variante"
+
+#: kinstaller/qml/LocationPage.qml:75
+msgid "Type here to test your keyboard"
+msgstr "Hier tippen, um die Tastatur zu testen"
+
+#: kinstaller/qml/LocationPage.qml:8
+msgid "Language, time and keyboard"
+msgstr "Sprache, Zeit und Tastatur"
+
+#: kinstaller/qml/Main.qml:104
+#, qt-format
+msgid "Firmware: %1"
+msgstr "Firmware: %1"
+
+#: kinstaller/qml/Main.qml:140
+msgid "Terminal installer"
+msgstr "Installation im Terminal"
+
+#: kinstaller/qml/Main.qml:147
+msgid "Back"
+msgstr "Zurück"
+
+#: kinstaller/qml/Main.qml:154
+msgid "Next"
+msgstr "Weiter"
+
+#: kinstaller/qml/Main.qml:168
+msgid "Start the installation?"
+msgstr "Installation starten?"
+
+#: kinstaller/qml/Main.qml:173
+msgid "This cannot be undone."
+msgstr "Das kann nicht rückgängig gemacht werden."
+
+#: kinstaller/qml/Main.qml:186
+msgid "Use the terminal installer?"
+msgstr "Installation im Terminal verwenden?"
+
+#: kinstaller/qml/Main.qml:191
+msgid ""
+"Kinstaller will close and kiwiinstall will open in a terminal. It offers the "
+"same options as a menu, and can save and load install.json files."
+msgstr ""
+"Kinstaller wird geschlossen und kiwiinstall öffnet sich in einem Terminal. "
+"Es bietet dieselben Optionen als Menü und kann install.json-Dateien "
+"speichern und laden."
+
+#: kinstaller/qml/Main.qml:198
+#, qt-format
+msgid "Everything on %1 will be erased."
+msgstr "Alles auf %1 wird gelöscht."
+
+#: kinstaller/qml/Main.qml:199
+#, qt-format
+msgid "%1 will be shrunk to %2. Have a backup ready."
+msgstr "%1 wird auf %2 verkleinert. Halte eine Sicherung bereit."
+
+#: kinstaller/qml/Main.qml:200
+#, qt-format
+msgid "Kiwi Linux will be installed into the free space on %1."
+msgstr "Kiwi Linux wird in den freien Bereich auf %1 installiert."
+
+#: kinstaller/qml/Main.qml:201
+msgid "The partitions marked for formatting will be erased."
+msgstr "Die zum Formatieren markierten Partitionen werden gelöscht."
+
+#: kinstaller/qml/Main.qml:24
+msgid "Welcome"
+msgstr "Willkommen"
+
+#: kinstaller/qml/Main.qml:24
+msgid "Location"
+msgstr "Standort"
+
+#: kinstaller/qml/Main.qml:24 kinstaller/qml/SummaryPage.qml:16
+msgid "Disk"
+msgstr "Datenträger"
+
+#: kinstaller/qml/Main.qml:24
+msgid "Account"
+msgstr "Konto"
+
+#: kinstaller/qml/Main.qml:24
+msgid "System"
+msgstr "System"
+
+#: kinstaller/qml/Main.qml:24
+msgid "Summary"
+msgstr "Zusammenfassung"
+
+#: kinstaller/qml/Main.qml:24 kinstaller/qml/Main.qml:154
+msgid "Install"
+msgstr "Installieren"
+
+#: kinstaller/qml/Main.qml:27
+#, qt-format
+msgid "%1 GiB"
+msgstr "%1 GiB"
+
+#: kinstaller/qml/Main.qml:27
+#, qt-format
+msgid "%1 MiB"
+msgstr "%1 MiB"
+
+#: kinstaller/qml/SummaryPage.qml:10
+msgid "Ready to install"
+msgstr "Bereit zur Installation"
+
+#: kinstaller/qml/SummaryPage.qml:10
+msgid "Check that everything looks right."
+msgstr "Prüfe, ob alles stimmt."
+
+#: kinstaller/qml/SummaryPage.qml:18
+#, qt-format
+msgid "(format %1)"
+msgstr "(als %1 formatieren)"
+
+#: kinstaller/qml/SummaryPage.qml:19
+#, qt-format
+msgid "%1, erase everything"
+msgstr "%1, alles löschen"
+
+#: kinstaller/qml/SummaryPage.qml:19
+#, qt-format
+msgid "%1, alongside %2"
+msgstr "%1, neben %2"
+
+#: kinstaller/qml/SummaryPage.qml:19
+#, qt-format
+msgid "%1, free space"
+msgstr "%1, freier Bereich"
+
+#: kinstaller/qml/SummaryPage.qml:21
+#, qt-format
+msgid "%1, encrypted"
+msgstr "%1, verschlüsselt"
+
+#: kinstaller/qml/SummaryPage.qml:26
+msgid "User"
+msgstr "Benutzer"
+
+#: kinstaller/qml/SummaryPage.qml:28
+msgid "Debian branch"
+msgstr "Debian-Zweig"
+
+#: kinstaller/qml/SummaryPage.qml:29
+msgid "Kernel updates"
+msgstr "Kernel-Updates"
+
+#: kinstaller/qml/SummaryPage.qml:29
+msgid "on"
+msgstr "an"
+
+#: kinstaller/qml/SummaryPage.qml:29
+msgid "off"
+msgstr "aus"
+
+#: kinstaller/qml/SummaryPage.qml:37
+msgid "Before you can install:"
+msgstr "Vor der Installation nötig:"
+
+#: kinstaller/qml/SummaryPage.qml:42
+msgid "Save these settings…"
+msgstr "Diese Einstellungen speichern…"
+
+#: kinstaller/qml/SummaryPage.qml:46
+msgid ""
+"Saved to /tmp/kiwi-install.json (passwords as hashes, no passphrase). "
+"kiwiinstall --config can use it."
+msgstr ""
+"Gespeichert in /tmp/kiwi-install.json (Passwörter als Hashes, ohne "
+"Passphrase). kiwiinstall --config kann sie verwenden."
+
+#: kinstaller/qml/SummaryPage.qml:47
+msgid "Could not save."
+msgstr "Speichern fehlgeschlagen."
+
+#: kinstaller/qml/SystemPage.qml:10
+msgid ""
+"Kiwi Linux follows a Debian branch. You can switch later in Kiwi Welcome."
+msgstr ""
+"Kiwi Linux folgt einem Debian-Zweig. Du kannst später in Kiwi Welcome "
+"wechseln."
+
+#: kinstaller/qml/SystemPage.qml:16
+msgid "Stable"
+msgstr "Stable"
+
+#: kinstaller/qml/SystemPage.qml:16
+msgid "Changes rarely. Security and bug fixes only."
+msgstr "Ändert sich selten. Nur Sicherheits- und Fehlerkorrekturen."
+
+#: kinstaller/qml/SystemPage.qml:17
+msgid "Testing (recommended)"
+msgstr "Testing (empfohlen)"
+
+#: kinstaller/qml/SystemPage.qml:17
+msgid "Recent software that has been tried for a while."
+msgstr "Aktuelle Software, die schon eine Weile erprobt wurde."
+
+#: kinstaller/qml/SystemPage.qml:18
+msgid "Sid"
+msgstr "Sid"
+
+#: kinstaller/qml/SystemPage.qml:18
+msgid "The newest packages first. Things break now and then."
+msgstr "Die neuesten Pakete zuerst. Hin und wieder geht etwas kaputt."
+
+#: kinstaller/qml/SystemPage.qml:37
+msgid "Keep the CachyOS kernel up to date"
+msgstr "Den CachyOS-Kernel aktuell halten"
+
+#: kinstaller/qml/SystemPage.qml:46
+msgid ""
+"Kiwi checks for a new BORE kernel a couple of minutes after every start and "
+"installs it in the background. A snapshot is taken first."
+msgstr ""
+"Kiwi sucht ein paar Minuten nach jedem Start nach einem neuen BORE-Kernel "
+"und installiert ihn im Hintergrund. Vorher wird ein Schnappschuss erstellt."
+
+#: kinstaller/qml/SystemPage.qml:9
+msgid "Updates"
+msgstr "Updates"
+
+#: kinstaller/qml/WelcomePage.qml:17
+msgid "Welcome to Kiwi Linux"
+msgstr "Willkommen bei Kiwi Linux"
+
+#: kinstaller/qml/WelcomePage.qml:26
+msgid ""
+"Kiwi the Bird will walk you through a few questions, then copy Kiwi Linux to "
+"your computer. It takes about ten minutes. Nothing changes on your disks "
+"until you press Install."
+msgstr ""
+"Kiwi der Vogel führt dich durch ein paar Fragen und kopiert dann Kiwi Linux "
+"auf deinen Computer. Das dauert etwa zehn Minuten. Bis du auf Installieren "
+"drückst, ändert sich nichts an deinen Datenträgern."
+
+#: kinstaller/qml/WelcomePage.qml:36
+msgid "Looking for disks…"
+msgstr "Suche nach Datenträgern…"
+
+#: kinstaller/qml/WelcomePage.qml:36
+msgid "A disk with at least 20 GiB"
+msgstr "Ein Datenträger mit mindestens 20 GiB"
+
+#: kinstaller/qml/WelcomePage.qml:38
+#, qt-format
+msgid "At least 2 GiB of memory (%1)"
+msgstr "Mindestens 2 GiB Arbeitsspeicher (%1)"
+
+#: kinstaller/qml/WelcomePage.qml:39
+msgid "Internet connection (optional)"
+msgstr "Internetverbindung (optional)"

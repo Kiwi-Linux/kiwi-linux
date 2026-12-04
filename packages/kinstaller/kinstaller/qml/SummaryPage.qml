@@ -7,26 +7,26 @@ ColumnLayout {
     readonly property var c: win.cfg
     readonly property var problems: { win.cfg; return backend.problems() }
 
-    PageTitle { text: "Ready to install"; subtitle: "Check that everything looks right." }
+    PageTitle { text: qsTr("Ready to install"); subtitle: qsTr("Check that everything looks right.") }
 
     GridLayout {
         columns: 2
         columnSpacing: 24
         rowSpacing: 8
-        Row2 { k: "Disk"; v: {
+        Row2 { k: qsTr("Disk"); v: {
             var d = c.disk
-            if (d.mode === "manual") return d.manual.map(p => p.device + " → " + p.mountpoint + (p.format ? " (format " + p.filesystem + ")" : "")).join("\n")
-            return d.device + ({ erase: ", erase everything", alongside: ", alongside " + d.alongside.partition, free: ", free space" })[d.mode]
+            if (d.mode === "manual") return d.manual.map(p => p.device + " → " + p.mountpoint + (p.format ? " " + qsTr("(format %1)").arg(p.filesystem) : "")).join("\n")
+            return ({ erase: qsTr("%1, erase everything").arg(d.device), alongside: qsTr("%1, alongside %2").arg(d.device).arg(d.alongside.partition), free: qsTr("%1, free space").arg(d.device) })[d.mode]
         } }
-        Row2 { k: "File system"; v: c.disk.filesystem + (c.disk.encrypt ? ", encrypted" : "") }
-        Row2 { k: "Boot loader"; v: (c.disk.bootloader === "grub" ? "GRUB" : "systemd-boot") + " (" + backend.firmware.toUpperCase() + ")" }
-        Row2 { k: "Language"; v: c.locale }
-        Row2 { k: "Keyboard"; v: c.keyboard.layout + (c.keyboard.variant ? " (" + c.keyboard.variant + ")" : "") }
-        Row2 { k: "Time zone"; v: c.timezone }
-        Row2 { k: "User"; v: c.user.fullname ? c.user.fullname + " (" + c.user.name + ")" : c.user.name }
-        Row2 { k: "Computer name"; v: c.hostname }
-        Row2 { k: "Debian branch"; v: c.branch }
-        Row2 { k: "Kernel updates"; v: c.kernel_updates ? "on" : "off" }
+        Row2 { k: qsTr("File system"); v: (c.disk.encrypt ? qsTr("%1, encrypted").arg(c.disk.filesystem) : c.disk.filesystem) }
+        Row2 { k: qsTr("Boot loader"); v: (c.disk.bootloader === "grub" ? "GRUB" : "systemd-boot") + " (" + backend.firmware.toUpperCase() + ")" }
+        Row2 { k: qsTr("Language"); v: c.locale }
+        Row2 { k: qsTr("Keyboard"); v: c.keyboard.layout + (c.keyboard.variant ? " (" + c.keyboard.variant + ")" : "") }
+        Row2 { k: qsTr("Time zone"); v: c.timezone }
+        Row2 { k: qsTr("User"); v: c.user.fullname ? c.user.fullname + " (" + c.user.name + ")" : c.user.name }
+        Row2 { k: qsTr("Computer name"); v: c.hostname }
+        Row2 { k: qsTr("Debian branch"); v: c.branch }
+        Row2 { k: qsTr("Kernel updates"); v: c.kernel_updates ? qsTr("on") : qsTr("off") }
     }
 
     Label {
@@ -34,17 +34,17 @@ ColumnLayout {
         Layout.topMargin: 8
         wrapMode: Text.WordWrap
         font.bold: true
-        text: problems.length ? "Before you can install:\n• " + problems.join("\n• ") : win.summaryWarning()
+        text: problems.length ? qsTr("Before you can install:") + "\n• " + problems.join("\n• ") : win.summaryWarning()
         color: problems.length ? "#c0392b" : palette.text
     }
     Item { Layout.fillHeight: true }
     Button {
-        text: "Save these settings…"
+        text: qsTr("Save these settings…")
         flat: true
         icon.name: "document-save"
         onClicked: saved.text = backend.saveConfig("/tmp/kiwi-install.json")
-                   ? "Saved to /tmp/kiwi-install.json (passwords as hashes, no passphrase). kiwiinstall --config can use it."
-                   : "Could not save."
+                   ? qsTr("Saved to /tmp/kiwi-install.json (passwords as hashes, no passphrase). kiwiinstall --config can use it.")
+                   : qsTr("Could not save.")
     }
     Label { id: saved; opacity: 0.7; font.pixelSize: 12 }
 

@@ -2,6 +2,7 @@
 import copy
 import json
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -11,7 +12,46 @@ from PySide6.QtCore import Property, QObject, QProcess, Signal, Slot
 from kiwi_install import config as cfglib
 from kiwi_install import probe
 
+from .i18n import _
+
 MIB = 1024 ** 2
+
+
+def step_title(step_id, english):
+    """kiwi-install reports steps in English; show them in the user's language."""
+    titles = {
+        "partition": _("Preparing the disk"), "format": _("Creating file systems"),
+        "copy": _("Copying Kiwi Linux to the disk"), "configure": _("Setting up the system"),
+        "users": _("Creating your account"), "cleanup": _("Removing live-session software"),
+        "initramfs": _("Preparing the boot files"), "bootloader": _("Installing the boot loader"),
+        "finish": _("Finishing"),
+    }
+    return titles.get(step_id, english)
+
+
+def N_(text):
+    return text
+
+
+# kiwi-install-core's validate() speaks English; these are the messages the GUI can run into
+PROBLEMS = (
+    N_("no disk selected"), N_("filesystem must be btrfs or ext4"),
+    N_("bootloader must be grub or systemd-boot"), N_("systemd-boot needs a UEFI system; use GRUB on BIOS"),
+    N_("encryption needs a passphrase"), N_("encryption is only available with automatic partitioning"),
+    N_("choose the partition to shrink"), N_("choose the new size of the partition to shrink"),
+    N_("manual partitioning needs a partition mounted at /"),
+    N_("manual partitioning on UEFI needs an EFI system partition at /boot/efi"),
+    N_("a mount point is used twice"),
+    N_("user name must start with a letter and use only a-z, 0-9, '-' and '_'"),
+    N_("the user needs a password"), N_("computer name may use letters, digits and '-' (max 63)"),
+)
+
+
+def problem_text(msg):
+    m = re.match(r"user name '(.*)' is reserved$", msg)
+    if m:
+        return _("user name '{name}' is reserved").format(name=m.group(1))
+    return _(msg) if msg in PROBLEMS else msg
 
 
 def privileged(cmd):
@@ -76,8 +116,8 @@ class Backend(QObject):
     def variants(self, layout):
         for k in self._keymaps:
             if k["layout"] == layout:
-                return [{"name": "", "description": "Default"}] + k["variants"]
-        return [{"name": "", "description": "Default"}]
+                return [{"name": "", "description": _("Default")}] + k["variants"]
+        return [{"name": "", "description": _("Default")}]
 
     @Slot(str)
     def applyKeyboard(self, layout):
@@ -162,6 +202,16 @@ class Backend(QObject):
     def firmware(self):
         return self._probe.get("firmware") or cfglib.firmware(self._cfg)
 
+    engine = None          # set by main(), for switching the UI language
+
+    @Slot(str)
+    def setUiLanguage(self, locale):
+        """Show Kinstaller in the language just picked for the new system (e.g. de_DE.UTF-8)."""
+        if self.engine is not None:
+            from . import i18n
+            i18n.switch(self.engine, "kinstaller", os.path.dirname(os.path.abspath(__file__)),
+                        locale.split(".")[0])
+
     @Slot(str, "QVariant")
     def set(self, path, value):
         """Set a dotted key, e.g. set("disk.mode", "erase")."""
@@ -190,7 +240,7 @@ class Backend(QObject):
         cfg = copy.deepcopy(self._cfg)
         if self._probe.get("firmware"):
             cfg["firmware"] = self._probe["firmware"]
-        return cfglib.validate(cfg)
+        return [problem_text(e) for e in cfglib.validate(cfg)]
 
     @Slot(str, result=bool)
     def validUser(self, name):
@@ -235,7 +285,7 @@ class Backend(QObject):
                 continue
             t = ev.get("type")
             if t == "step":
-                self.installStep.emit(ev["id"], ev["title"])
+                self.installStep.emit(ev["id"], step_title(ev["id"], ev["title"]))
                 self.installProgress.emit(ev["progress"])
             elif t == "progress":
                 self.installProgress.emit(ev["progress"])
@@ -267,7 +317,7 @@ class Backend(QObject):
             p = state["p"] = state["p"] + 0.01
             for sid, title, at in steps:
                 if abs(p - at) < 0.005:
-                    self.installStep.emit(sid, title)
+                    self.installStep.emit(sid, step_title(sid, title))
             self.installProgress.emit(min(p, 1.0))
             if p >= 1.0:
                 timer.stop()

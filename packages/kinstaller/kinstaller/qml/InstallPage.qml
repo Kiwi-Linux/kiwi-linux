@@ -6,14 +6,14 @@ ColumnLayout {
     id: page
     spacing: 14
     property real progress: 0
-    property string stepTitle: "Starting…"
+    property string stepTitle: qsTr("Starting…")
 
     readonly property var tips: [
-        "Kiwi the Bird can't fly, but your new kernel is quick: it uses CachyOS's BORE scheduler.",
-        "Btrfs snapshots are taken before every upgrade. Pick one in the GRUB menu to go back in time.",
-        "Kiwi Orchard installs apps from Debian and Flathub in one place.",
-        "Switch between Debian Stable, Testing and Sid any time from Kiwi Welcome.",
-        "Real kiwis lay the largest eggs relative to body size of any bird."
+        qsTr("Kiwi the Bird can't fly, but your new kernel is quick: it uses CachyOS's BORE scheduler."),
+        qsTr("Btrfs snapshots are taken before every upgrade. Pick one in the GRUB menu to go back in time."),
+        qsTr("Kiwi Orchard installs apps from Debian and Flathub in one place."),
+        qsTr("Switch between Debian Stable, Testing and Sid any time from Kiwi Welcome."),
+        qsTr("Real kiwis lay the largest eggs relative to body size of any bird.")
     ]
     property int tip: 0
 
@@ -43,7 +43,7 @@ ColumnLayout {
     Label {
         Layout.alignment: Qt.AlignHCenter
         font.pixelSize: 22; font.bold: true
-        text: win.finished ? "All done!" : win.failed ? "The installation failed" : page.stepTitle
+        text: win.finished ? qsTr("All done!") : win.failed ? qsTr("The installation failed") : page.stepTitle
     }
     ProgressBar {
         Layout.fillWidth: true
@@ -58,21 +58,21 @@ ColumnLayout {
         horizontalAlignment: Text.AlignHCenter
         wrapMode: Text.WordWrap
         opacity: 0.75
-        text: win.finished ? "Kiwi Linux is installed. Restart and remove the installation medium."
-            : win.failed ? win.errorText + "\n\nThe full log is in /var/log/kiwi-install.log."
+        text: win.finished ? qsTr("Kiwi Linux is installed. Restart and remove the installation medium.")
+            : win.failed ? win.errorText + "\n\n" + qsTr("The full log is in /var/log/kiwi-install.log.")
             : page.tips[page.tip]
     }
     RowLayout {
         Layout.alignment: Qt.AlignHCenter
         visible: !win.installing
-        Button { text: "Keep trying Kiwi Linux"; onClicked: Qt.quit() }
-        Button { text: "Restart now"; highlighted: true; visible: win.finished; onClicked: backend.reboot() }
-        Button { text: "Back to the summary"; visible: win.failed; onClicked: { win.failed = false; win.page = 5 } }
+        Button { text: qsTr("Keep trying Kiwi Linux"); onClicked: Qt.quit() }
+        Button { text: qsTr("Restart now"); highlighted: true; visible: win.finished; onClicked: backend.reboot() }
+        Button { text: qsTr("Back to the summary"); visible: win.failed; onClicked: { win.failed = false; win.page = 5 } }
     }
     Item { Layout.fillHeight: true }
 
     Button {
-        text: details.visible ? "Hide details" : "Show details"
+        text: details.visible ? qsTr("Hide details") : qsTr("Show details")
         flat: true
         onClicked: details.visible = !details.visible
     }
