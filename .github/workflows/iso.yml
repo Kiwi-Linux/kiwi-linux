@@ -6,7 +6,7 @@
 #   weekly/on demand -> weekly/<branch>/      (replaces the previous build)
 # Secrets: SF_USER (SourceForge user name), SF_SSH_KEY (private key whose public
 # half is in the SourceForge account), SF_API_KEY (optional, Release API key used
-# to mark the default download). Variable SF_PROJECT overrides the project name.
+# to mark the default download). Variable SF_PROJECT: the SourceForge project name.
 name: ISO
 
 on:
@@ -36,7 +36,7 @@ jobs:
     env:
       BRANCH: ${{ inputs.branch || 'testing' }}
       GH_TOKEN: ${{ github.token }}
-      SF_PROJECT: ${{ vars.SF_PROJECT || 'kiwi-linux' }}
+      SF_PROJECT: ${{ vars.SF_PROJECT }}
       SF_USER: ${{ secrets.SF_USER }}
     steps:
       - name: Free disk space
@@ -87,7 +87,7 @@ jobs:
           retention-days: 30
 
       - name: Upload to SourceForge
-        if: env.SF_USER != ''
+        if: env.SF_USER != '' && env.SF_PROJECT != ''
         env:
           SF_SSH_KEY: ${{ secrets.SF_SSH_KEY }}
           SF_API_KEY: ${{ secrets.SF_API_KEY }}
