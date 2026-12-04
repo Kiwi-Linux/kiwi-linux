@@ -1,0 +1,20 @@
+#!/bin/bash
+# Push each app's history from packages/<pkg> to its own repository under Kiwi-Linux.
+# This repository stays the source; the app repositories are mirrors.
+#   tools/sync-app-repos [pkg ...]      (default: all apps below)
+set -euo pipefail
+cd "$(dirname "$0")/.."
+declare -A REPO=(
+    [kiwi-orchard]=orchard
+    [kiwi-welcome]=welcome
+    [kinstaller]=kinstaller
+    [kiwiinstall]=kiwiinstall
+    [kiwi-install-core]=kiwi-install-core
+)
+pkgs=("$@"); ((${#pkgs[@]})) || pkgs=(kiwi-orchard kiwi-welcome kinstaller kiwiinstall kiwi-install-core)
+for p in "${pkgs[@]}"; do
+    repo=${REPO[$p]:?unknown package $p}
+    echo "== $p -> Kiwi-Linux/$repo"
+    rev=$(git subtree split --prefix="packages/$p" HEAD)
+    git push "https://github.com/Kiwi-Linux/$repo.git" "$rev:refs/heads/main"
+done
