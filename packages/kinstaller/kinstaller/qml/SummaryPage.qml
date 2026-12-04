@@ -23,7 +23,7 @@ ColumnLayout {
         Row2 { k: qsTr("Language"); v: c.locale }
         Row2 { k: qsTr("Keyboard"); v: c.keyboard.layout + (c.keyboard.variant ? " (" + c.keyboard.variant + ")" : "") }
         Row2 { k: qsTr("Time zone"); v: c.timezone }
-        Row2 { k: qsTr("User"); v: c.user.fullname ? c.user.fullname + " (" + c.user.name + ")" : c.user.name }
+        Row2 { k: qsTr("User"); v: (c.user.fullname ? c.user.fullname + " (" + c.user.name + ")" : c.user.name) + (c.user.no_password ? " · " + qsTr("no password") : "") }
         Row2 { k: qsTr("Computer name"); v: c.hostname }
         Row2 { k: qsTr("Debian branch"); v: c.branch }
         Row2 { k: qsTr("Kernel updates"); v: c.kernel_updates ? qsTr("on") : qsTr("off") }

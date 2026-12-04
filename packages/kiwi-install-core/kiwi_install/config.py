@@ -19,7 +19,8 @@ Example:
   "keyboard": {"layout": "us", "variant": "", "model": "pc105"},
   "timezone": "Europe/Berlin",
   "hostname": "kiwi",
-  "user": {"name": "anna", "fullname": "Anna", "password": "...", "password_hash": "", "autologin": false},
+  "user": {"name": "anna", "fullname": "Anna", "password": "...", "password_hash": "", "autologin": false,
+           "no_password": false},          # true: no password at all (login, sudo and admin prompts)
   "root_password": "",                      # empty: root account locked (use sudo)
   "branch": "testing",                      # stable | testing | sid
   "kernel_updates": true,
@@ -52,7 +53,8 @@ DEFAULTS = {
     "keyboard": {"layout": "us", "variant": "", "model": "pc105"},
     "timezone": "UTC",
     "hostname": "kiwi",
-    "user": {"name": "", "fullname": "", "password": "", "password_hash": "", "autologin": False},
+    "user": {"name": "", "fullname": "", "password": "", "password_hash": "", "autologin": False,
+             "no_password": False},
     "root_password": "",
     "branch": "testing",
     "kernel_updates": True,
@@ -149,7 +151,7 @@ def validate(cfg):
         errs.append("user name must start with a letter and use only a-z, 0-9, '-' and '_'")
     elif u["name"] in RESERVED_USERS:
         errs.append(f"user name '{u['name']}' is reserved")
-    if not (u.get("password") or u.get("password_hash")):
+    if not u.get("no_password") and not (u.get("password") or u.get("password_hash")):
         errs.append("the user needs a password")
     if not HOST_RE.match(cfg.get("hostname", "")):
         errs.append("computer name may use letters, digits and '-' (max 63)")

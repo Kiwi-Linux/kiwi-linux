@@ -1,3 +1,10 @@
+kiwiinstall (0.1.1) unstable; urgency=medium
+
+  * Install to /usr/bin, so it starts for users without /usr/sbin in PATH.
+  * Offer an account without a password.
+
+ -- Kiwi Linux Team <team@kiwi-linux.github.io>  Fri, 04 Dec 2026 17:29:36 +0200
+
 kiwiinstall (0.1.0) unstable; urgency=medium
 
   * Initial release.

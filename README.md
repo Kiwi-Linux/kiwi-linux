@@ -55,7 +55,7 @@ packages/build.sh                 # all Kiwi packages -> out/debs
 kernel/build.sh                   # CachyOS kernel -> out/kernel (optional; else the newest CI build is used)
 build/build.sh                    # live ISO -> out/iso   (--branch stable|testing|sid, --debian-kernel)
 build/test-vm.sh                  # boot the newest ISO   (--bios, --headless DIR)
-build/test/install-test.sh        # install to out/test/disk.img without a VM (--bios, --fs, --boot, --encrypt)
+build/test/install-test.sh        # install to out/test/disk.img without a VM (--bios, --fs, --boot, --encrypt, --no-password)
 build/test-vm.sh --disk-image out/test/disk.img   # boot what was installed
 ```
 

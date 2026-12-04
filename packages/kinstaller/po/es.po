@@ -139,11 +139,25 @@ msgstr "el nombre de usuario '{name}' está reservado"
 msgid "Install Kiwi Linux"
 msgstr "Instalar Kiwi Linux"
 
-#: kinstaller/qml/AccountPage.qml:106
+#: kinstaller/qml/AccountPage.qml:111
+msgid ""
+"Anyone at this computer can log in and change the system; sudo and admin "
+"prompts never ask."
+msgstr "Cualquiera en este equipo puede iniciar sesión y cambiar el sistema; sudo y las solicitudes de administrador nunca piden contraseña."
+
+#: kinstaller/qml/AccountPage.qml:116
+msgid "Log in automatically"
+msgstr "Iniciar sesión automáticamente"
+
+#: kinstaller/qml/AccountPage.qml:123
+msgid "Use a separate administrator (root) password"
+msgstr "Usar una contraseña de administrador (root) aparte"
+
+#: kinstaller/qml/AccountPage.qml:130
 msgid "Root password"
 msgstr "Contraseña de root"
 
-#: kinstaller/qml/AccountPage.qml:114
+#: kinstaller/qml/AccountPage.qml:138
 msgid ""
 "Your account can administer the system with sudo; the root account stays "
 "locked."
@@ -151,54 +165,50 @@ msgstr ""
 "Tu cuenta puede administrar el sistema con sudo; la cuenta root queda "
 "bloqueada."
 
-#: kinstaller/qml/AccountPage.qml:27
+#: kinstaller/qml/AccountPage.qml:32
 msgid "Who will use this computer?"
 msgstr "¿Quién va a usar este equipo?"
 
-#: kinstaller/qml/AccountPage.qml:42
+#: kinstaller/qml/AccountPage.qml:47
 msgid "Your name"
 msgstr "Tu nombre"
 
-#: kinstaller/qml/AccountPage.qml:46
+#: kinstaller/qml/AccountPage.qml:51
 msgid "Ada Lovelace"
 msgstr ""
 
-#: kinstaller/qml/AccountPage.qml:54
+#: kinstaller/qml/AccountPage.qml:59
 msgid "User name"
 msgstr "Nombre de usuario"
 
-#: kinstaller/qml/AccountPage.qml:64
+#: kinstaller/qml/AccountPage.qml:69
 msgid "Lowercase letters, digits, '-' and '_', starting with a letter."
 msgstr "Minúsculas, dígitos, '-' y '_', empezando por una letra."
 
-#: kinstaller/qml/AccountPage.qml:67 kinstaller/qml/SummaryPage.qml:27
+#: kinstaller/qml/AccountPage.qml:72 kinstaller/qml/SummaryPage.qml:27
 msgid "Computer name"
 msgstr "Nombre del equipo"
 
-#: kinstaller/qml/AccountPage.qml:78
+#: kinstaller/qml/AccountPage.qml:83
 msgid "Letters, digits and '-' only."
 msgstr "Solo letras, dígitos y '-'."
 
-#: kinstaller/qml/AccountPage.qml:81 kinstaller/qml/AccountPage.qml:84
+#: kinstaller/qml/AccountPage.qml:86 kinstaller/qml/AccountPage.qml:90
 msgid "Password"
 msgstr "Contraseña"
 
-#: kinstaller/qml/AccountPage.qml:85 kinstaller/qml/AccountPage.qml:107
+#: kinstaller/qml/AccountPage.qml:91 kinstaller/qml/AccountPage.qml:131
 #: kinstaller/qml/DiskPage.qml:266
 msgid "Repeat"
 msgstr "Repetir"
 
-#: kinstaller/qml/AccountPage.qml:88
+#: kinstaller/qml/AccountPage.qml:94
 msgid "The passwords do not match."
 msgstr "Las contraseñas no coinciden."
 
-#: kinstaller/qml/AccountPage.qml:92
-msgid "Log in automatically"
-msgstr "Iniciar sesión automáticamente"
-
 #: kinstaller/qml/AccountPage.qml:99
-msgid "Use a separate administrator (root) password"
-msgstr "Usar una contraseña de administrador (root) aparte"
+msgid "No password"
+msgstr "Sin contraseña"
 
 #: kinstaller/qml/DiskPage.qml:100
 msgid "Choose partitions and mount points yourself."
@@ -455,31 +465,31 @@ msgstr "Idioma, hora y teclado"
 msgid "Firmware: %1"
 msgstr "Firmware: %1"
 
-#: kinstaller/qml/Main.qml:140
+#: kinstaller/qml/Main.qml:143
 msgid "Terminal installer"
 msgstr "Instalador en terminal"
 
-#: kinstaller/qml/Main.qml:147
+#: kinstaller/qml/Main.qml:150
 msgid "Back"
 msgstr "Atrás"
 
-#: kinstaller/qml/Main.qml:154
+#: kinstaller/qml/Main.qml:157
 msgid "Next"
 msgstr "Siguiente"
 
-#: kinstaller/qml/Main.qml:168
+#: kinstaller/qml/Main.qml:171
 msgid "Start the installation?"
 msgstr "¿Empezar la instalación?"
 
-#: kinstaller/qml/Main.qml:173
+#: kinstaller/qml/Main.qml:176
 msgid "This cannot be undone."
 msgstr "No se puede deshacer."
 
-#: kinstaller/qml/Main.qml:186
+#: kinstaller/qml/Main.qml:189
 msgid "Use the terminal installer?"
 msgstr "¿Usar el instalador en terminal?"
 
-#: kinstaller/qml/Main.qml:191
+#: kinstaller/qml/Main.qml:194
 msgid ""
 "Kinstaller will close and kiwiinstall will open in a terminal. It offers the "
 "same options as a menu, and can save and load install.json files."
@@ -488,22 +498,22 @@ msgstr ""
 "mismas opciones en forma de menú y puede guardar y cargar archivos "
 "install.json."
 
-#: kinstaller/qml/Main.qml:198
+#: kinstaller/qml/Main.qml:201
 #, qt-format
 msgid "Everything on %1 will be erased."
 msgstr "Se borrará todo lo que hay en %1."
 
-#: kinstaller/qml/Main.qml:199
+#: kinstaller/qml/Main.qml:202
 #, qt-format
 msgid "%1 will be shrunk to %2. Have a backup ready."
 msgstr "%1 se reducirá a %2. Ten una copia de seguridad a mano."
 
-#: kinstaller/qml/Main.qml:200
+#: kinstaller/qml/Main.qml:203
 #, qt-format
 msgid "Kiwi Linux will be installed into the free space on %1."
 msgstr "Kiwi Linux se instalará en el espacio libre de %1."
 
-#: kinstaller/qml/Main.qml:201
+#: kinstaller/qml/Main.qml:204
 msgid "The partitions marked for formatting will be erased."
 msgstr "Se borrarán las particiones marcadas para formatear."
 
@@ -531,7 +541,7 @@ msgstr "Sistema"
 msgid "Summary"
 msgstr "Resumen"
 
-#: kinstaller/qml/Main.qml:24 kinstaller/qml/Main.qml:154
+#: kinstaller/qml/Main.qml:24 kinstaller/qml/Main.qml:157
 msgid "Install"
 msgstr "Instalar"
 
@@ -581,6 +591,10 @@ msgstr "%1, cifrado"
 #: kinstaller/qml/SummaryPage.qml:26
 msgid "User"
 msgstr "Usuario"
+
+#: kinstaller/qml/SummaryPage.qml:26
+msgid "no password"
+msgstr "sin contraseña"
 
 #: kinstaller/qml/SummaryPage.qml:28
 msgid "Debian branch"

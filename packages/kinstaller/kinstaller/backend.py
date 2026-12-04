@@ -331,7 +331,7 @@ class Backend(QObject):
     def terminalInstaller(self):
         term = next((t for t in ("konsole", "x-terminal-emulator", "xterm") if shutil.which(t)), None)
         if term:
-            subprocess.Popen([term, "-e", "kiwiinstall"])
+            subprocess.Popen([term, "-e", "/usr/bin/kiwiinstall"])
 
     @Slot()
     def reboot(self):

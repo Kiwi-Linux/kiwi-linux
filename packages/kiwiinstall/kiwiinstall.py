@@ -287,10 +287,14 @@ class Installer:
         if not cfglib.USER_RE.match(name) or name in cfglib.RESERVED_USERS:
             msg("User names start with a letter and use a-z, 0-9, '-' and '_'.")
             return
-        pw = password(f"Password for {name}:")
-        if pw is None:
-            return
-        u.update({"fullname": full, "name": name, "password": pw, "password_hash": ""})
+        if yesno(f"Protect {name} with a password?\n\nNo: no password at all. Anyone at this computer "
+                 "can log in and change the system, and sudo never asks."):
+            pw = password(f"Password for {name}:")
+            if pw is None:
+                return
+            u.update({"fullname": full, "name": name, "password": pw, "password_hash": "", "no_password": False})
+        else:
+            u.update({"fullname": full, "name": name, "password": "", "password_hash": "", "no_password": True})
         u["autologin"] = yesno("Log in automatically when the computer starts?", default_no=True)
 
     def pick_root(self):
@@ -389,7 +393,7 @@ class Installer:
                 ("6", f"Boot loader       {d['bootloader']}"),
                 ("7", f"Encryption        {'on' if d['encrypt'] else 'off'}"),
                 ("8", f"Computer name     {c['hostname']}"),
-                ("9", f"User account      {c['user'].get('name') or 'not set'}"),
+                ("9", f"User account      {c['user'].get('name') or 'not set'}{' (no password)' if c['user'].get('no_password') else ''}"),
                 ("10", f"Root password     {'set' if c.get('root_password') else 'locked (use sudo)'}"),
                 ("11", f"Debian branch     {c['branch']}"),
                 ("12", f"Kernel updates    {'on' if c['kernel_updates'] else 'off'}"),

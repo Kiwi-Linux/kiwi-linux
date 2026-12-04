@@ -1,3 +1,10 @@
+kiwi-install-core (0.1.1) unstable; urgency=medium
+
+  * user.no_password: install an account without a password (empty login,
+    sudo and polkit without asking).
+
+ -- Kiwi Linux Team <team@kiwi-linux.github.io>  Fri, 04 Dec 2026 17:29:36 +0200
+
 kiwi-install-core (0.1.0) unstable; urgency=medium
 
   * Initial release.

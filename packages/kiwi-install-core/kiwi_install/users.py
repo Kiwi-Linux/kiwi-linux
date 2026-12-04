@@ -22,12 +22,27 @@ def _existing_groups(target):
     return groups
 
 
+def _no_password(name, target):
+    """An account without a password: empty password at the login screen and lock
+    screen, and sudo and admin (polkit) actions without asking."""
+    run(["passwd", "-d", name], chroot=target)
+    sudoers = os.path.join(target, "etc/sudoers.d/kiwi-no-password")
+    write_file(sudoers, f"{name} ALL=(ALL:ALL) NOPASSWD: ALL\n", mode=0o440)
+    write_file(os.path.join(target, "etc/polkit-1/rules.d/49-kiwi-no-password.rules"),
+               "// Kiwi Linux: this account was installed without a password.\n"
+               "polkit.addRule(function(action, subject) {\n"
+               f"    if (subject.user == \"{name}\") return polkit.Result.YES;\n"
+               "});\n")
+
+
 def create_user(cfg, target):
     u = cfg["user"]
     groups = [g for g in DEFAULT_GROUPS if g in _existing_groups(target)]
     run(["useradd", "-m", "-s", "/bin/bash", "-c", u.get("fullname") or u["name"],
          "-G", ",".join(groups), u["name"]], chroot=target)
-    if u.get("password"):
+    if u.get("no_password"):
+        _no_password(u["name"], target)
+    elif u.get("password"):
         run(["chpasswd"], chroot=target, input=f"{u['name']}:{u['password']}\n", quiet=False)
     else:
         run(["chpasswd", "-e"], chroot=target, input=f"{u['name']}:{u['password_hash']}\n")

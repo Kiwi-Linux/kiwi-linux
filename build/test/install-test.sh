@@ -4,16 +4,16 @@
 # image, using the ISO as the live medium. Boot the result with test-vm.sh.
 #
 #   build/test/install-test.sh [--bios] [--fs btrfs|ext4] [--boot grub|systemd-boot]
-#                              [--encrypt] [--iso FILE] [--disk out/test/disk.img]
+#                              [--encrypt] [--no-password] [--iso FILE] [--disk out/test/disk.img]
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
-FW=uefi FS=btrfs BOOT=grub ENC=false
+FW=uefi FS=btrfs BOOT=grub ENC=false NOPW=false
 ISO=$(ls -t "$ROOT"/out/iso/*.iso | head -1)
 DISK=$ROOT/out/test/disk.img
 while [[ $# -gt 0 ]]; do
     case $1 in
         --bios) FW=bios;; --fs) FS=$2; shift;; --boot) BOOT=$2; shift;;
-        --encrypt) ENC=true;; --iso) ISO=$2; shift;; --disk) DISK=$2; shift;;
+        --encrypt) ENC=true;; --no-password) NOPW=true;; --iso) ISO=$2; shift;; --disk) DISK=$2; shift;;
         *) echo "unknown option $1" >&2; exit 2;;
     esac; shift
 done
@@ -27,7 +27,8 @@ cat > "$(dirname "$DISK")/install.json" <<JSON
            "encrypt": $ENC, "passphrase": "kiwi", "efi_nvram": false},
   "locale": "en_GB.UTF-8", "keyboard": {"layout": "gb", "variant": ""},
   "timezone": "Europe/London", "hostname": "kiwi-test",
-  "user": {"name": "tester", "fullname": "Test User", "password": "kiwi", "autologin": true},
+  "user": {"name": "tester", "fullname": "Test User", "password": "$([[ $NOPW == true ]] || echo kiwi)",
+           "no_password": $NOPW, "autologin": true},
   "branch": "testing", "kernel_updates": true, "os_prober": false,
   "medium": "/run/kiwi-medium"
 }

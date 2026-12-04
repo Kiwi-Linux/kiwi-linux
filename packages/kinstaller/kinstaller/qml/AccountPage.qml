@@ -8,9 +8,13 @@ ColumnLayout {
 
     property bool nameEdited: false
     property bool hostEdited: false
-    readonly property bool passOk: pw1.text.length > 0 && pw1.text === pw2.text
-    readonly property bool rootOk: !rootBox.checked || (rp1.text.length > 0 && rp1.text === rp2.text)
-    readonly property bool ok: backend.validUser(user.text) && backend.validHost(host.text) && passOk && rootOk
+    // Functions, not bindings: push() runs from the fields' onTextChanged, before a
+    // binding on the same text would have been updated.
+    function passGood() { return noPass.checked || (pw1.text.length > 0 && pw1.text === pw2.text) }
+    function rootGood() { return !rootBox.checked || (rp1.text.length > 0 && rp1.text === rp2.text) }
+    readonly property bool ok: backend.validUser(user.text) && backend.validHost(host.text)
+                               && (noPass.checked || (pw1.text.length > 0 && pw1.text === pw2.text))
+                               && (!rootBox.checked || (rp1.text.length > 0 && rp1.text === rp2.text))
 
     function slug(s) {
         return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]/g, "")
@@ -18,10 +22,11 @@ ColumnLayout {
     function push() {
         backend.set("user.fullname", full.text)
         backend.set("user.name", user.text)
-        backend.set("user.password", passOk ? pw1.text : "")
+        backend.set("user.no_password", noPass.checked)
+        backend.set("user.password", !noPass.checked && passGood() ? pw1.text : "")
         backend.set("user.password_hash", "")
         backend.set("hostname", host.text)
-        backend.set("root_password", rootBox.checked && rootOk ? rp1.text : "")
+        backend.set("root_password", rootBox.checked && rootGood() ? rp1.text : "")
     }
 
     PageTitle { text: qsTr("Who will use this computer?") }
@@ -81,11 +86,30 @@ ColumnLayout {
         Label { text: qsTr("Password") }
         RowLayout {
             Layout.fillWidth: true
+            enabled: !noPass.checked
             TextField { id: pw1; Layout.fillWidth: true; echoMode: TextInput.Password; placeholderText: qsTr("Password"); onTextChanged: page.push() }
             TextField { id: pw2; Layout.fillWidth: true; echoMode: TextInput.Password; placeholderText: qsTr("Repeat"); onTextChanged: page.push() }
         }
         Item { width: 1; visible: mismatch.visible }
-        Hint { id: mismatch; visible: pw2.text !== "" && pw1.text !== pw2.text; text: qsTr("The passwords do not match.") }
+        Hint { id: mismatch; visible: !noPass.checked && pw2.text !== "" && pw1.text !== pw2.text; text: qsTr("The passwords do not match.") }
+
+        Item { width: 1 }
+        CheckBox {
+            id: noPass
+            text: qsTr("No password")
+            Component.onCompleted: checked = win.cfg.user.no_password === true
+            onToggled: {
+                if (checked) backend.set("user.autologin", true)
+                page.push()
+            }
+        }
+        Item { width: 1; visible: noPass.checked }
+        Hint {
+            visible: noPass.checked
+            Layout.fillWidth: true
+            wrapMode: Text.WordWrap
+            text: qsTr("Anyone at this computer can log in and change the system; sudo and admin prompts never ask.")
+        }
 
         Item { width: 1 }
         CheckBox {
