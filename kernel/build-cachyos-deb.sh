@@ -14,6 +14,7 @@
 #         KIWI_SKIP_VERIFY=1    skip the GPG check of the source tarball (local tests only)
 #         KIWI_FAST=1           -O2 instead of -O3 (quicker test builds)
 #         KIWI_INFO_ONLY=1      only resolve and print the upstream version
+#         KIWI_CONFIG_ONLY=1    stop after configuring and print the debug/BTF options
 set -euo pipefail
 
 OUT=${1:-/out/kernel}
@@ -103,8 +104,12 @@ if [[ ${KIWI_FAST:-} == 1 ]]; then
 else
     $c -d CC_OPTIMIZE_FOR_PERFORMANCE -e CC_OPTIMIZE_FOR_PERFORMANCE_O3
 fi
-# Keep BTF (needed by sched_ext/BPF tools) but reduce debug info; no -dbg package
-$c -d DEBUG_KERNEL -e DEBUG_INFO_REDUCED
+# BTF type info: needed by sched_ext (the scx schedulers) and BPF tools.
+# BTF is generated from DWARF, so debug info has to be on (and not reduced or
+# split); modules are stripped at install and the -dbg package is not published.
+$c -e DEBUG_KERNEL -d DEBUG_INFO_NONE -e DEBUG_INFO_DWARF_TOOLCHAIN_DEFAULT \
+   -d DEBUG_INFO_REDUCED -d DEBUG_INFO_SPLIT \
+   -e DEBUG_INFO_BTF -e DEBUG_INFO_BTF_MODULES -e SCHED_CLASS_EXT
 # Distribution build: no host-specific key paths
 $c --set-str SYSTEM_TRUSTED_KEYS "" --set-str SYSTEM_REVOCATION_KEYS ""
 $c --set-str DRM_PANIC_SCREEN_QR_CODE_URL ""
@@ -117,8 +122,11 @@ if ! make rustavailable >/dev/null 2>&1; then
 fi
 got=$(make -s kernelrelease)
 [[ $got == "$KREL" ]] || { echo "kernelrelease is $got, expected $KREL" >&2; exit 1; }
-for opt in SCHED_BORE CACHY; do grep -q "^CONFIG_$opt=y" .config || { echo "CONFIG_$opt not set" >&2; exit 1; }; done
+for opt in SCHED_BORE CACHY DEBUG_INFO_BTF DEBUG_INFO_BTF_MODULES SCHED_CLASS_EXT; do grep -q "^CONFIG_$opt=y" .config || { echo "CONFIG_$opt not set" >&2; exit 1; }; done
 
+if [[ ${KIWI_CONFIG_ONLY:-} == 1 ]]; then   # check the configuration without building
+    grep -E "^CONFIG_(DEBUG_INFO[A-Z_0-9]*|SCHED_CLASS_EXT|SCHED_BORE)=" .config; exit 0
+fi
 log "Building $KREL with $(gcc --version | head -1) on $(nproc) CPUs"
 make -j"$(nproc)" bindeb-pkg \
     KDEB_PKGVERSION="$DEBVER" KDEB_COMPRESS=xz \
