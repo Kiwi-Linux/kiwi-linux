@@ -49,8 +49,8 @@ STAGE=$ROOT/out/iso-debs
 rm -rf "$STAGE"; mkdir -p "$STAGE"
 cp "$ROOT"/out/debs/*.deb "$STAGE"/
 if [[ $KERNEL == cachyos ]]; then
-    tag=$(gh release list --repo Kiwi-Linux/apt --limit 100 --json tagName,createdAt \
-          --jq '[.[] | select(.tagName | startswith("kernel-"))] | sort_by(.createdAt) | reverse | .[0].tagName')
+    tag=$(gh release list --repo Kiwi-Linux/apt --limit 100 --json tagName,publishedAt \
+          --jq '[.[] | select(.tagName | startswith("kernel-"))] | sort_by(.publishedAt) | reverse | .[0].tagName')
     [[ -n $tag ]] || { echo "no kernel release found; use --local-kernel or --debian-kernel" >&2; exit 1; }
     KDIR=$ROOT/out/kernel-release/$tag
     if ! ls "$KDIR"/linux-image-*.deb >/dev/null 2>&1; then
