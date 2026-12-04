@@ -67,10 +67,12 @@ apt). To cut a release:
 
 ```
 tools/set-version 13.27.1          # updates VERSION and kiwi-base's changelog
-git commit -am "Kiwi Linux 13.27.1" && git tag v13.27.1 && git push --follow-tags
+$EDITOR docs/release-notes/13.27.1.md   # required: the tag build stops without it
+git add -A && git commit -m "Kiwi Linux 13.27.1" && git tag v13.27.1 && git push --follow-tags
 ```
 
-The tag builds `kiwi-linux-13.27.1-amd64.iso` and uploads it to SourceForge.
+The tag builds `kiwi-linux-13.27.1-amd64.iso`, uploads it to SourceForge (with the
+release notes as the folder's README) and creates a GitHub release with the notes.
 
 ## Installing unattended
 

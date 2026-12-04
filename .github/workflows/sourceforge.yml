@@ -38,6 +38,11 @@ jobs:
         run: |
           [[ -n $SF_PROJECT && -n $SF_USER ]] || { echo "SF_PROJECT / SF_USER not set"; exit 1; }
 
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: docs/release-notes
+          path: src
+
       - uses: actions/download-artifact@v4
         with:
           name: kiwi-linux-${{ inputs.branch }}-iso
@@ -69,6 +74,10 @@ jobs:
           root="/home/frs/project/$SF_PROJECT"
           mkdir -p "upload/$dir"
           mv out/iso/*.iso out/iso/*.sha256 "upload/$dir/"
+          # release notes become the folder's README, which SourceForge shows below the files
+          if [[ $default == 1 && $GITHUB_REF == refs/tags/v* && -f src/docs/release-notes/$dir.md ]]; then
+            cp "src/docs/release-notes/$dir.md" "upload/$dir/README.md"
+          fi
           iso=$(basename upload/"$dir"/*.iso)
           # --delete only inside $dir: the weekly folder keeps just the newest build
           for try in 1 2 3; do
