@@ -29,7 +29,21 @@ cat > /home/${LIVE_USERNAME}/.config/kscreenlockerrc <<CONF
 Autolock=false
 LockOnResume=false
 CONF
-chown "${LIVE_USERNAME}:${LIVE_USERNAME}" /home/${LIVE_USERNAME}/.config/kscreenlockerrc
+# ...and no dimming, screen blanking or suspend (an install can take a while)
+_PD=""
+for _P in AC Battery LowBattery; do
+    _PD="${_PD}[${_P}][Display]
+DimDisplayWhenIdle=false
+TurnOffDisplayWhenIdle=false
+
+[${_P}][SuspendAndShutdown]
+AutoSuspendAction=0
+
+"
+done
+printf '%s' "${_PD}" > /home/${LIVE_USERNAME}/.config/powerdevilrc
+chown "${LIVE_USERNAME}:${LIVE_USERNAME}" /home/${LIVE_USERNAME}/.config/kscreenlockerrc \
+    /home/${LIVE_USERNAME}/.config/powerdevilrc
 
 # live-build writes a classic sources.list after our build hooks; go back to
 # Kiwi's managed debian.sources so apt has no duplicate entries.
