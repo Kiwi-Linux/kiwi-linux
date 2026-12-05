@@ -1,3 +1,12 @@
+kiwi-kernel-update (0.1.1) unstable; urgency=medium
+
+  * With NVIDIA's DKMS driver installed, build it for a new kernel before
+    installing that kernel, and postpone the update (with a notification) if
+    it does not build, instead of starting to a black screen.
+  * Install the headers metapackage when a DKMS driver needs it.
+
+ -- Kiwi Linux Team <team@kiwi-linux.github.io>  Sat, 05 Dec 2026 11:13:19 +0200
+
 kiwi-kernel-update (0.1.0) unstable; urgency=medium
 
   * Initial release.

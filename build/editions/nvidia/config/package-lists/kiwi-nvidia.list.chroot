@@ -1,0 +1,8 @@
+# --- NVIDIA edition: NVIDIA's driver from Debian (non-free), built for the ISO's kernel
+nvidia-driver
+nvidia-kernel-dkms
+firmware-nvidia-gsp
+nvidia-vulkan-icd
+nvidia-settings
+dkms
+libelf1t64

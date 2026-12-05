@@ -31,6 +31,33 @@ notify_users() { # title, body
     done
 }
 
+SKIP_FILE=/var/lib/kiwi-kernel-update/skipped
+
+# DKMS graphics drivers (NVIDIA) installed, as "module/version" lines
+dkms_drivers() {
+    command -v dkms >/dev/null || return 0
+    { dkms status 2>/dev/null || true; } | sed -n 's|^\(nvidia[^/,]*\)/\([^,: ]*\).*|\1/\2|p' | sort -u
+}
+
+# Can every DKMS graphics driver be built for kernel release $1? Installs that
+# kernel's headers to find out. Without a driver for it, the new kernel would
+# start with a black screen, so it is better not to install it yet.
+drivers_build_for() {
+    local krel=$1 m
+    local mods; mods=$(dkms_drivers)
+    [[ -n $mods ]] || return 0
+    DEBIAN_FRONTEND=noninteractive apt-get -y -qq "${APT_KIWI_ONLY[@]}" -o DPkg::Lock::Timeout=600 \
+        install "linux-headers-$krel" >/dev/null || return 1
+    for m in $mods; do
+        echo "building $m for $krel"
+        if ! dkms build "$m" -k "$krel" >/dev/null 2>&1; then
+            echo "$m does not build for kernel $krel" >&2
+            DEBIAN_FRONTEND=noninteractive apt-get -y -qq purge "linux-headers-$krel" >/dev/null || true
+            return 1
+        fi
+    done
+}
+
 refresh() {
     [[ -f $KIWI_SOURCES ]] || { echo "Kiwi repository not configured ($KIWI_SOURCES)" >&2; return 1; }
     apt-get -qq "${APT_KIWI_ONLY[@]}" update
@@ -73,6 +100,24 @@ cmd_run() {
     if [[ -z $cand || $cand == "(none)" ]] || ! dpkg --compare-versions "$cand" gt "$inst"; then
         echo "up to date ($inst)"; return 0
     fi
+    # A kernel the graphics driver could not be built for is skipped until either
+    # a newer kernel or a new driver version arrives.
+    local drivers; drivers=$(dkms_drivers | tr '\n' ' ')
+    if [[ -n $drivers && -f $SKIP_FILE && $(cat "$SKIP_FILE") == "$cand $drivers" ]]; then
+        echo "kernel $cand skipped: ${drivers% } does not build for it"; return 0
+    fi
+    if [[ -n $drivers ]]; then
+        local krel; krel=$(apt-cache show "linux-image-cachyos-bore=$cand" 2>/dev/null \
+            | sed -n 's/^Depends: linux-image-\([^ ]*\) .*/\1/p' | head -1)
+        if [[ -z $krel ]] || ! drivers_build_for "$krel"; then
+            mkdir -p "$(dirname "$SKIP_FILE")"; echo "$cand $drivers" > "$SKIP_FILE"
+            echo "not installing kernel $cand: the graphics driver (${drivers% }) does not build for it yet"
+            notify_users "Kernel update postponed" \
+                "CachyOS kernel $cand is not supported by your graphics driver yet. Kiwi will try again when either is updated."
+            return 0
+        fi
+    fi
+    rm -f "$SKIP_FILE"
     echo "updating CachyOS kernel: $inst -> $cand"
 
     if command -v snapper >/dev/null && snapper -c root get-config >/dev/null 2>&1; then
@@ -81,10 +126,14 @@ cmd_run() {
 
     local pkgs=() p
     for p in "${META[@]}"; do [[ -n $(installed_ver "$p") ]] && pkgs+=("$p"); done
+    # DKMS drivers need the new kernel's headers to be rebuilt for it
+    if [[ -n $drivers && -z $(installed_ver linux-headers-cachyos-bore) ]]; then
+        pkgs+=(linux-headers-cachyos-bore)
+    fi
     DEBIAN_FRONTEND=noninteractive apt-get -y "${APT_KIWI_ONLY[@]}" \
         -o DPkg::Lock::Timeout=600 \
         -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold \
-        install --only-upgrade "${pkgs[@]}"
+        install "${pkgs[@]}"
 
     local new; new=$({ dpkg-query -W -f='${Depends}' linux-image-cachyos-bore 2>/dev/null || true; } | sed -n 's/.*linux-image-\([^ ]*\) .*/\1/p')
     echo "installed kernel ${new:-$cand}; previous kernel kept as a fallback"

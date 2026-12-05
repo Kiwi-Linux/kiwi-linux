@@ -24,7 +24,7 @@ Website: <https://kiwi-linux.github.io>
 | `build/` | Live ISO: Docker + live-build config, `build.sh`, VM and install tests |
 | `apt-repo/` | Published to [Kiwi-Linux/apt](https://github.com/Kiwi-Linux/apt): repo scripts and CI |
 | `website/` | Published to [Kiwi-Linux/kiwi-linux.github.io](https://github.com/Kiwi-Linux/kiwi-linux.github.io) |
-| `.github/workflows/iso.yml` | Weekly, on-demand and tagged ISO builds, uploaded to [SourceForge](https://sourceforge.net/projects/kiwilinux/files/) |
+| `.github/workflows/iso.yml` | Weekly, on-demand and tagged ISO builds (standard and NVIDIA editions), uploaded to [SourceForge](https://sourceforge.net/projects/kiwilinux/files/) |
 
 ### Packages
 
@@ -53,7 +53,7 @@ You need Docker, and for the VM tests QEMU/KVM with OVMF.
 ```sh
 packages/build.sh                 # all Kiwi packages -> out/debs
 kernel/build.sh                   # CachyOS kernel -> out/kernel (optional; else the newest CI build is used)
-build/build.sh                    # live ISO -> out/iso   (--branch stable|testing|sid, --debian-kernel)
+build/build.sh                    # live ISO -> out/iso   (--branch stable|testing|sid, --edition nvidia, --debian-kernel)
 build/test-vm.sh                  # boot the newest ISO   (--bios, --headless DIR)
 build/test/install-test.sh        # install to out/test/disk.img without a VM (--bios, --fs, --boot, --encrypt, --no-password)
 build/test-vm.sh --disk-image out/test/disk.img   # boot what was installed
@@ -77,8 +77,10 @@ $EDITOR docs/release-notes/13.27.1.md   # required: the tag build stops without 
 git add -A && git commit -m "Kiwi Linux 13.27.1" && git tag v13.27.1 && git push --follow-tags
 ```
 
-The tag builds `kiwi-linux-13.27.1-amd64.iso`, uploads it to SourceForge (with the
-release notes as the folder's README) and creates a GitHub release with the notes.
+The tag builds `kiwi-linux-13.27.1-amd64.iso` and the NVIDIA edition
+`kiwi-linux-13.27.1-nvidia-amd64.iso`, uploads them to SourceForge (`13.27.1/` and
+`nvidia/13.27.1/`, with the release notes as each folder's README) and creates a GitHub
+release with the notes. Weekly builds go to `weekly/<branch>/` and `nvidia/weekly/<branch>/`.
 
 ## Translations
 

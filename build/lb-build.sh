@@ -5,7 +5,9 @@ set -euo pipefail
 BRANCH=${KIWI_BRANCH:-testing}
 STAMP=$(date -u +%Y%m%d)
 # Release builds pass KIWI_ISO_NAME (e.g. kiwi-linux-13.26.12-amd64); snapshots are dated
-NAME=${KIWI_ISO_NAME:-kiwi-linux-$BRANCH-$STAMP-amd64}
+EDITION=${KIWI_EDITION:-standard}
+ED=; [ "$EDITION" = standard ] || ED=$EDITION-
+NAME=${KIWI_ISO_NAME:-kiwi-linux-$ED$BRANCH-$STAMP-amd64}
 WORK=/build/work
 
 mkdir -p "$WORK"
@@ -15,6 +17,13 @@ if [ -d config ]; then lb clean noauto || true; fi
 rm -rf config auto
 rsync -a /kiwi/config/ "$WORK/config/"
 mv config/auto ./auto
+# Editions add to the standard config (build/editions/<edition>/config)
+if [ "$EDITION" != standard ]; then
+    rsync -a "/kiwi/editions/$EDITION/config/" "$WORK/config/"
+    if [ "$EDITION" = nvidia ] && [ "${KIWI_KERNEL:-cachyos}" = debian ]; then
+        echo linux-headers-amd64 >> config/package-lists/kiwi-nvidia.list.chroot
+    fi
+fi
 sed -i "s/\${KIWI_BRANCH:-testing}/$BRANCH/" config/hooks/normal/*.hook.chroot config/hooks/normal/*.hook.binary
 
 # Local Kiwi packages

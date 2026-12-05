@@ -1,4 +1,5 @@
-# Build the Kiwi Linux live ISO: weekly, on demand, and for tags (v*).
+# Build the Kiwi Linux live ISOs: weekly, on demand, and for tags (v*).
+# Two editions: standard, and nvidia (NVIDIA's driver preinstalled).
 # The ISO is kept as a workflow artifact, then uploaded to SourceForge by
 # sourceforge.yml (GitHub release assets are limited to 2 GiB). Tags must match VERSION.
 name: ISO
@@ -11,6 +12,11 @@ on:
         type: choice
         options: [testing, stable, sid]
         default: testing
+      edition:
+        description: Which editions to build
+        type: choice
+        options: [all, standard, nvidia]
+        default: all
   schedule:
     - cron: "23 3 * * 1"
   push:
@@ -26,10 +32,15 @@ concurrency:
 
 jobs:
   iso:
+    strategy:
+      fail-fast: false
+      matrix:
+        edition: [standard, nvidia]
     runs-on: ubuntu-latest
     timeout-minutes: 300
     env:
       BRANCH: ${{ inputs.branch || 'testing' }}
+      EDITION: ${{ matrix.edition }}
       GH_TOKEN: ${{ github.token }}
     steps:
       - name: Free disk space
@@ -39,20 +50,23 @@ jobs:
           df -h /
 
       - uses: actions/checkout@v4
+        if: inputs.edition == '' || inputs.edition == 'all' || inputs.edition == matrix.edition
 
       - name: Build the ISO
+        if: inputs.edition == '' || inputs.edition == 'all' || inputs.edition == matrix.edition
         run: |
           if [[ $GITHUB_REF == refs/tags/v* ]]; then
             [[ ${GITHUB_REF_NAME#v} == "$(cat VERSION)" ]] \
               || { echo "tag $GITHUB_REF_NAME does not match VERSION $(cat VERSION)"; exit 1; }
             [[ -f docs/release-notes/$(cat VERSION).md ]] \
               || { echo "missing docs/release-notes/$(cat VERSION).md"; exit 1; }
-            build/build.sh --branch "$BRANCH" --release
+            build/build.sh --branch "$BRANCH" --edition "$EDITION" --release
           else
-            build/build.sh --branch "$BRANCH"
+            build/build.sh --branch "$BRANCH" --edition "$EDITION"
           fi
 
       - name: Check the ISO
+        if: inputs.edition == '' || inputs.edition == 'all' || inputs.edition == matrix.edition
         run: |
           sudo apt-get install -y -qq xorriso >/dev/null
           iso=$(ls out/iso/*.iso)
@@ -62,8 +76,9 @@ jobs:
           (cd out/iso && sha256sum -c ./*.sha256)
 
       - uses: actions/upload-artifact@v4
+        if: inputs.edition == '' || inputs.edition == 'all' || inputs.edition == matrix.edition
         with:
-          name: kiwi-linux-${{ env.BRANCH }}-iso
+          name: kiwi-linux-${{ matrix.edition }}-${{ env.BRANCH }}-iso
           path: |
             out/iso/*.iso
             out/iso/*.sha256
@@ -71,18 +86,23 @@ jobs:
           retention-days: 30
 
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && (inputs.edition == '' || inputs.edition == 'all' || inputs.edition == matrix.edition)
         with:
-          name: build-log-${{ env.BRANCH }}
+          name: build-log-${{ matrix.edition }}-${{ env.BRANCH }}
           path: out/iso/*.log
           retention-days: 14
 
   sourceforge:
     needs: iso
-    if: vars.SF_PROJECT != ''
+    if: always() && vars.SF_PROJECT != ''
+    strategy:
+      fail-fast: false
+      matrix:
+        edition: [standard, nvidia]
     uses: ./.github/workflows/sourceforge.yml
     with:
       branch: ${{ inputs.branch || 'testing' }}
+      edition: ${{ matrix.edition }}
     secrets: inherit
 
   # Tags also get a GitHub release with the release notes (the ISO itself is on SourceForge)
@@ -100,6 +120,7 @@ jobs:
         run: |
           v=${GITHUB_REF_NAME#v}
           { echo "**Download:** https://sourceforge.net/projects/${{ vars.SF_PROJECT }}/files/$v/"
+            echo "(NVIDIA graphics: https://sourceforge.net/projects/${{ vars.SF_PROJECT }}/files/nvidia/$v/)"
             echo
             sed '1{/^# /d}' "docs/release-notes/$v.md"; } > notes.md
           gh release create "$GITHUB_REF_NAME" --title "Kiwi Linux $v" --notes-file notes.md --verify-tag

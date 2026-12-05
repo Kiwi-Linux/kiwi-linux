@@ -169,7 +169,8 @@ meta linux-image-$FLAVOUR   "linux-image-$KREL (= $DEBVER), initramfs-tools | li
     "CachyOS BORE kernel image (latest)"
 # Provides lets DKMS drivers (NVIDIA, Broadcom) see that headers are installed,
 # instead of pulling in Debian's linux-headers-amd64.
-meta linux-headers-$FLAVOUR "linux-headers-$KREL (= $DEBVER)" "CachyOS BORE kernel headers (latest)" \
+# libelf: the headers' objtool needs it to link modules (DKMS fails without it).
+meta linux-headers-$FLAVOUR "linux-headers-$KREL (= $DEBVER), libelf1t64 | libelf1" "CachyOS BORE kernel headers (latest)" \
     "linux-headers-generic, linux-headers"
 meta linux-cachyos "linux-image-$FLAVOUR (= $DEBVER), linux-headers-$FLAVOUR (= $DEBVER)" \
     "CachyOS BORE kernel with headers (latest)"

@@ -3,6 +3,8 @@
 # with the id of an earlier ISO run, which retries an upload without rebuilding.
 #   tags (v13.26.12) -> 13.26.12/        (becomes the default download)
 #   anything else    -> weekly/<branch>/  (replaces the previous build)
+# The NVIDIA edition goes to the same folders under nvidia/ (nvidia/13.26.12/,
+# nvidia/weekly/testing/) and is never the default download.
 # Needs: variable SF_PROJECT, secrets SF_USER and SF_SSH_KEY; SF_API_KEY optional.
 name: SourceForge upload
 
@@ -10,6 +12,7 @@ on:
   workflow_call:
     inputs:
       branch: { type: string, required: true }
+      edition: { type: string, default: standard }
   workflow_dispatch:
     inputs:
       run_id:
@@ -20,6 +23,11 @@ on:
         type: choice
         options: [testing, stable, sid]
         default: testing
+      edition:
+        description: Edition of that ISO
+        type: choice
+        options: [standard, nvidia]
+        default: standard
 
 permissions:
   contents: read
@@ -31,6 +39,7 @@ jobs:
     timeout-minutes: 60
     env:
       BRANCH: ${{ inputs.branch }}
+      EDITION: ${{ inputs.edition || 'standard' }}
       SF_PROJECT: ${{ vars.SF_PROJECT }}
       SF_USER: ${{ secrets.SF_USER }}
     steps:
@@ -43,14 +52,18 @@ jobs:
           sparse-checkout: docs/release-notes
           path: src
 
+      # An edition that was not built (or failed) has no artifact: nothing to upload
       - uses: actions/download-artifact@v4
+        id: download
+        continue-on-error: true
         with:
-          name: kiwi-linux-${{ inputs.branch }}-iso
+          name: kiwi-linux-${{ inputs.edition || 'standard' }}-${{ inputs.branch }}-iso
           path: out/iso
           run-id: ${{ inputs.run_id || github.run_id }}
           github-token: ${{ github.token }}
 
       - name: Upload
+        if: steps.download.outcome == 'success'
         env:
           SF_SSH_KEY: ${{ secrets.SF_SSH_KEY }}
           SF_API_KEY: ${{ secrets.SF_API_KEY }}
@@ -71,12 +84,14 @@ jobs:
             default=0
             [[ $BRANCH == testing && -z $(git ls-remote --tags "https://github.com/$GITHUB_REPOSITORY" 'v*') ]] && default=1
           fi
+          if [[ $EDITION != standard ]]; then dir="$EDITION/$dir"; default=0; fi
           root="/home/frs/project/$SF_PROJECT"
           mkdir -p "upload/$dir"
           mv out/iso/*.iso out/iso/*.sha256 "upload/$dir/"
           # release notes become the folder's README, which SourceForge shows below the files
-          if [[ $default == 1 && $GITHUB_REF == refs/tags/v* && -f src/docs/release-notes/$dir.md ]]; then
-            cp "src/docs/release-notes/$dir.md" "upload/$dir/README.md"
+          notes="src/docs/release-notes/${GITHUB_REF_NAME#v}.md"
+          if [[ $GITHUB_REF == refs/tags/v* && -f $notes ]]; then
+            cp "$notes" "upload/$dir/README.md"
           fi
           iso=$(basename upload/"$dir"/*.iso)
           # --delete only inside $dir: the weekly folder keeps just the newest build

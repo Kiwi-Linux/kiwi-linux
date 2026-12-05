@@ -7,6 +7,8 @@ import subprocess
 
 # DKMS drivers are compiled against the running kernel's headers
 HEADERS = "linux-headers-cachyos-bore" if "cachyos" in os.uname().release else "linux-headers-amd64"
+# DKMS needs libelf to link modules; older Kiwi kernel headers did not depend on it
+DKMS_EXTRA = ["libelf1t64"] if "cachyos" in os.uname().release else []
 
 
 def pci_devices():
@@ -62,7 +64,7 @@ def detect():
                 "id": "nvidia", "title": _("NVIDIA graphics driver"),
                 "detail": _("For {device}. NVIDIA's own driver from Debian, built for your kernel. "
                             "Needed for good 3D performance, CUDA and most games.").format(device=g["name"]),
-                "packages": [HEADERS, "nvidia-driver", "firmware-misc-nonfree", "nvidia-vulkan-icd"],
+                "packages": [HEADERS, *DKMS_EXTRA, "nvidia-driver", "firmware-misc-nonfree", "nvidia-vulkan-icd"],
                 "recommended": True})
         elif g["vendor"] == "1002" and not any(i["id"] == "amd" for i in items):
             items.append({
@@ -82,7 +84,7 @@ def detect():
             items.append({
                 "id": "broadcom", "title": _("Broadcom Wi-Fi driver"),
                 "detail": _("For {device}. Only needed if Wi-Fi does not work yet.").format(device=d["name"]),
-                "packages": [HEADERS, "broadcom-sta-dkms"], "recommended": False})
+                "packages": [HEADERS, *DKMS_EXTRA, "broadcom-sta-dkms"], "recommended": False})
             break
 
     vendor = cpu_vendor()

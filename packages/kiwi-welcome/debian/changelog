@@ -1,3 +1,9 @@
+kiwi-welcome (0.2.5) unstable; urgency=medium
+
+  * Driver installs add libelf, which DKMS needs with the CachyOS kernel.
+
+ -- Kiwi Linux Team <team@kiwi-linux.github.io>  Sat, 05 Dec 2026 11:13:19 +0200
+
 kiwi-welcome (0.2.4) unstable; urgency=medium
 
   * Menu entry: list under System only, so it does not show up twice.
