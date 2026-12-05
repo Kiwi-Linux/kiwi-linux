@@ -4,7 +4,7 @@
 set -euo pipefail
 BRANCH=${KIWI_BRANCH:-testing}
 STAMP=$(date -u +%Y%m%d)
-# Release builds pass KIWI_ISO_NAME (e.g. kiwi-linux-13.26.12-amd64); snapshots are dated
+# Release builds pass KIWI_ISO_NAME (e.g. kiwi-linux-14.26.12-amd64); snapshots are dated
 EDITION=${KIWI_EDITION:-standard}
 ED=; [ "$EDITION" = standard ] || ED=$EDITION-
 NAME=${KIWI_ISO_NAME:-kiwi-linux-$ED$BRANCH-$STAMP-amd64}

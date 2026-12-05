@@ -34,7 +34,7 @@ ED=; [[ $EDITION == standard ]] || ED=$EDITION-
 
 VERSION=$(cat "$ROOT/VERSION")
 base=$(sed -n '1s/.*(\([^)]*\)).*/\1/p' "$ROOT/packages/kiwi-base/debian/changelog")
-base=${base%%[+~]*}   # 13.26.12+1 = a kiwi-base fix within release 13.26.12
+base=${base%%[+~]*}   # 14.26.12+1 = a kiwi-base fix within release 14.26.12
 [[ $base == "$VERSION" ]] || { echo "VERSION ($VERSION) and kiwi-base ($base) differ; use tools/set-version" >&2; exit 1; }
 ISO_NAME=
 if ((RELEASE)); then

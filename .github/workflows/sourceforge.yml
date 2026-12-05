@@ -1,9 +1,9 @@
 # Upload an ISO built by the ISO workflow to SourceForge.
 # Called by iso.yml after each build. Can also be run by hand ("Run workflow")
 # with the id of an earlier ISO run, which retries an upload without rebuilding.
-#   tags (v13.26.12) -> 13.26.12/        (becomes the default download)
+#   tags (v14.26.12) -> 14.26.12/        (becomes the default download)
 #   anything else    -> weekly/<branch>/  (replaces the previous build)
-# The NVIDIA edition goes to the same folders under nvidia/ (nvidia/13.26.12/,
+# The NVIDIA edition goes to the same folders under nvidia/ (nvidia/14.26.12/,
 # nvidia/weekly/testing/) and is never the default download.
 # Needs: variable SF_PROJECT, secrets SF_USER and SF_SSH_KEY; SF_API_KEY optional.
 name: SourceForge upload

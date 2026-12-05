@@ -65,21 +65,23 @@ tags a new release, rebuild the Kiwi packages when `packages/` changes, and publ
 
 ## Versioning
 
-Kiwi Linux versions are `<Debian major>.<YY>.<MM>[.<n>]`: **13.26.12** is the
-December 2026 release on Debian 13, and **13.26.12.1** would be a second update
-in the same month. The version lives in `VERSION` and in `kiwi-base`, which writes
+Kiwi Linux versions are `<Debian major>.<YY>.<MM>[.<n>]`, where the Debian major is
+that of Debian Testing, which the default ISO follows: **14.26.12** is the December
+2026 release on Debian 14 (Forky), and **14.26.12.1** would be a second update in the
+same month. When Forky becomes Debian's stable release and Testing moves on, the
+first number moves with it. The version lives in `VERSION` and in `kiwi-base`, which writes
 it into `/usr/lib/os-release` (so installed systems pick up new versions through
 apt). To cut a release:
 
 ```
-tools/set-version 13.27.1          # updates VERSION and kiwi-base's changelog
-$EDITOR docs/release-notes/13.27.1.md   # required: the tag build stops without it
-git add -A && git commit -m "Kiwi Linux 13.27.1" && git tag v13.27.1 && git push --follow-tags
+tools/set-version 14.27.1          # updates VERSION and kiwi-base's changelog
+$EDITOR docs/release-notes/14.27.1.md   # required: the tag build stops without it
+git add -A && git commit -m "Kiwi Linux 14.27.1" && git tag v14.27.1 && git push --follow-tags
 ```
 
-The tag builds `kiwi-linux-13.27.1-amd64.iso` and the NVIDIA edition
-`kiwi-linux-13.27.1-nvidia-amd64.iso`, uploads them to SourceForge (`13.27.1/` and
-`nvidia/13.27.1/`, with the release notes as each folder's README) and creates a GitHub
+The tag builds `kiwi-linux-14.27.1-amd64.iso` and the NVIDIA edition
+`kiwi-linux-14.27.1-nvidia-amd64.iso`, uploads them to SourceForge (`14.27.1/` and
+`nvidia/14.27.1/`, with the release notes as each folder's README) and creates a GitHub
 release with the notes. Weekly builds go to `weekly/<branch>/` and `nvidia/weekly/<branch>/`.
 
 ## Translations
