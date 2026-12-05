@@ -1,0 +1,23 @@
+Source: kiwi-nvidia
+Section: admin
+Priority: optional
+Maintainer: Kiwi Linux Team <team@kiwi-linux.github.io>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Homepage: https://kiwi-linux.github.io
+Vcs-Git: https://github.com/Kiwi-Linux/kiwi-linux.git
+Rules-Requires-Root: no
+
+Package: kiwi-nvidia
+Architecture: all
+Depends: ${misc:Depends}, apt, ca-certificates
+Recommends: nvidia-open
+Description: NVIDIA's driver repository for Kiwi Linux
+ Adds NVIDIA's own Debian repository (developer.download.nvidia.com) with its
+ signing key, pinned so that only the graphics driver packages come from it;
+ dkms, CUDA toolkits and everything else stay Debian's. Also turns on kernel
+ modesetting for Plasma on Wayland.
+ .
+ Installed by the NVIDIA edition of Kiwi Linux. The driver itself is
+ nvidia-open (NVIDIA's open kernel module with its closed user-space
+ libraries), for GeForce GTX 16, RTX 20 and newer cards.

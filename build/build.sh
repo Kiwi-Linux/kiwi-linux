@@ -54,6 +54,8 @@ ls "$ROOT"/out/debs/*.deb >/dev/null
 STAGE=$ROOT/out/iso-debs
 rm -rf "$STAGE"; mkdir -p "$STAGE"
 cp "$ROOT"/out/debs/*.deb "$STAGE"/
+# kiwi-nvidia (NVIDIA's repository) belongs to the NVIDIA edition only
+[[ $EDITION == nvidia ]] || rm -f "$STAGE"/kiwi-nvidia_*.deb
 if [[ $KERNEL == cachyos ]]; then
     tag=$(gh release list --repo Kiwi-Linux/apt --limit 100 --json tagName,publishedAt \
           --jq '[.[] | select(.tagName | startswith("kernel-"))] | sort_by(.publishedAt) | reverse | .[0].tagName')

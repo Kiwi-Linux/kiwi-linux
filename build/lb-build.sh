@@ -23,24 +23,6 @@ if [ "$EDITION" != standard ]; then
     if [ "$EDITION" = nvidia ] && [ "${KIWI_KERNEL:-cachyos}" = debian ]; then
         echo linux-headers-amd64 >> config/package-lists/kiwi-nvidia.list.chroot
     fi
-    # NVIDIA's driver can drop out of Testing (release-critical bugs). Keep the
-    # build working by falling back to Unstable for the NVIDIA packages only: pinned
-    # below Testing, so Unstable is used just when Testing has no version at all.
-    # Build-time only (.chroot): the image does not keep these sources.
-    if [ "$EDITION" = nvidia ] && [ "$BRANCH" = testing ]; then
-        mkdir -p config/archives
-        echo "deb http://deb.debian.org/debian sid main contrib non-free non-free-firmware" \
-            > config/archives/kiwi-nvidia-sid.list.chroot
-        cat > config/archives/kiwi-nvidia-sid.pref.chroot <<PREF
-Package: nvidia-* libnvidia-* firmware-nvidia-* libcuda1 libnvcuvid1 libnvidia-encode1 libgl1-nvidia-* libegl-nvidia* libgles-nvidia* libglx-nvidia* xserver-xorg-video-nvidia glx-alternative-nvidia glx-diversions
-Pin: release n=sid
-Pin-Priority: 100
-
-Package: *
-Pin: release n=sid
-Pin-Priority: -1
-PREF
-    fi
 fi
 sed -i "s/\${KIWI_BRANCH:-testing}/$BRANCH/" config/hooks/normal/*.hook.chroot config/hooks/normal/*.hook.binary
 

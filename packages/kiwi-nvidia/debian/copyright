@@ -1,0 +1,16 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: kiwi-nvidia
+Source: https://github.com/Kiwi-Linux/kiwi-linux
+
+Files: *
+Copyright: 2026 Kiwi Linux Team
+License: GPL-3.0-or-later
+ On Debian systems, see /usr/share/common-licenses/GPL-3 or
+ https://www.gnu.org/licenses/gpl-3.0.html
+
+Files: files/nvidia-archive-keyring.gpg
+Copyright: NVIDIA Corporation
+License: public-key
+ NVIDIA's public signing key for its Debian repository
+ (fingerprint 0218 2E60 104F CDC2 6EAE 1B85 97A5 D4CB 8793 F200), as shipped in
+ NVIDIA's cuda-keyring package. A public key; no restrictions on redistribution.

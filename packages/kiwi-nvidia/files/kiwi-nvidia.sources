@@ -1,0 +1,6 @@
+# NVIDIA's Debian repository: the graphics driver (see /etc/apt/preferences.d/kiwi-nvidia).
+# NVIDIA publishes it per Debian release; Kiwi follows Testing with the newest one.
+Types: deb
+URIs: https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64/
+Suites: /
+Signed-By: /usr/share/keyrings/kiwi-nvidia-archive-keyring.gpg

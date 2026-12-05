@@ -1,8 +1,5 @@
-# --- NVIDIA edition: NVIDIA's driver from Debian (non-free), built for the ISO's kernel
-nvidia-driver
-nvidia-kernel-dkms
-firmware-nvidia-gsp
-nvidia-vulkan-icd
-nvidia-settings
+# --- NVIDIA edition: kiwi-nvidia adds NVIDIA's repository; the hook
+# 0400-kiwi-nvidia installs the driver from it and builds it for the ISO's kernel
+kiwi-nvidia
 dkms
 libelf1t64

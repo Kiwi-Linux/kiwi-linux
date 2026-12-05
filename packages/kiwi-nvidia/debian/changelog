@@ -1,0 +1,5 @@
+kiwi-nvidia (0.1.0) unstable; urgency=medium
+
+  * Initial release: NVIDIA repository, key, pin and modesetting.
+
+ -- Kiwi Linux Team <team@kiwi-linux.github.io>  Sat, 05 Dec 2026 11:47:01 +0200

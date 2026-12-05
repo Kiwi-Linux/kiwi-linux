@@ -1,0 +1,9 @@
+# NVIDIA's repository supplies the graphics driver only; everything else
+# (dkms, CUDA toolkits, datacenter tools) stays Debian's.
+Package: nvidia-* libnvidia-* firmware-nvidia-gsp libcuda1 libcudadebugger1 libnvcuvid1 libnvoptix1 libegl-nvidia* libgles-nvidia* libglx-nvidia* libgl1-nvidia-* xserver-xorg-video-nvidia libxnvctrl0
+Pin: release o=NVIDIA
+Pin-Priority: 600
+
+Package: *
+Pin: release o=NVIDIA
+Pin-Priority: -1
