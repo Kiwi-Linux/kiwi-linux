@@ -11,7 +11,7 @@
   <meta property="og:title" content="Kiwi Linux">
   <meta property="og:description" content="Debian-based desktop with KDE Plasma and a CachyOS BORE kernel.">
   <meta property="og:image" content="https://kiwi-linux.github.io/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
   <script>
     // Follow the system theme unless the visitor picked one (stored override).
     try {
@@ -26,6 +26,7 @@
   <div class="wrap nav-inner">
     <a class="brand" href="#top"><img src="assets/kiwi-logo.svg" alt="" width="32" height="32"> Kiwi Linux</a>
     <nav>
+      <a href="#screenshots">Screenshots</a>
       <a href="#features">Features</a>
       <a href="#branches">Branches</a>
       <a href="#install">Install</a>
@@ -54,6 +55,31 @@
         </div>
       </div>
       <img class="hero-mascot" src="assets/kiwi-mascot.svg" alt="Kiwi the Bird, the Kiwi Linux mascot" width="320" height="320">
+    </div>
+  </section>
+
+  <section id="screenshots" class="section section-alt">
+    <div class="wrap">
+      <h2>See it in action</h2>
+      <p class="section-lead">Taken in the live session. Click a picture to see it full size.</p>
+      <div class="shots">
+        <figure>
+          <a href="assets/screenshots/desktop.webp" target="_blank" rel="noopener"><img src="assets/screenshots/desktop.webp" alt="The desktop: KDE Plasma with the Kiwi theme, and Firefox straight from Mozilla." width="1600" height="900" loading="lazy" decoding="async"></a>
+          <figcaption><strong>The desktop</strong> KDE Plasma with the Kiwi theme, and Firefox straight from Mozilla.</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/screenshots/installer.webp" target="_blank" rel="noopener"><img src="assets/screenshots/installer.webp" alt="Kinstaller: Checks your PC against the requirements before anything changes." width="1280" height="720" loading="lazy" decoding="async"></a>
+          <figcaption><strong>Kinstaller</strong> Checks your PC against the requirements before anything changes.</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/screenshots/orchard.webp" target="_blank" rel="noopener"><img src="assets/screenshots/orchard.webp" alt="Kiwi Orchard: Apps from Debian and Flathub, in one place." width="1440" height="810" loading="lazy" decoding="async"></a>
+          <figcaption><strong>Kiwi Orchard</strong> Apps from Debian and Flathub, in one place.</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/screenshots/welcome.webp" target="_blank" rel="noopener"><img src="assets/screenshots/welcome.webp" alt="Kiwi Welcome: Pick your Debian branch and keep the CachyOS kernel up to date." width="1280" height="720" loading="lazy" decoding="async"></a>
+          <figcaption><strong>Kiwi Welcome</strong> Pick your Debian branch and keep the CachyOS kernel up to date.</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -234,7 +260,7 @@
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     var items = document.querySelectorAll(
       ".section h2, .section-lead, .grid .card, .table-wrap, .note, " +
-      ".two-col > *, .download > img, .download .btn, details"
+      ".two-col > *, .download > img, .download .btn, details, .shots figure"
     );
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
@@ -242,7 +268,7 @@
       });
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.1 });
     items.forEach(function (el) {
-      var sibs = el.parentElement.querySelectorAll(":scope > .card, :scope > details");
+      var sibs = el.parentElement.querySelectorAll(":scope > .card, :scope > details, :scope > figure");
       var i = Array.prototype.indexOf.call(sibs, el);
       if (i > 0) el.style.setProperty("--reveal-delay", (i % 3) * 0.08 + "s");
       el.classList.add("reveal");
