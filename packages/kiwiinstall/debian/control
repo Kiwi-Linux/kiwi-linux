@@ -10,7 +10,7 @@ Rules-Requires-Root: no
 
 Package: kiwiinstall
 Architecture: all
-Depends: ${misc:Depends}, python3, kiwi-install-core (>= 0.1.0), whiptail, sudo
+Depends: ${misc:Depends}, python3, kiwi-install-core (>= 0.1.2), whiptail, sudo
 Recommends: fdisk, kbd
 Description: Kiwi Linux terminal installer
  A menu-driven installer for Kiwi Linux that runs in any terminal or on the

@@ -1,3 +1,9 @@
+kiwiinstall (0.1.2) unstable; urgency=medium
+
+  * Show the system check (minimum / recommended requirements) at start.
+
+ -- Kiwi Linux Team <team@kiwi-linux.github.io>  Sun, 06 Dec 2026 11:46:51 +0200
+
 kiwiinstall (0.1.1) unstable; urgency=medium
 
   * Install to /usr/bin, so it starts for users without /usr/sbin in PATH.

@@ -28,103 +28,103 @@ msgstr ""
 msgid "Install Kiwi Linux on this computer"
 msgstr ""
 
-#: kinstaller/backend.py:119 kinstaller/backend.py:120
+#: kinstaller/backend.py:121 kinstaller/backend.py:122
 msgid "Default"
 msgstr ""
 
-#: kinstaller/backend.py:23
+#: kinstaller/backend.py:24
 msgid "Preparing the disk"
 msgstr ""
 
-#: kinstaller/backend.py:23
+#: kinstaller/backend.py:24
 msgid "Creating file systems"
 msgstr ""
 
-#: kinstaller/backend.py:24
+#: kinstaller/backend.py:25
 msgid "Copying Kiwi Linux to the disk"
 msgstr ""
 
-#: kinstaller/backend.py:24
+#: kinstaller/backend.py:25
 msgid "Setting up the system"
 msgstr ""
 
-#: kinstaller/backend.py:25
+#: kinstaller/backend.py:26
 msgid "Creating your account"
 msgstr ""
 
-#: kinstaller/backend.py:25
+#: kinstaller/backend.py:26
 msgid "Removing live-session software"
 msgstr ""
 
-#: kinstaller/backend.py:26
+#: kinstaller/backend.py:27
 msgid "Preparing the boot files"
 msgstr ""
 
-#: kinstaller/backend.py:26
+#: kinstaller/backend.py:27
 msgid "Installing the boot loader"
 msgstr ""
 
-#: kinstaller/backend.py:27
+#: kinstaller/backend.py:28
 msgid "Finishing"
 msgstr ""
 
-#: kinstaller/backend.py:38
+#: kinstaller/backend.py:39
 msgid "no disk selected"
 msgstr ""
 
-#: kinstaller/backend.py:38
+#: kinstaller/backend.py:39
 msgid "filesystem must be btrfs or ext4"
 msgstr ""
 
-#: kinstaller/backend.py:39
+#: kinstaller/backend.py:40
 msgid "bootloader must be grub or systemd-boot"
 msgstr ""
 
-#: kinstaller/backend.py:39
+#: kinstaller/backend.py:40
 msgid "systemd-boot needs a UEFI system; use GRUB on BIOS"
 msgstr ""
 
-#: kinstaller/backend.py:40
+#: kinstaller/backend.py:41
 msgid "encryption needs a passphrase"
 msgstr ""
 
-#: kinstaller/backend.py:40
+#: kinstaller/backend.py:41
 msgid "encryption is only available with automatic partitioning"
 msgstr ""
 
-#: kinstaller/backend.py:41
+#: kinstaller/backend.py:42
 msgid "choose the partition to shrink"
 msgstr ""
 
-#: kinstaller/backend.py:41
+#: kinstaller/backend.py:42
 msgid "choose the new size of the partition to shrink"
 msgstr ""
 
-#: kinstaller/backend.py:42
+#: kinstaller/backend.py:43
 msgid "manual partitioning needs a partition mounted at /"
 msgstr ""
 
-#: kinstaller/backend.py:43
+#: kinstaller/backend.py:44
 msgid "manual partitioning on UEFI needs an EFI system partition at /boot/efi"
 msgstr ""
 
-#: kinstaller/backend.py:44
+#: kinstaller/backend.py:45
 msgid "a mount point is used twice"
 msgstr ""
 
-#: kinstaller/backend.py:45
+#: kinstaller/backend.py:46
 msgid "user name must start with a letter and use only a-z, 0-9, '-' and '_'"
 msgstr ""
 
-#: kinstaller/backend.py:46
+#: kinstaller/backend.py:47
 msgid "the user needs a password"
 msgstr ""
 
-#: kinstaller/backend.py:46
+#: kinstaller/backend.py:47
 msgid "computer name may use letters, digits and '-' (max 63)"
 msgstr ""
 
-#: kinstaller/backend.py:53
+#: kinstaller/backend.py:54
 #, python-brace-format
 msgid "user name '{name}' is reserved"
 msgstr ""
@@ -630,27 +630,96 @@ msgstr ""
 msgid "Updates"
 msgstr ""
 
-#: kinstaller/qml/WelcomePage.qml:17
+#: kinstaller/qml/WelcomePage.qml:18
 msgid "Welcome to Kiwi Linux"
 msgstr ""
 
-#: kinstaller/qml/WelcomePage.qml:26
+#: kinstaller/qml/WelcomePage.qml:27
 msgid "Kiwi the Bird will walk you through a few questions, then copy Kiwi Linux to your computer. It takes about ten minutes. Nothing changes on your disks until you press Install."
 msgstr ""
 
-#: kinstaller/qml/WelcomePage.qml:36
+#: kinstaller/qml/WelcomePage.qml:39
+#, qt-format
+msgid "Processor threads: %1"
+msgstr ""
+
+#: kinstaller/qml/WelcomePage.qml:40
+#, qt-format
+msgid "(%1 or more recommended)"
+msgstr ""
+
+#: kinstaller/qml/WelcomePage.qml:42
+#, qt-format
+msgid "Memory: %1"
+msgstr ""
+
+#: kinstaller/qml/WelcomePage.qml:43
+#, qt-format
+msgid "(%1 recommended)"
+msgstr ""
+
+#: kinstaller/qml/WelcomePage.qml:45
 msgid "Looking for disks…"
 msgstr ""
 
-#: kinstaller/qml/WelcomePage.qml:36
-msgid "A disk with at least 20 GiB"
+#: kinstaller/qml/WelcomePage.qml:45
+msgid "No disk found to install to"
 msgstr ""
 
-#: kinstaller/qml/WelcomePage.qml:38
+#: kinstaller/qml/WelcomePage.qml:46
 #, qt-format
-msgid "At least 2 GiB of memory (%1)"
+msgid "Largest disk: %1"
 msgstr ""
 
-#: kinstaller/qml/WelcomePage.qml:39
-msgid "Internet connection (optional)"
+#: kinstaller/qml/WelcomePage.qml:47
+#, qt-format
+msgid "(%1 needed, %2 recommended)"
+msgstr ""
+
+#: kinstaller/qml/WelcomePage.qml:49
+msgid "Solid-state drive (SSD)"
+msgstr ""
+
+#: kinstaller/qml/WelcomePage.qml:49
+msgid "Hard disk: works, but an SSD is much faster"
+msgstr ""
+
+#: kinstaller/qml/WelcomePage.qml:51
+msgid "UEFI firmware"
+msgstr ""
+
+#: kinstaller/qml/WelcomePage.qml:51
+msgid "BIOS (legacy) firmware: supported, UEFI recommended"
+msgstr ""
+
+#: kinstaller/qml/WelcomePage.qml:53
+msgid "Internet connection"
+msgstr ""
+
+#: kinstaller/qml/WelcomePage.qml:53
+msgid "No internet connection (optional)"
+msgstr ""
+
+#: kinstaller/qml/WelcomePage.qml:56
+msgid "NVIDIA graphics: NVIDIA's driver is included"
+msgstr ""
+
+#: kinstaller/qml/WelcomePage.qml:57
+msgid "NVIDIA graphics: the NVIDIA edition of Kiwi Linux includes NVIDIA's driver"
+msgstr ""
+
+#: kinstaller/qml/WelcomePage.qml:70
+msgid "Checking your PC…"
+msgstr ""
+
+#: kinstaller/qml/WelcomePage.qml:71
+msgid "Your PC meets the recommended requirements."
+msgstr ""
+
+#: kinstaller/qml/WelcomePage.qml:72
+msgid "Your PC meets the minimum requirements. Kiwi Linux will run, but some things may be slower."
+msgstr ""
+
+#: kinstaller/qml/WelcomePage.qml:73
+msgid "Your PC is below the minimum requirements. Installing may fail, or Kiwi Linux may run poorly."
 msgstr ""

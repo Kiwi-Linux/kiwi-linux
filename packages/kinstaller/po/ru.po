@@ -29,105 +29,105 @@ msgstr "Установщик системы"
 msgid "Install Kiwi Linux on this computer"
 msgstr "Установить Kiwi Linux на этот компьютер"
 
-#: kinstaller/backend.py:119 kinstaller/backend.py:120
+#: kinstaller/backend.py:121 kinstaller/backend.py:122
 msgid "Default"
 msgstr "По умолчанию"
 
-#: kinstaller/backend.py:23
+#: kinstaller/backend.py:24
 msgid "Preparing the disk"
 msgstr "Подготовка диска"
 
-#: kinstaller/backend.py:23
+#: kinstaller/backend.py:24
 msgid "Creating file systems"
 msgstr "Создание файловых систем"
 
-#: kinstaller/backend.py:24
+#: kinstaller/backend.py:25
 msgid "Copying Kiwi Linux to the disk"
 msgstr "Копирование Kiwi Linux на диск"
 
-#: kinstaller/backend.py:24
+#: kinstaller/backend.py:25
 msgid "Setting up the system"
 msgstr "Настройка системы"
 
-#: kinstaller/backend.py:25
+#: kinstaller/backend.py:26
 msgid "Creating your account"
 msgstr "Создание вашей учётной записи"
 
-#: kinstaller/backend.py:25
+#: kinstaller/backend.py:26
 msgid "Removing live-session software"
 msgstr "Удаление программ live-сессии"
 
-#: kinstaller/backend.py:26
+#: kinstaller/backend.py:27
 msgid "Preparing the boot files"
 msgstr "Подготовка загрузочных файлов"
 
-#: kinstaller/backend.py:26
+#: kinstaller/backend.py:27
 msgid "Installing the boot loader"
 msgstr "Установка загрузчика"
 
-#: kinstaller/backend.py:27
+#: kinstaller/backend.py:28
 msgid "Finishing"
 msgstr "Завершение"
 
-#: kinstaller/backend.py:38
+#: kinstaller/backend.py:39
 msgid "no disk selected"
 msgstr "диск не выбран"
 
-#: kinstaller/backend.py:38
+#: kinstaller/backend.py:39
 msgid "filesystem must be btrfs or ext4"
 msgstr "файловая система должна быть btrfs или ext4"
 
-#: kinstaller/backend.py:39
+#: kinstaller/backend.py:40
 msgid "bootloader must be grub or systemd-boot"
 msgstr "загрузчик должен быть GRUB или systemd-boot"
 
-#: kinstaller/backend.py:39
+#: kinstaller/backend.py:40
 msgid "systemd-boot needs a UEFI system; use GRUB on BIOS"
 msgstr "systemd-boot требует UEFI; на BIOS используйте GRUB"
 
-#: kinstaller/backend.py:40
+#: kinstaller/backend.py:41
 msgid "encryption needs a passphrase"
 msgstr "для шифрования нужна парольная фраза"
 
-#: kinstaller/backend.py:40
+#: kinstaller/backend.py:41
 msgid "encryption is only available with automatic partitioning"
 msgstr "шифрование доступно только при автоматической разметке"
 
-#: kinstaller/backend.py:41
+#: kinstaller/backend.py:42
 msgid "choose the partition to shrink"
 msgstr "выберите раздел для уменьшения"
 
-#: kinstaller/backend.py:41
+#: kinstaller/backend.py:42
 msgid "choose the new size of the partition to shrink"
 msgstr "выберите новый размер уменьшаемого раздела"
 
-#: kinstaller/backend.py:42
+#: kinstaller/backend.py:43
 msgid "manual partitioning needs a partition mounted at /"
 msgstr "для ручной разметки нужен раздел, смонтированный в /"
 
-#: kinstaller/backend.py:43
+#: kinstaller/backend.py:44
 msgid "manual partitioning on UEFI needs an EFI system partition at /boot/efi"
 msgstr "для ручной разметки на UEFI нужен системный раздел EFI в /boot/efi"
 
-#: kinstaller/backend.py:44
+#: kinstaller/backend.py:45
 msgid "a mount point is used twice"
 msgstr "точка монтирования используется дважды"
 
-#: kinstaller/backend.py:45
+#: kinstaller/backend.py:46
 msgid "user name must start with a letter and use only a-z, 0-9, '-' and '_'"
 msgstr ""
 "имя пользователя должно начинаться с буквы и содержать только a-z, 0-9, '-' "
 "и '_'"
 
-#: kinstaller/backend.py:46
+#: kinstaller/backend.py:47
 msgid "the user needs a password"
 msgstr "пользователю нужен пароль"
 
-#: kinstaller/backend.py:46
+#: kinstaller/backend.py:47
 msgid "computer name may use letters, digits and '-' (max 63)"
 msgstr "имя компьютера может содержать буквы, цифры и '-' (не более 63)"
 
-#: kinstaller/backend.py:53
+#: kinstaller/backend.py:54
 #, python-brace-format
 msgid "user name '{name}' is reserved"
 msgstr "имя пользователя '{name}' зарезервировано"
@@ -141,7 +141,9 @@ msgstr "Установка Kiwi Linux"
 msgid ""
 "Anyone at this computer can log in and change the system; sudo and admin "
 "prompts never ask."
-msgstr "Любой человек за этим компьютером может войти и изменить систему; sudo и запросы администратора никогда не спрашивают пароль."
+msgstr ""
+"Любой человек за этим компьютером может войти и изменить систему; sudo и "
+"запросы администратора никогда не спрашивают пароль."
 
 #: kinstaller/qml/AccountPage.qml:116
 msgid "Log in automatically"
@@ -679,11 +681,11 @@ msgstr ""
 msgid "Updates"
 msgstr "Обновления"
 
-#: kinstaller/qml/WelcomePage.qml:17
+#: kinstaller/qml/WelcomePage.qml:18
 msgid "Welcome to Kiwi Linux"
 msgstr "Добро пожаловать в Kiwi Linux"
 
-#: kinstaller/qml/WelcomePage.qml:26
+#: kinstaller/qml/WelcomePage.qml:27
 msgid ""
 "Kiwi the Bird will walk you through a few questions, then copy Kiwi Linux to "
 "your computer. It takes about ten minutes. Nothing changes on your disks "
@@ -693,19 +695,97 @@ msgstr ""
 "компьютер. Это займёт около десяти минут. Пока вы не нажмёте «Установить», "
 "на дисках ничего не изменится."
 
-#: kinstaller/qml/WelcomePage.qml:36
+#: kinstaller/qml/WelcomePage.qml:39
+#, qt-format
+msgid "Processor threads: %1"
+msgstr "Потоков процессора: %1"
+
+#: kinstaller/qml/WelcomePage.qml:40
+#, qt-format
+msgid "(%1 or more recommended)"
+msgstr "(рекомендуется %1 или больше)"
+
+#: kinstaller/qml/WelcomePage.qml:42
+#, qt-format
+msgid "Memory: %1"
+msgstr "Память: %1"
+
+#: kinstaller/qml/WelcomePage.qml:43
+#, qt-format
+msgid "(%1 recommended)"
+msgstr "(рекомендуется %1)"
+
+#: kinstaller/qml/WelcomePage.qml:45
 msgid "Looking for disks…"
 msgstr "Поиск дисков…"
 
-#: kinstaller/qml/WelcomePage.qml:36
-msgid "A disk with at least 20 GiB"
-msgstr "Диск объёмом не менее 20 GiB"
+#: kinstaller/qml/WelcomePage.qml:45
+msgid "No disk found to install to"
+msgstr "Не найден диск для установки"
 
-#: kinstaller/qml/WelcomePage.qml:38
+#: kinstaller/qml/WelcomePage.qml:46
 #, qt-format
-msgid "At least 2 GiB of memory (%1)"
-msgstr "Не менее 2 GiB памяти (%1)"
+msgid "Largest disk: %1"
+msgstr "Самый большой диск: %1"
 
-#: kinstaller/qml/WelcomePage.qml:39
-msgid "Internet connection (optional)"
-msgstr "Подключение к интернету (необязательно)"
+#: kinstaller/qml/WelcomePage.qml:47
+#, qt-format
+msgid "(%1 needed, %2 recommended)"
+msgstr "(нужно %1, рекомендуется %2)"
+
+#: kinstaller/qml/WelcomePage.qml:49
+msgid "Solid-state drive (SSD)"
+msgstr "Твердотельный накопитель (SSD)"
+
+#: kinstaller/qml/WelcomePage.qml:49
+msgid "Hard disk: works, but an SSD is much faster"
+msgstr "Жёсткий диск: работает, но SSD намного быстрее"
+
+#: kinstaller/qml/WelcomePage.qml:51
+msgid "UEFI firmware"
+msgstr "Прошивка UEFI"
+
+#: kinstaller/qml/WelcomePage.qml:51
+msgid "BIOS (legacy) firmware: supported, UEFI recommended"
+msgstr "Прошивка BIOS (устаревшая): поддерживается, рекомендуется UEFI"
+
+#: kinstaller/qml/WelcomePage.qml:53
+msgid "Internet connection"
+msgstr "Подключение к интернету"
+
+#: kinstaller/qml/WelcomePage.qml:53
+msgid "No internet connection (optional)"
+msgstr "Нет подключения к интернету (необязательно)"
+
+#: kinstaller/qml/WelcomePage.qml:56
+msgid "NVIDIA graphics: NVIDIA's driver is included"
+msgstr "Графика NVIDIA: драйвер NVIDIA включён"
+
+#: kinstaller/qml/WelcomePage.qml:57
+msgid ""
+"NVIDIA graphics: the NVIDIA edition of Kiwi Linux includes NVIDIA's driver"
+msgstr "Графика NVIDIA: в NVIDIA-выпуск Kiwi Linux входит драйвер NVIDIA"
+
+#: kinstaller/qml/WelcomePage.qml:70
+msgid "Checking your PC…"
+msgstr "Проверяем ваш компьютер…"
+
+#: kinstaller/qml/WelcomePage.qml:71
+msgid "Your PC meets the recommended requirements."
+msgstr "Ваш компьютер соответствует рекомендуемым требованиям."
+
+#: kinstaller/qml/WelcomePage.qml:72
+msgid ""
+"Your PC meets the minimum requirements. Kiwi Linux will run, but some things "
+"may be slower."
+msgstr ""
+"Ваш компьютер соответствует минимальным требованиям. Kiwi Linux будет "
+"работать, но кое-что может быть медленнее."
+
+#: kinstaller/qml/WelcomePage.qml:73
+msgid ""
+"Your PC is below the minimum requirements. Installing may fail, or Kiwi "
+"Linux may run poorly."
+msgstr ""
+"Ваш компьютер не соответствует минимальным требованиям. Установка может не "
+"удаться, или Kiwi Linux может работать плохо."

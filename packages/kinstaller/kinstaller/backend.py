@@ -11,6 +11,7 @@ from PySide6.QtCore import Property, QObject, QProcess, Signal, Slot
 
 from kiwi_install import config as cfglib
 from kiwi_install import probe
+from kiwi_install import requirements
 
 from .i18n import _
 
@@ -78,6 +79,7 @@ class Backend(QObject):
         self._cfg = cfglib.merge(cfglib.DEFAULTS, {})
         self._probe = {"firmware": cfglib.firmware(self._cfg), "disks": [], "memory": 0,
                        "network": False, "other_systems": []}
+        self._probe["requirements"] = requirements.check(self._probe)
         self._busy = False
         self._demo = demo
         self._proc = None
@@ -157,6 +159,12 @@ class Backend(QObject):
         except ValueError:
             data = {}
         if data:
+            # The CPU and graphics card are readable without root; fill them in if
+            # an older kiwi-install did not report them, then rate the PC.
+            data.setdefault("cpu", probe.cpu())
+            data.setdefault("gpus", probe.gpus())
+            data.setdefault("nvidia_edition", os.path.exists("/etc/apt/sources.list.d/kiwi-nvidia.sources"))
+            data["requirements"] = requirements.check(data)
             self._probe = data
             self._cfg["firmware"] = "auto"
             disks = [d for d in data.get("disks", []) if not d.get("live_medium")]
@@ -340,11 +348,19 @@ class Backend(QObject):
 
 def _demo_probe():
     g = 1024 ** 3
+    p = _demo_probe_data(g)
+    p["requirements"] = requirements.check(p)
+    return p
+
+
+def _demo_probe_data(g):
     return {
+        "cpu": {"model": "AMD Ryzen 5 5600X 6-Core Processor", "threads": 12},
+        "gpus": [{"vendor": "nvidia", "device": "0x2484"}], "nvidia_edition": False,
         "firmware": "uefi", "memory": 8 * g, "network": True, "other_systems": [
             {"device": "/dev/nvme0n1p3", "name": "Windows Boot Manager"}],
         "disks": [
-            {"path": "/dev/nvme0n1", "size": 512 * g, "model": "Samsung SSD 980", "transport": "nvme",
+            {"path": "/dev/nvme0n1", "size": 512 * g, "model": "Samsung SSD 980", "transport": "nvme", "ssd": True,
              "table": "gpt", "live_medium": False, "free": [], "partitions": [
                  {"path": "/dev/nvme0n1p1", "size": 100 * MIB, "fstype": "vfat", "label": "", "esp": True},
                  {"path": "/dev/nvme0n1p2", "size": 16 * MIB, "fstype": None, "label": "", "esp": False},

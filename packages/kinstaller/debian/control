@@ -10,7 +10,7 @@ Rules-Requires-Root: no
 
 Package: kinstaller
 Architecture: all
-Depends: ${misc:Depends}, python3, kiwi-install-core (>= 0.1.0), kiwiinstall,
+Depends: ${misc:Depends}, python3, kiwi-install-core (>= 0.1.2), kiwiinstall,
  python3-pyside6.qtcore, python3-pyside6.qtgui, python3-pyside6.qtqml, python3-pyside6.qtquick,
  qml6-module-qtquick-controls, qml6-module-qtquick-layouts, qml6-module-qtquick-window,
  qml6-module-qtquick-templates, qml6-module-qtqml-workerscript, qt6-svg-plugins,

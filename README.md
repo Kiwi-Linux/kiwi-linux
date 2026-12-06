@@ -107,3 +107,15 @@ kiwiinstall --config my.json --unattended
 ```
 
 `kiwi-install defaults` prints every option, and `kiwi-install validate --config my.json` checks a file.
+
+## System requirements
+
+| | Minimum | Recommended |
+|---|---|---|
+| Processor | 64-bit x86, 2 threads | 4 threads or more |
+| Memory | 2 GiB | 8 GiB |
+| Disk | 20 GiB | 64 GiB, SSD |
+| Firmware | BIOS or UEFI | UEFI |
+
+Both installers check the PC against these on their first screen. The numbers live in
+`packages/kiwi-install-core/kiwi_install/requirements.py`.

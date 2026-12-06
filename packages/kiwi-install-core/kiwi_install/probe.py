@@ -8,7 +8,9 @@ import subprocess
 from .config import firmware
 
 MIB = 1024 * 1024
-MIN_INSTALL_MIB = 20 * 1024        # smallest region we install into
+from .requirements import REQUIREMENTS
+
+MIN_INSTALL_MIB = REQUIREMENTS["disk"]["minimum"] // 2**20   # smallest region we install into
 
 
 def _out(cmd):
@@ -35,7 +37,7 @@ def disks():
     """Installable disks with their partitions."""
     data = json.loads(_out([
         "lsblk", "-J", "-b", "-o",
-        "NAME,PATH,SIZE,TYPE,MODEL,TRAN,RM,RO,FSTYPE,FSVER,LABEL,PARTLABEL,PARTTYPE,PARTN,UUID,MOUNTPOINTS,PTTYPE",
+        "NAME,PATH,SIZE,TYPE,MODEL,TRAN,RM,RO,ROTA,FSTYPE,FSVER,LABEL,PARTLABEL,PARTTYPE,PARTN,UUID,MOUNTPOINTS,PTTYPE",
     ]) or '{"blockdevices": []}')
     live = live_medium_disk()
     result = []
@@ -59,6 +61,7 @@ def disks():
         result.append({
             "path": d["path"], "size": d["size"], "model": (d.get("model") or "").strip(),
             "transport": d.get("tran"), "removable": bool(d.get("rm")),
+            "ssd": not d.get("rota"),
             "table": d.get("pttype"), "partitions": parts,
             "live_medium": live is not None and d["path"] == live,
             "free": free_regions(d["path"]) if d.get("pttype") else [],
@@ -162,14 +165,51 @@ def keymaps():
     return [{"layout": k, "description": v, "variants": variants.get(k, [])} for k, v in sorted(layouts.items())]
 
 
+def cpu():
+    """{"model": "...", "threads": n}"""
+    model = ""
+    try:
+        with open("/proc/cpuinfo") as f:
+            for line in f:
+                if line.startswith("model name"):
+                    model = re.sub(r"\s+", " ", line.split(":", 1)[1]).strip()
+                    break
+    except OSError:
+        pass
+    return {"model": model, "threads": os.cpu_count() or 1}
+
+
+GPU_VENDORS = {"0x10de": "nvidia", "0x1002": "amd", "0x8086": "intel"}
+
+
+def gpus():
+    """Display controllers (PCI class 03xx) as [{"vendor": "nvidia"|"amd"|"intel"|id, "device": id}]."""
+    found = []
+    base = "/sys/bus/pci/devices"
+    for dev in sorted(os.listdir(base)) if os.path.isdir(base) else []:
+        try:
+            with open(os.path.join(base, dev, "class")) as f:
+                if not f.read().startswith("0x03"):
+                    continue
+            with open(os.path.join(base, dev, "vendor")) as f:
+                vendor = f.read().strip()
+            with open(os.path.join(base, dev, "device")) as f:
+                device = f.read().strip()
+        except OSError:
+            continue
+        found.append({"vendor": GPU_VENDORS.get(vendor, vendor), "device": device})
+    return found
+
+
 def summary():
     import shutil
+    from . import requirements
     mem = 0
     with open("/proc/meminfo") as f:
         for line in f:
             if line.startswith("MemTotal:"):
                 mem = int(line.split()[1]) * 1024
-    return {
+    info = {
         "firmware": firmware({"firmware": "auto"}),
         "memory": mem,
         "disks": disks(),
@@ -177,3 +217,9 @@ def summary():
         "installer_medium": os.path.isdir("/run/live/medium"),
         "has_os_prober": shutil.which("os-prober") is not None,
     }
+    info["cpu"] = cpu()
+    info["gpus"] = gpus()
+    # The NVIDIA edition ships kiwi-nvidia (NVIDIA's driver repository)
+    info["nvidia_edition"] = os.path.exists("/etc/apt/sources.list.d/kiwi-nvidia.sources")
+    info["requirements"] = requirements.check(info)
+    return info

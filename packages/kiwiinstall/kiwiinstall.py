@@ -418,6 +418,40 @@ class Installer:
                 actions[sel]()
 
 
+def system_check():
+    """Show how this PC compares with the minimum and recommended requirements."""
+    req = probe.summary()["requirements"]
+    mark = {"recommended": "[ok]", "minimum": "[ ! ]", "below": "[ X ]", None: "[ - ]"}
+    lines = []
+    for it in req["items"]:
+        v, lvl = it["value"], it["level"]
+        if it["id"] == "cpu":
+            t = f"Processor threads: {v}" + ("" if lvl == "recommended" else f" ({it['recommended']}+ recommended)")
+        elif it["id"] == "memory":
+            t = f"Memory: {human(v)}" + ("" if lvl == "recommended" else f" ({human(it['recommended'])} recommended)")
+        elif it["id"] == "disk":
+            t = (f"Largest disk: {human(v)}" if v else "No disk found to install to") + (
+                "" if lvl == "recommended" else f" ({human(it['minimum'])} needed, {human(it['recommended'])} recommended)")
+        elif it["id"] == "ssd":
+            t = "Solid-state drive (SSD)" if v else "Hard disk: works, but an SSD is much faster"
+        elif it["id"] == "firmware":
+            t = "UEFI firmware" if v == "uefi" else "BIOS (legacy) firmware: supported, UEFI recommended"
+        elif it["id"] == "network":
+            t = "Internet connection" if v else "No internet connection (optional)"
+        elif it["id"] == "graphics":
+            if not it["nvidia"]:
+                continue
+            t = ("NVIDIA graphics: NVIDIA's driver is included" if it["nvidia_edition"]
+                 else "NVIDIA graphics: the NVIDIA edition of Kiwi Linux includes NVIDIA's driver")
+        else:
+            continue
+        lines.append(f"{mark[lvl]} {t}")
+    verdict = {"recommended": "Your PC meets the recommended requirements.",
+               "minimum": "Your PC meets the minimum requirements. Kiwi Linux will run, but some things may be slower.",
+               "below": "Your PC is below the minimum requirements. Installing may fail, or Kiwi Linux may run poorly."}
+    msg(verdict[req["overall"]] + "\n\n" + "\n".join(lines))
+
+
 def main():
     ap = argparse.ArgumentParser(prog="kiwiinstall", description="Kiwi Linux terminal installer")
     ap.add_argument("--config", help="start from this install.json")
@@ -449,6 +483,8 @@ def main():
         return 0 if not errs else 1
     if a.save_config:
         inst.install = lambda ask=True: (cfglib.save(inst.cfg, a.save_config), True)[1]
+    else:
+        system_check()
     return inst.run()
 
 

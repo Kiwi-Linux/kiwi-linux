@@ -1,3 +1,11 @@
+kiwi-install-core (0.1.2) unstable; urgency=medium
+
+  * requirements: minimum and recommended system requirements, and a check
+    that rates CPU, memory, disk, SSD and firmware against them.
+  * probe: report CPU, graphics cards, SSDs, the NVIDIA edition and the check.
+
+ -- Kiwi Linux Team <team@kiwi-linux.github.io>  Sun, 06 Dec 2026 11:46:51 +0200
+
 kiwi-install-core (0.1.1) unstable; urgency=medium
 
   * user.no_password: install an account without a password (empty login,
