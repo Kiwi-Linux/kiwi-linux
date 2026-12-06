@@ -115,6 +115,9 @@ p  { margin: 0 0 1em; }
 .btn-large { padding: 16px 32px; font-size: 1.1rem; }
 .btn-ghost { background: transparent; color: var(--link) !important; }
 .btn-ghost:hover { background: var(--accent-soft); border-color: var(--link); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.btn-icon { display: inline-flex; align-items: center; gap: 10px; }
+.btn-icon svg { flex: none; }
 
 /* Hero */
 .hero { padding: 88px 0 72px; }

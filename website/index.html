@@ -11,7 +11,7 @@
   <meta property="og:title" content="Kiwi Linux">
   <meta property="og:description" content="Debian-based desktop with KDE Plasma and a CachyOS BORE kernel.">
   <meta property="og:image" content="https://kiwi-linux.github.io/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
   <script>
     // Follow the system theme unless the visitor picked one (stored override).
     try {
@@ -138,8 +138,14 @@
       <img src="assets/kiwi-logo.svg" alt="" width="96" height="96">
       <h2>Get Kiwi Linux</h2>
       <p class="section-lead">Free and open source. Download the live ISO, write it to a USB stick, and boot.</p>
-      <a class="btn btn-large" href="https://sourceforge.net/projects/kiwilinux/files/latest/download">Download ISO</a>
-      <p class="note">GeForce GTX 16, RTX 20 or newer? Get the <a href="https://sourceforge.net/projects/kiwilinux/files/nvidia/">NVIDIA edition</a>, with NVIDIA's driver ready from the first boot.</p>
+      <div class="btn-row">
+        <a class="btn btn-large" href="https://sourceforge.net/projects/kiwilinux/files/latest/download">Download ISO</a>
+        <a class="btn btn-large btn-ghost btn-icon" href="https://sourceforge.net/projects/kiwilinux/files/nvidia/">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="6" width="20" height="11" rx="1.5"/><circle cx="15.5" cy="11.5" r="3"/><path d="M5.5 9.5h4M5.5 13.5h4M5 17v2.5M8 17v2.5M11 17v2.5"/></svg>
+          NVIDIA edition
+        </a>
+      </div>
+      <p class="note">NVIDIA edition: for GeForce GTX 16, RTX 20 and newer, with NVIDIA's driver ready from the first boot.</p>
       <p class="note">ISO images and checksums are hosted on <a href="https://sourceforge.net/projects/kiwilinux/files/">SourceForge</a>.</p>
     </div>
   </section>
