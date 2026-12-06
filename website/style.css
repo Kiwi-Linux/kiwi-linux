@@ -238,15 +238,18 @@ details p { color: var(--muted); margin: 12px 0 0; }
 
   /* Hover feedback */
   a, summary { transition: color .15s ease; }
+  /* Movement uses position (top), not transform: a transformed element's text is
+     drawn as an image and goes blurry between pixels on scaled displays. */
+  .btn, .card, .reveal, .hero-inner > div, .hero-mascot { position: relative; }
   .btn {
-    transition: background-color .15s ease, border-color .15s ease, color .15s ease, transform .15s ease;
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease, top .15s ease;
   }
-  .btn:hover { transform: translateY(-1px); }
-  .btn:active { transform: translateY(0); }
+  .btn:hover { top: -1px; }
+  .btn:active { top: 0; }
   .card {
-    transition: background-color .25s ease, border-color .2s ease, transform .2s ease;
+    transition: background-color .25s ease, border-color .2s ease, top .2s ease;
   }
-  .grid .card:hover { transform: translateY(-3px); border-color: var(--link); }
+  .grid .card:hover { top: -3px; border-color: var(--link); }
 
   /* Theme toggle icon turns as it swaps */
   .theme-toggle svg { transition: transform .35s ease; }
@@ -268,8 +271,8 @@ details p { color: var(--muted); margin: 12px 0 0; }
 
   /* Hero entrance on page load */
   @keyframes kiwi-fade-up {
-    from { opacity: 0; transform: translateY(16px); }
-    to   { opacity: 1; transform: none; }
+    from { opacity: 0; top: 16px; }
+    to   { opacity: 1; top: 0; }
   }
   .hero-inner > div  { animation: kiwi-fade-up .6s ease both; }
   .hero-mascot       { animation: kiwi-fade-up .7s ease .15s both; }
@@ -277,16 +280,16 @@ details p { color: var(--muted); margin: 12px 0 0; }
   /* Scroll reveal (classes added by script, so content shows without JS) */
   .reveal {
     opacity: 0;
-    transform: translateY(18px);
-    transition: opacity .6s ease, transform .6s ease;
+    top: 18px;
+    transition: opacity .6s ease, top .6s ease;
     transition-delay: var(--reveal-delay, 0s);
   }
-  .reveal.is-visible { opacity: 1; transform: none; }
+  .reveal.is-visible { opacity: 1; top: 0; }
   .card.reveal {
-    transition: opacity .6s ease var(--reveal-delay, 0s), transform .6s ease var(--reveal-delay, 0s),
+    transition: opacity .6s ease var(--reveal-delay, 0s), top .6s ease var(--reveal-delay, 0s),
                 background-color .25s ease, border-color .2s ease;
   }
-  .grid .card.reveal.is-visible:hover { transform: translateY(-3px); transition-delay: 0s; }
+  .grid .card.reveal.is-visible:hover { top: -3px; transition-delay: 0s; }
 }
 
 @media (prefers-reduced-motion: reduce) {
