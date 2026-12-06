@@ -183,7 +183,7 @@ tr:last-child td { border-bottom: 0; }
 .download .section-lead { margin-bottom: 28px; }
 
 /* FAQ */
-details { border-bottom: 1px solid var(--border); padding: 16px 0; }
+details { border-bottom: 1px solid var(--border); padding: 16px 0; box-sizing: border-box; }
 details:first-of-type { border-top: 1px solid var(--border); }
 summary {
   cursor: pointer; font-weight: 600;
@@ -200,7 +200,7 @@ summary::after {
   border-bottom: 2px solid currentColor;
   transform: rotate(45deg);
 }
-details[open] summary::after { transform: rotate(225deg); }
+details[open]:not(.is-closing) summary::after { transform: rotate(225deg); }
 summary:hover { color: var(--link); }
 details p { color: var(--muted); margin: 12px 0 0; }
 
@@ -259,16 +259,8 @@ details p { color: var(--muted); margin: 12px 0 0; }
     :root:not([data-theme="light"]) .theme-toggle svg { transform: rotate(-90deg); }
   }
 
-  /* FAQ: chevron turns, answer slides open (where supported) */
+  /* FAQ: chevron turns; the answer slides open and shut (script below the page) */
   summary::after { transition: transform .25s ease; }
-  details { interpolate-size: allow-keywords; }
-  details::details-content {
-    block-size: 0;
-    overflow: hidden;
-    opacity: 0;
-    transition: block-size .3s ease, opacity .3s ease, content-visibility .3s allow-discrete;
-  }
-  details[open]::details-content { block-size: auto; opacity: 1; }
 
   /* Hero entrance on page load */
   @keyframes kiwi-fade-up {

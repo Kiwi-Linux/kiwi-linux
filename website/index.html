@@ -11,7 +11,7 @@
   <meta property="og:title" content="Kiwi Linux">
   <meta property="og:description" content="Debian-based desktop with KDE Plasma and a CachyOS BORE kernel.">
   <meta property="og:image" content="https://kiwi-linux.github.io/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
   <script>
     // Follow the system theme unless the visitor picked one (stored override).
     try {
@@ -254,12 +254,51 @@
     else if (mq.addListener) mq.addListener(followSystem);
   })();
 
-  // FAQ: one answer open at a time. name="faq" does this natively; this covers older browsers.
-  document.querySelectorAll('details[name="faq"]').forEach(function (d, _, all) {
-    d.addEventListener("toggle", function () {
-      if (d.open) all.forEach(function (o) { if (o !== d && o.open) o.open = false; });
+  // FAQ: one answer open at a time, sliding open and shut in every browser.
+  // Without the script (or with reduced motion), name="faq" still keeps one open.
+  (function () {
+    var faq = Array.prototype.slice.call(document.querySelectorAll('details[name="faq"]'));
+    if (!faq.length || !Element.prototype.animate ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var MS = 300;
+    function slide(d, from, to, done) {
+      d.style.overflow = "hidden";
+      var a = d._anim = d.animate({ height: [from + "px", to + "px"] }, { duration: MS, easing: "ease" });
+      a.finished.then(function () {
+        if (d._anim !== a) return;     // replaced by a newer slide
+        d._anim = null; d.style.overflow = "";
+        if (done) done();
+      }, function () {});              // cancelled: the newer slide takes over
+    }
+    function stop(d) {
+      var h = d.offsetHeight;          // where it is now, mid-slide or not
+      if (d._anim) { var a = d._anim; d._anim = null; a.cancel(); }
+      return h;
+    }
+    function open(d) {
+      var from = stop(d);
+      d.classList.remove("is-closing");
+      d.open = true;
+      slide(d, from, d.offsetHeight);
+      var p = d.querySelector("p");
+      if (p) p.animate({ opacity: [0, 1] }, { duration: MS, easing: "ease" });
+    }
+    function close(d) {
+      var from = stop(d);
+      d.classList.add("is-closing");
+      d.open = false; var to = d.offsetHeight; d.open = true;   // measure the closed size
+      slide(d, from, to, function () { d.open = false; d.classList.remove("is-closing"); });
+    }
+    faq.forEach(function (d) {
+      d.removeAttribute("name");       // the script closes the others, with the slide
+      d.querySelector("summary").addEventListener("click", function (e) {
+        e.preventDefault();
+        if (d.open && !d.classList.contains("is-closing")) { close(d); return; }
+        faq.forEach(function (o) { if (o !== d && o.open && !o.classList.contains("is-closing")) close(o); });
+        open(d);
+      });
     });
-  });
+  })();
 
   // Scroll reveal: fade sections in once as they come into view.
   (function () {
