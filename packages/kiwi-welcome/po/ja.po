@@ -16,7 +16,9 @@ msgstr "Kiwi Welcome"
 
 #: data/org.kiwilinux.welcome.desktop:10
 msgid "welcome;setup;drivers;nvidia;branch;stable;testing;sid;kernel;"
-msgstr "ようこそ;セットアップ;ドライバー;ブランチ;カーネル;welcome;setup;drivers;nvidia;branch;stable;testing;sid;kernel;"
+msgstr ""
+"ようこそ;セットアップ;ドライバー;ブランチ;カーネ"
+"ル;welcome;setup;drivers;nvidia;branch;stable;testing;sid;kernel;"
 
 #: data/org.kiwilinux.welcome.desktop:4
 msgid "Welcome and setup"
@@ -24,94 +26,91 @@ msgstr "ようこそとセットアップ"
 
 #: data/org.kiwilinux.welcome.desktop:5
 msgid "Pick apps, install drivers, choose the Debian branch and kernel updates"
-msgstr "アプリの選択、ドライバーのインストール、Debian ブランチとカーネル更新の設定"
+msgstr ""
+"アプリの選択、ドライバーのインストール、Debian ブランチとカーネル更新の設定"
 
-#: kiwi_welcome/app.py:134
+#: kiwi_welcome/app.py:140
 msgid "Installing 1 app from Debian"
 msgstr "Debian から 1 個のアプリをインストール中"
 
-#: kiwi_welcome/app.py:135
+#: kiwi_welcome/app.py:141
 #, python-brace-format
 msgid "Installing {n} apps from Debian"
 msgstr "Debian から {n} 個のアプリをインストール中"
 
-#: kiwi_welcome/app.py:138
+#: kiwi_welcome/app.py:144
 msgid "Installing 1 app from Flathub"
 msgstr "Flathub から 1 個のアプリをインストール中"
 
-#: kiwi_welcome/app.py:139
+#: kiwi_welcome/app.py:145
 #, python-brace-format
 msgid "Installing {n} apps from Flathub"
 msgstr "Flathub から {n} 個のアプリをインストール中"
 
-#: kiwi_welcome/app.py:163
+#: kiwi_welcome/app.py:169
 msgid "Installing drivers"
 msgstr "ドライバーをインストール中"
 
-#: kiwi_welcome/app.py:193
+#: kiwi_welcome/app.py:199
 #, python-brace-format
 msgid "Running {running}, installed CachyOS {installed}"
 msgstr "実行中: {running}、インストール済み: CachyOS {installed}"
 
-#: kiwi_welcome/app.py:195
+#: kiwi_welcome/app.py:201
 #, python-brace-format
 msgid "Running {running}"
 msgstr "実行中: {running}"
 
-#: kiwi_welcome/app.py:199
+#: kiwi_welcome/app.py:205
 #, python-brace-format
 msgid "Switching to Debian {branch}"
 msgstr "Debian {branch} に切り替え中"
 
-#: kiwi_welcome/app.py:204
+#: kiwi_welcome/app.py:210
 msgid "Turning kernel updates on"
 msgstr "カーネルの更新をオンにしています"
 
-#: kiwi_welcome/app.py:204
+#: kiwi_welcome/app.py:210
 msgid "Turning kernel updates off"
 msgstr "カーネルの更新をオフにしています"
 
-#: kiwi_welcome/app.py:209 kiwi_welcome/app.py:288
+#: kiwi_welcome/app.py:215 kiwi_welcome/app.py:294
 msgid "Refreshing package lists"
 msgstr "パッケージリストを更新中"
 
-#: kiwi_welcome/app.py:210
+#: kiwi_welcome/app.py:216
 msgid "Updating Debian packages"
 msgstr "Debian パッケージを更新中"
 
-#: kiwi_welcome/app.py:212
+#: kiwi_welcome/app.py:218
 msgid "Updating Flatpak apps"
 msgstr "Flatpak アプリを更新中"
 
-#: kiwi_welcome/app.py:287
+#: kiwi_welcome/app.py:293
 msgid "Taking a snapshot"
 msgstr "スナップショットを作成中"
 
-#: kiwi_welcome/app.py:287
+#: kiwi_welcome/app.py:293
 msgid "Writing the new sources"
 msgstr "新しいソースを書き込み中"
 
-#: kiwi_welcome/app.py:289
+#: kiwi_welcome/app.py:295
 msgid "Upgrading the system (this can take a while)"
 msgstr "システムをアップグレード中 (時間がかかることがあります)"
 
-#: kiwi_welcome/app.py:316
+#: kiwi_welcome/app.py:322
 msgid "permission was not granted"
 msgstr "権限が与えられませんでした"
 
-#: kiwi_welcome/app.py:317
+#: kiwi_welcome/app.py:323
 #, python-brace-format
 msgid "{task} failed: {reason}"
 msgstr "{task}に失敗しました: {reason}"
 
-#: kiwi_welcome/app.py:318
+#: kiwi_welcome/app.py:324
 #, python-brace-format
 msgid "exit code {code}"
 msgstr "終了コード {code}"
-
-#: kiwi_welcome/apps.json:app
-msgid "Mozilla's long-term support browser."
-msgstr "Mozilla の長期サポート版ブラウザー。"
 
 #: kiwi_welcome/apps.json:app
 msgid "The latest Firefox, from Mozilla."
@@ -305,22 +304,31 @@ msgstr "開発"
 msgid "Tools"
 msgstr "ツール"
 
-#: kiwi_welcome/drivers.py:102
+#: kiwi_welcome/drivers.py:100
+msgid "Printer and scanner support"
+msgstr "プリンターとスキャナーのサポート"
+
+#: kiwi_welcome/drivers.py:101
+msgid "Drivers for most printers and scanners, and the printer settings page."
+msgstr ""
+"ほとんどのプリンターとスキャナーのドライバー、およびプリンター設定ページ。"
+
+#: kiwi_welcome/drivers.py:104
 msgid "Gaming tools"
 msgstr "ゲーム用ツール"
 
-#: kiwi_welcome/drivers.py:103
+#: kiwi_welcome/drivers.py:105
 msgid ""
 "GameMode (lets games ask for full CPU speed) and MangoHud (FPS overlay)."
 msgstr ""
 "GameMode (ゲームが CPU の全性能を要求できるようにする) と MangoHud (FPS 表"
 "示)。"
 
-#: kiwi_welcome/drivers.py:62
+#: kiwi_welcome/drivers.py:64
 msgid "NVIDIA graphics driver"
 msgstr "NVIDIA グラフィックスドライバー"
 
-#: kiwi_welcome/drivers.py:63
+#: kiwi_welcome/drivers.py:65
 #, python-brace-format
 msgid ""
 "For {device}. NVIDIA's own driver from Debian, built for your kernel. Needed "
@@ -329,53 +337,44 @@ msgstr ""
 "{device} 用。Debian が提供する NVIDIA 純正ドライバーを、お使いのカーネル向け"
 "にビルドします。3D 性能、CUDA、多くのゲームに必要です。"
 
-#: kiwi_welcome/drivers.py:69
+#: kiwi_welcome/drivers.py:71
 msgid "AMD graphics extras"
 msgstr "AMD グラフィックス追加機能"
 
-#: kiwi_welcome/drivers.py:70
+#: kiwi_welcome/drivers.py:72
 #, python-brace-format
 msgid "For {device}. Firmware, Vulkan and hardware video decoding."
 msgstr "{device} 用。ファームウェア、Vulkan、ハードウェア動画デコード。"
 
-#: kiwi_welcome/drivers.py:75
+#: kiwi_welcome/drivers.py:77
 msgid "Intel graphics extras"
 msgstr "Intel グラフィックス追加機能"
 
-#: kiwi_welcome/drivers.py:76
+#: kiwi_welcome/drivers.py:78
 #, python-brace-format
 msgid "For {device}. Vulkan and hardware video decoding."
 msgstr "{device} 用。Vulkan とハードウェア動画デコード。"
 
-#: kiwi_welcome/drivers.py:83
+#: kiwi_welcome/drivers.py:85
 msgid "Broadcom Wi-Fi driver"
 msgstr "Broadcom Wi-Fi ドライバー"
 
-#: kiwi_welcome/drivers.py:84
+#: kiwi_welcome/drivers.py:86
 #, python-brace-format
 msgid "For {device}. Only needed if Wi-Fi does not work yet."
 msgstr "{device} 用。Wi-Fi がまだ動かない場合にのみ必要です。"
 
-#: kiwi_welcome/drivers.py:90
+#: kiwi_welcome/drivers.py:92
 msgid "Intel processor updates"
 msgstr "Intel プロセッサーの更新"
 
-#: kiwi_welcome/drivers.py:91 kiwi_welcome/drivers.py:95
+#: kiwi_welcome/drivers.py:93 kiwi_welcome/drivers.py:97
 msgid "Microcode with fixes for stability and security problems in the CPU."
 msgstr "CPU の安定性とセキュリティの問題を修正するマイクロコード。"
 
-#: kiwi_welcome/drivers.py:94
+#: kiwi_welcome/drivers.py:96
 msgid "AMD processor updates"
 msgstr "AMD プロセッサーの更新"
-
-#: kiwi_welcome/drivers.py:98
-msgid "Printer and scanner support"
-msgstr "プリンターとスキャナーのサポート"
-
-#: kiwi_welcome/drivers.py:99
-msgid "Drivers for most printers and scanners, and the printer settings page."
-msgstr ""
-"ほとんどのプリンターとスキャナーのドライバー、およびプリンター設定ページ。"
 
 #: kiwi_welcome/qml/AppsPage.qml:13
 msgid "Pick your apps"

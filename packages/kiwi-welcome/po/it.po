@@ -24,94 +24,92 @@ msgstr "Benvenuto e configurazione"
 
 #: data/org.kiwilinux.welcome.desktop:5
 msgid "Pick apps, install drivers, choose the Debian branch and kernel updates"
-msgstr "Scegli le app, installa i driver, scegli il ramo di Debian e gli aggiornamenti del kernel"
+msgstr ""
+"Scegli le app, installa i driver, scegli il ramo di Debian e gli "
+"aggiornamenti del kernel"
 
-#: kiwi_welcome/app.py:134
+#: kiwi_welcome/app.py:140
 msgid "Installing 1 app from Debian"
 msgstr "Installazione di 1 app da Debian"
 
-#: kiwi_welcome/app.py:135
+#: kiwi_welcome/app.py:141
 #, python-brace-format
 msgid "Installing {n} apps from Debian"
 msgstr "Installazione di {n} app da Debian"
 
-#: kiwi_welcome/app.py:138
+#: kiwi_welcome/app.py:144
 msgid "Installing 1 app from Flathub"
 msgstr "Installazione di 1 app da Flathub"
 
-#: kiwi_welcome/app.py:139
+#: kiwi_welcome/app.py:145
 #, python-brace-format
 msgid "Installing {n} apps from Flathub"
 msgstr "Installazione di {n} app da Flathub"
 
-#: kiwi_welcome/app.py:163
+#: kiwi_welcome/app.py:169
 msgid "Installing drivers"
 msgstr "Installazione dei driver"
 
-#: kiwi_welcome/app.py:193
+#: kiwi_welcome/app.py:199
 #, python-brace-format
 msgid "Running {running}, installed CachyOS {installed}"
 msgstr "In uso: {running}; installato: CachyOS {installed}"
 
-#: kiwi_welcome/app.py:195
+#: kiwi_welcome/app.py:201
 #, python-brace-format
 msgid "Running {running}"
 msgstr "In uso: {running}"
 
-#: kiwi_welcome/app.py:199
+#: kiwi_welcome/app.py:205
 #, python-brace-format
 msgid "Switching to Debian {branch}"
 msgstr "Passaggio a Debian {branch}"
 
-#: kiwi_welcome/app.py:204
+#: kiwi_welcome/app.py:210
 msgid "Turning kernel updates on"
 msgstr "Attivazione degli aggiornamenti del kernel"
 
-#: kiwi_welcome/app.py:204
+#: kiwi_welcome/app.py:210
 msgid "Turning kernel updates off"
 msgstr "Disattivazione degli aggiornamenti del kernel"
 
-#: kiwi_welcome/app.py:209 kiwi_welcome/app.py:288
+#: kiwi_welcome/app.py:215 kiwi_welcome/app.py:294
 msgid "Refreshing package lists"
 msgstr "Aggiornamento degli elenchi dei pacchetti"
 
-#: kiwi_welcome/app.py:210
+#: kiwi_welcome/app.py:216
 msgid "Updating Debian packages"
 msgstr "Aggiornamento dei pacchetti Debian"
 
-#: kiwi_welcome/app.py:212
+#: kiwi_welcome/app.py:218
 msgid "Updating Flatpak apps"
 msgstr "Aggiornamento delle app Flatpak"
 
-#: kiwi_welcome/app.py:287
+#: kiwi_welcome/app.py:293
 msgid "Taking a snapshot"
 msgstr "Creazione di uno snapshot"
 
-#: kiwi_welcome/app.py:287
+#: kiwi_welcome/app.py:293
 msgid "Writing the new sources"
 msgstr "Scrittura delle nuove sorgenti"
 
-#: kiwi_welcome/app.py:289
+#: kiwi_welcome/app.py:295
 msgid "Upgrading the system (this can take a while)"
 msgstr "Aggiornamento del sistema (può richiedere un po' di tempo)"
 
-#: kiwi_welcome/app.py:316
+#: kiwi_welcome/app.py:322
 msgid "permission was not granted"
 msgstr "il permesso non è stato concesso"
 
-#: kiwi_welcome/app.py:317
+#: kiwi_welcome/app.py:323
 #, python-brace-format
 msgid "{task} failed: {reason}"
 msgstr "{task} non riuscito: {reason}"
 
-#: kiwi_welcome/app.py:318
+#: kiwi_welcome/app.py:324
 #, python-brace-format
 msgid "exit code {code}"
 msgstr "codice di uscita {code}"
-
-#: kiwi_welcome/apps.json:app
-msgid "Mozilla's long-term support browser."
-msgstr "Il browser di Mozilla con supporto esteso."
 
 #: kiwi_welcome/apps.json:app
 msgid "The latest Firefox, from Mozilla."
@@ -306,22 +304,32 @@ msgstr "Sviluppo"
 msgid "Tools"
 msgstr "Strumenti"
 
-#: kiwi_welcome/drivers.py:102
+#: kiwi_welcome/drivers.py:100
+msgid "Printer and scanner support"
+msgstr "Supporto per stampanti e scanner"
+
+#: kiwi_welcome/drivers.py:101
+msgid "Drivers for most printers and scanners, and the printer settings page."
+msgstr ""
+"Driver per la maggior parte di stampanti e scanner, e la pagina delle "
+"impostazioni della stampante."
+
+#: kiwi_welcome/drivers.py:104
 msgid "Gaming tools"
 msgstr "Strumenti per il gioco"
 
-#: kiwi_welcome/drivers.py:103
+#: kiwi_welcome/drivers.py:105
 msgid ""
 "GameMode (lets games ask for full CPU speed) and MangoHud (FPS overlay)."
 msgstr ""
 "GameMode (permette ai giochi di chiedere tutta la potenza della CPU) e "
 "MangoHud (indicatore FPS)."
 
-#: kiwi_welcome/drivers.py:62
+#: kiwi_welcome/drivers.py:64
 msgid "NVIDIA graphics driver"
 msgstr "Driver grafico NVIDIA"
 
-#: kiwi_welcome/drivers.py:63
+#: kiwi_welcome/drivers.py:65
 #, python-brace-format
 msgid ""
 "For {device}. NVIDIA's own driver from Debian, built for your kernel. Needed "
@@ -331,55 +339,45 @@ msgstr ""
 "kernel. Necessario per buone prestazioni 3D, CUDA e la maggior parte dei "
 "giochi."
 
-#: kiwi_welcome/drivers.py:69
+#: kiwi_welcome/drivers.py:71
 msgid "AMD graphics extras"
 msgstr "Extra grafici AMD"
 
-#: kiwi_welcome/drivers.py:70
+#: kiwi_welcome/drivers.py:72
 #, python-brace-format
 msgid "For {device}. Firmware, Vulkan and hardware video decoding."
 msgstr "Per {device}. Firmware, Vulkan e decodifica video hardware."
 
-#: kiwi_welcome/drivers.py:75
+#: kiwi_welcome/drivers.py:77
 msgid "Intel graphics extras"
 msgstr "Extra grafici Intel"
 
-#: kiwi_welcome/drivers.py:76
+#: kiwi_welcome/drivers.py:78
 #, python-brace-format
 msgid "For {device}. Vulkan and hardware video decoding."
 msgstr "Per {device}. Vulkan e decodifica video hardware."
 
-#: kiwi_welcome/drivers.py:83
+#: kiwi_welcome/drivers.py:85
 msgid "Broadcom Wi-Fi driver"
 msgstr "Driver Wi-Fi Broadcom"
 
-#: kiwi_welcome/drivers.py:84
+#: kiwi_welcome/drivers.py:86
 #, python-brace-format
 msgid "For {device}. Only needed if Wi-Fi does not work yet."
 msgstr "Per {device}. Serve solo se il Wi-Fi non funziona ancora."
 
-#: kiwi_welcome/drivers.py:90
+#: kiwi_welcome/drivers.py:92
 msgid "Intel processor updates"
 msgstr "Aggiornamenti del processore Intel"
 
-#: kiwi_welcome/drivers.py:91 kiwi_welcome/drivers.py:95
+#: kiwi_welcome/drivers.py:93 kiwi_welcome/drivers.py:97
 msgid "Microcode with fixes for stability and security problems in the CPU."
 msgstr ""
 "Microcodice con correzioni per problemi di stabilità e sicurezza della CPU."
 
-#: kiwi_welcome/drivers.py:94
+#: kiwi_welcome/drivers.py:96
 msgid "AMD processor updates"
 msgstr "Aggiornamenti del processore AMD"
-
-#: kiwi_welcome/drivers.py:98
-msgid "Printer and scanner support"
-msgstr "Supporto per stampanti e scanner"
-
-#: kiwi_welcome/drivers.py:99
-msgid "Drivers for most printers and scanners, and the printer settings page."
-msgstr ""
-"Driver per la maggior parte di stampanti e scanner, e la pagina delle "
-"impostazioni della stampante."
 
 #: kiwi_welcome/qml/AppsPage.qml:13
 msgid "Pick your apps"

@@ -70,6 +70,7 @@ class Backend(QObject):
             self._groups = json.load(f)["categories"]
         self._selected = set()
         self._catalog = None
+        self._icons = {}            # app ref -> icon URL from the catalog (filled in start())
         self._debs = installed_debs()
         self._flatpaks = installed_flatpaks()
         self._drivers = drivers.detect()
@@ -86,11 +87,20 @@ class Backend(QObject):
         self._catalogReady.connect(self.appsChanged)
 
     def start(self):
+        # Load the catalog and look up the app icons off the GUI thread; groups()
+        # is re-evaluated on every selection and must stay cheap.
         def work():
+            icons = {}
             try:
-                self._catalog = Catalog().load()
+                cat = Catalog().load()
+                for g in self._groups:
+                    for a in g["apps"]:
+                        v = cat.resolve(a["ref"], plain_debs=False)
+                        if v and v.get("icon") and not v["icon"].startswith("theme:"):
+                            icons[a["ref"]] = icon_url(v["icon"])
             except Exception:
-                self._catalog = None
+                cat = None
+            self._catalog, self._icons = cat, icons
             self._catalogReady.emit()
         threading.Thread(target=work, daemon=True).start()
 
@@ -105,11 +115,7 @@ class Backend(QObject):
         for g in self._groups:
             apps = []
             for a in g["apps"]:
-                icon = "image://theme/" + a.get("icon", "application-x-executable")
-                if self._catalog:
-                    v = self._catalog.resolve(a["ref"])
-                    if v and v.get("icon") and not v["icon"].startswith("theme:"):
-                        icon = icon_url(v["icon"])
+                icon = self._icons.get(a["ref"]) or "image://theme/" + a.get("icon", "application-x-executable")
                 apps.append({"name": a["name"], "ref": a["ref"], "summary": _(a["summary"]), "icon": icon,
                              "source": "Flathub" if a["ref"].startswith("flatpak:") else "Debian",
                              "installed": self._installed(a["ref"]), "selected": a["ref"] in self._selected})

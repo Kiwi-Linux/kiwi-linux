@@ -13,7 +13,7 @@ DISK=$ROOT/out/test/disk.img
 while [[ $# -gt 0 ]]; do
     case $1 in
         --bios) FW=bios;; --fs) FS=$2; shift;; --boot) BOOT=$2; shift;;
-        --encrypt) ENC=true;; --no-password) NOPW=true;; --iso) ISO=$2; shift;; --disk) DISK=$2; shift;;
+        --encrypt) ENC=true;; --no-password) NOPW=true;; --iso) ISO=$(realpath "$2"); shift;; --disk) DISK=$2; shift;;
         *) echo "unknown option $1" >&2; exit 2;;
     esac; shift
 done

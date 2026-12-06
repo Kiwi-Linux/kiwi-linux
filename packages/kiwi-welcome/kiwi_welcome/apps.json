@@ -4,8 +4,7 @@
     {
       "id": "web", "name": "Web browsers", "icon": "applications-internet",
       "apps": [
-        {"name": "Firefox ESR", "ref": "apt:firefox-esr", "summary": "Mozilla's long-term support browser.", "icon": "firefox-esr"},
-        {"name": "Firefox", "ref": "flatpak:org.mozilla.firefox", "summary": "The latest Firefox, from Mozilla.", "icon": "firefox"},
+        {"name": "Firefox", "ref": "apt:firefox", "summary": "The latest Firefox, from Mozilla.", "icon": "firefox"},
         {"name": "Chromium", "ref": "apt:chromium", "summary": "The open-source base of Google Chrome.", "icon": "chromium"},
         {"name": "Brave", "ref": "flatpak:com.brave.Browser", "summary": "Chromium-based browser that blocks ads.", "icon": "brave-browser"},
         {"name": "Google Chrome", "ref": "flatpak:com.google.Chrome", "summary": "Google's browser.", "icon": "google-chrome"}

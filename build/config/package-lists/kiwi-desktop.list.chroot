@@ -33,7 +33,7 @@ gwenview
 kde-spectacle
 kcalc
 partitionmanager
-firefox-esr
+# Firefox: installed from Mozilla's repository by hooks/normal/0450-kiwi-firefox
 
 # --- Audio, network, hardware
 pipewire-audio

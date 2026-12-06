@@ -1,0 +1,7 @@
+# Mozilla's Debian repository: Firefox as Mozilla releases it (not Debian's
+# Firefox ESR). Only the firefox package comes from it (preferences.d/kiwi-mozilla).
+Types: deb
+URIs: https://packages.mozilla.org/apt
+Suites: mozilla
+Components: main
+Signed-By: /usr/share/keyrings/kiwi-mozilla-archive-keyring.gpg

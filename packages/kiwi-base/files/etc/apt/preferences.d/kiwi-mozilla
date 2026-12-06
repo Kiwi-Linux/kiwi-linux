@@ -1,0 +1,8 @@
+# Firefox from Mozilla's repository; nothing else (ESR, beta, nightly) from it.
+Package: firefox
+Pin: origin packages.mozilla.org
+Pin-Priority: 600
+
+Package: *
+Pin: origin packages.mozilla.org
+Pin-Priority: -1

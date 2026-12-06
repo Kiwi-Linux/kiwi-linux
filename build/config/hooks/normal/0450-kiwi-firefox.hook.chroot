@@ -1,0 +1,10 @@
+#!/bin/sh
+# Firefox as Mozilla releases it, from Mozilla's repository (set up by kiwi-base,
+# pinned to the firefox package), instead of Debian's Firefox ESR.
+set -e
+export DEBIAN_FRONTEND=noninteractive
+apt-get update
+apt-get install -y firefox
+if dpkg -s firefox-esr >/dev/null 2>&1; then apt-get purge -y firefox-esr; fi
+dpkg-query -W -f='${Package} ${Version}\n' firefox
+apt-get clean
