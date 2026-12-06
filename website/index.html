@@ -260,7 +260,7 @@
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     var items = document.querySelectorAll(
       ".section h2, .section-lead, .grid .card, .table-wrap, .note, " +
-      ".two-col > *, .download > img, .download .btn, details, .shots figure"
+      ".two-col > *, .download > img, .download .btn-row, details, .shots figure"
     );
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
