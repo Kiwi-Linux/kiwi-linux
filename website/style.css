@@ -72,6 +72,14 @@ p  { margin: 0 0 1em; }
   background: var(--bg);
   border-bottom: 1px solid var(--border);
 }
+/* Frosted bar: the page shows through, softly blurred (solid where blur is unsupported) */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nav {
+    background: color-mix(in srgb, var(--bg) 78%, transparent);
+    -webkit-backdrop-filter: saturate(1.5) blur(12px);
+    backdrop-filter: saturate(1.5) blur(12px);
+  }
+}
 .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
 .brand {
   display: flex; align-items: center; gap: 10px;
