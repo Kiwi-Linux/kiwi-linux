@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import QtQuick.Controls.impl
 
 ApplicationWindow {
     id: win
@@ -14,11 +15,11 @@ ApplicationWindow {
     readonly property color accent: "#5A8F29"
     readonly property color accentDark: "#1E4D2B"
     readonly property var pages: [
-        { id: "welcome", name: qsTr("Welcome"), icon: "kiwi-mascot" },
-        { id: "apps", name: qsTr("Apps"), icon: "applications-other" },
-        { id: "drivers", name: qsTr("Drivers"), icon: "preferences-system" },
+        { id: "welcome", name: qsTr("Welcome"), icon: "go-home" },
+        { id: "apps", name: qsTr("Apps"), icon: "view-list-icons" },
+        { id: "drivers", name: qsTr("Drivers"), icon: "show-gpu-effects" },
         { id: "system", name: qsTr("Updates"), icon: "update-none" },
-        { id: "done", name: qsTr("All set"), icon: "dialog-ok" }
+        { id: "done", name: qsTr("All set"), icon: "checkmark" }
     ]
     property int page: Math.max(0, pages.findIndex(p => p.id === startPage))
 
@@ -49,18 +50,31 @@ ApplicationWindow {
                 Repeater {
                     model: win.pages
                     delegate: ItemDelegate {
+                        id: nav
+                        readonly property bool current: index === win.page
                         Layout.fillWidth: true
                         onClicked: win.page = index
                         background: Rectangle {
                             radius: 6
-                            color: index === win.page ? Qt.rgba(1, 1, 1, 0.14) : (parent.hovered ? Qt.rgba(1, 1, 1, 0.06) : "transparent")
+                            color: nav.current ? Qt.rgba(1, 1, 1, 0.14) : (nav.hovered ? Qt.rgba(1, 1, 1, 0.06) : "transparent")
                         }
-                        contentItem: Label {
-                            text: modelData.name
-                            color: index === win.page ? "white" : "#c4dcc9"
-                            font.bold: index === win.page
-                            font.pixelSize: 14
-                            leftPadding: 6
+                        // same as Kiwi Orchard's sidebar
+                        contentItem: RowLayout {
+                            spacing: 10
+                            IconImage {
+                                Layout.leftMargin: 6
+                                name: modelData.icon
+                                sourceSize.width: 18; sourceSize.height: 18
+                                color: nav.current ? "white" : "#c4dcc9"
+                            }
+                            Label {
+                                Layout.fillWidth: true
+                                text: modelData.name
+                                color: nav.current ? "white" : "#c4dcc9"
+                                font.bold: nav.current
+                                font.pixelSize: 14
+                                elide: Text.ElideRight
+                            }
                         }
                     }
                 }
