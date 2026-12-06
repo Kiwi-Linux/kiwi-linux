@@ -1,0 +1,34 @@
+name: Website
+description: "kiwi-linux.github.io: wrong text, broken links, layout problems."
+labels: [website]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is this?
+      options:
+        - Something is broken
+        - An idea or request
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, or what would you like?
+      description: A clear description. Screenshots help.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: For problems. What did you do, and what did you expect to happen?
+      placeholder: |
+        1. 
+        2. 
+        3. 
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: Firefox 161 on a phone

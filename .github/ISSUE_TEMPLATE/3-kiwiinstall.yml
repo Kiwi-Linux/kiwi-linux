@@ -1,0 +1,54 @@
+name: kiwiinstall
+description: "The terminal installer."
+labels: [kiwiinstall]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is this?
+      options:
+        - Something is broken
+        - An idea or request
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, or what would you like?
+      description: A clear description. Screenshots help.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: For problems. What did you do, and what did you expect to happen?
+      placeholder: |
+        1. 
+        2. 
+        3. 
+  - type: input
+    id: version
+    attributes:
+      label: Kiwi Linux version
+      description: "The ISO file name, or `grep VERSION= /etc/os-release`."
+    validations:
+      required: true
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Edition
+      options:
+        - Standard
+        - NVIDIA edition
+  - type: textarea
+    id: hardware
+    attributes:
+      label: Computer
+      description: Model, or CPU and graphics card. Say if it is a virtual machine.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: "Before you reboot, `/var/log/kiwi-install.log` from the live session. If you used a saved config file, add it too (remove any passwords)."
+      render: text

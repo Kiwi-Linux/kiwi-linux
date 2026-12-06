@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and help
+    url: https://github.com/Kiwi-Linux/kiwi-linux/discussions
+    about: Ask how to do something, or talk with other Kiwi Linux users.
