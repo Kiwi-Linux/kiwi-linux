@@ -26,7 +26,7 @@ jobs:
         run: |
           # the newest run of each branch or tag; a newer build replaces an older failed one
           runs=$(gh run list -w iso.yml -L 30 --json databaseId,headBranch,status,conclusion,attempt,createdAt --jq '
-            group_by(.headBranch)[] | max_by(.createdAt)
+            [.[] | select(.conclusion != "cancelled")] | group_by(.headBranch)[] | max_by(.createdAt)
             | select(.status == "completed" and .conclusion == "failure" and .attempt < 45)
             | select((now - (.createdAt | fromdate)) < 13 * 86400) | .databaseId')
           [[ -n $runs ]] || { echo "Nothing to upload."; exit 0; }
