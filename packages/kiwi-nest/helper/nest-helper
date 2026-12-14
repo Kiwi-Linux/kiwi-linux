@@ -1,0 +1,548 @@
+#!/usr/bin/python3
+"""nest-helper: the root half of Kiwi Nest, started through pkexec.
+
+  nest-helper restore N            put the whole system back to snapshot N
+  nest-helper restore-files N      put single files back (a JSON list of paths on stdin)
+  nest-helper configure KEY=VALUE  change how many snapshots are kept
+  nest-helper storage              how much space each snapshot uses by itself
+  nest-helper scrub                read the whole disk and check it for errors
+                                   ("cancel" on stdin stops it)
+
+Prints one JSON object per line: {"type": "progress", "percent": 42, "text": "..."},
+{"type": "log" | "error", "message": "..."}, {"type": "result", ...}, {"type": "done"}.
+
+How a restore works. Kiwi installs keep the system in the Btrfs subvolume @ and the
+snapshots in @snapshots. A writable copy of the snapshot takes the place of @, so the
+running system keeps working untouched until the restart. Home, logs and caches have
+their own subvolumes and stay as they are.
+
+Kernels need care, because two setups keep them where snapshots don't reach:
+  * GRUB with a separate /boot (encrypted installs): kernels the restored system has no
+    modules for move to /boot/kiwi-nest, and come back when a later restore needs them;
+  * systemd-boot: entries on the EFI partition are made again from the restored system.
+If the boot step fails, @ is swapped back and nothing has changed.
+"""
+import ctypes
+import glob
+import json
+import os
+import re
+import select
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+
+NEW, OLD = "@nest-new", "@nest-old"
+ENV = dict(os.environ, LC_ALL="C", PATH="/usr/sbin:/usr/bin:/sbin:/bin", DEBIAN_FRONTEND="noninteractive")
+LIMITS = {"NUMBER_LIMIT": 100, "NUMBER_LIMIT_IMPORTANT": 100, "TIMELINE_LIMIT_HOURLY": 48,
+          "TIMELINE_LIMIT_DAILY": 60, "TIMELINE_LIMIT_WEEKLY": 52, "TIMELINE_LIMIT_MONTHLY": 24}
+
+
+class Failure(Exception):
+    pass
+
+
+def emit(kind, **kw):
+    try:
+        print(json.dumps({"type": kind, **kw}), flush=True)
+    except BrokenPipeError:              # the window was closed: finish the work anyway
+        sys.stdout = open(os.devnull, "w")
+
+
+def step(percent, text):
+    emit("progress", percent=percent, text=text)
+
+
+def log(text):
+    emit("log", message=text)
+
+
+def run(cmd, check=True, **kw):
+    r = subprocess.run(cmd, capture_output=True, text=True, env=ENV, stdin=subprocess.DEVNULL, **kw)
+    if check and r.returncode:
+        tail = " ".join((r.stderr or r.stdout).split()[-40:])
+        raise Failure(f"{os.path.basename(cmd[0])} failed: {tail}")
+    return r
+
+
+# --- the disk layout -----------------------------------------------------------------
+
+def fstab(path="/etc/fstab"):
+    """{mount point: (device, filesystem, options)}"""
+    res = {}
+    with open(path) as f:
+        for line in f:
+            p = line.split("#", 1)[0].split()
+            if len(p) >= 4:
+                res[p[1]] = (p[0], p[2], p[3].split(","))
+    return res
+
+
+def subvol_of(opts):
+    return next((o.split("=", 1)[1].strip("/") for o in opts if o.startswith("subvol=")), "")
+
+
+def running_root():
+    """(filesystem, subvolume) the running system was started from."""
+    r = json.loads(run(["findmnt", "-J", "-o", "FSTYPE,FSROOT", "/"]).stdout)["filesystems"][0]
+    return r["fstype"], r["fsroot"].strip("/")
+
+
+class Layout:
+    def __init__(self):
+        tab = fstab()
+        self.dev, fs, opts = tab.get("/", ("", "", []))
+        self.root = subvol_of(opts)
+        snaps = tab.get("/.snapshots")
+        if fs != "btrfs" or not self.root or not snaps or not subvol_of(snaps[2]):
+            raise Failure("this system does not use Kiwi's Btrfs layout, so it can't be restored from a snapshot")
+        self.snaps = subvol_of(snaps[2])
+        self.boot = tab.get("/boot")               # None: kernels are inside the snapshots
+        self.esp = tab.get("/boot/efi")
+
+
+class Mounts:
+    """Mounts that go away again, in reverse order."""
+
+    def __init__(self):
+        self.base = tempfile.mkdtemp(prefix="kiwi-nest-", dir="/run")
+        self.done = []
+
+    def mount(self, args, where):
+        os.makedirs(where, exist_ok=True)
+        run(["mount", *args, where])
+        self.done.append(where)
+        return where
+
+    def drop(self, upto=0):
+        while len(self.done) > upto:
+            m = self.done.pop()
+            if run(["umount", m], check=False).returncode:
+                run(["umount", "-l", m], check=False)
+
+    def close(self):
+        self.drop()
+        shutil.rmtree(self.base, ignore_errors=True) if not os.path.ismount(self.base) else None
+
+
+def enter(m, lay, name):
+    """Mount the system in subvolume `name` with everything a chroot needs."""
+    t = m.mount(["-o", f"subvol={lay.root}", lay.dev], os.path.join(m.base, name))
+    m.mount(["-o", f"subvol={lay.snaps}", lay.dev], t + "/.snapshots")
+    for mp, ent in (("/boot", lay.boot), ("/boot/efi", lay.esp)):
+        if ent:
+            if os.path.ismount(mp):
+                m.mount(["--bind", mp], t + mp)
+            else:
+                m.mount(["-t", ent[1], ent[0]], t + mp)
+    for d in ("/dev", "/proc", "/sys", "/run"):
+        m.mount(["--bind", d], t + d)
+    if os.path.ismount("/dev/pts"):
+        m.mount(["--bind", "/dev/pts"], t + "/dev/pts")
+    if os.path.isdir("/sys/firmware/efi/efivars") and os.path.ismount("/sys/firmware/efi/efivars"):
+        m.mount(["--bind", "/sys/firmware/efi/efivars"], t + "/sys/firmware/efi/efivars")
+    return t
+
+
+# --- kernels --------------------------------------------------------------------------
+
+def module_versions(root):
+    return {os.path.basename(os.path.dirname(d)) for d in glob.glob(f"{root}/usr/lib/modules/*/kernel")}
+
+
+def images(directory):
+    return {os.path.basename(f)[len("vmlinuz-"):] for f in glob.glob(f"{directory}/vmlinuz-*")}
+
+
+def stash_dir(t):
+    return t + "/boot/kiwi-nest"
+
+
+def boot_files(directory, ver):
+    return [f for f in (f"{directory}/{n}-{ver}" for n in ("vmlinuz", "initrd.img", "config", "System.map"))
+            if os.path.exists(f)]
+
+
+def uses_systemd_boot(t):
+    return os.path.exists(t + "/boot/efi/loader/loader.conf") and not os.path.exists(t + "/boot/grub/grub.cfg")
+
+
+def entry_token(t):
+    """The name kernel-install files this system's kernels under on the EFI partition."""
+    for path in ("/etc/kernel/entry-token", "/etc/machine-id"):
+        try:
+            with open(t + path) as f:
+                token = f.read().strip()
+        except OSError:
+            continue
+        if token and "/" not in token:
+            return token
+    raise Failure("the snapshot has no machine ID")
+
+
+def usable_kernels(snap, lay):
+    """Kernels that can start the system in directory `snap`."""
+    have = module_versions(snap)
+    if lay.boot:
+        return have & (images("/boot") | images("/boot/kiwi-nest"))
+    return have & images(snap + "/boot")
+
+
+def make_bootable(t, lay):
+    """Make the boot loader start the system mounted at t."""
+    have = module_versions(t)
+    if uses_systemd_boot(t):
+        kernels = sorted(have & images(t + "/boot"))
+        if not kernels:
+            raise Failure("no kernel matches this snapshot")
+        for ver in kernels:
+            log(f"boot entry for kernel {ver}")
+            cmd = ["chroot", t, "kernel-install", "add", ver, f"/boot/vmlinuz-{ver}"]
+            if os.path.exists(f"{t}/boot/initrd.img-{ver}"):
+                cmd.append(f"/boot/initrd.img-{ver}")
+            run(cmd)
+        for d in glob.glob(f"{t}/boot/efi/{entry_token(t)}/*/"):
+            ver = os.path.basename(d.rstrip("/"))
+            if ver not in have and os.path.exists(d + "linux"):
+                log(f"removing the boot entry of kernel {ver}")
+                run(["chroot", t, "kernel-install", "remove", ver])
+        return
+    if lay.boot:
+        stash = stash_dir(t)
+        os.makedirs(stash, exist_ok=True)
+        for ver in images(stash) & have:
+            for f in boot_files(stash, ver):
+                shutil.move(f, t + "/boot/" + os.path.basename(f))
+        for ver in images(t + "/boot") - have:
+            log(f"setting kernel {ver} aside: the snapshot doesn't have its modules")
+            for f in boot_files(t + "/boot", ver):
+                shutil.move(f, stash + "/" + os.path.basename(f))
+        kernels = sorted(images(t + "/boot") & have)
+        if not kernels:
+            raise Failure("no kernel matches this snapshot")
+        for ver in kernels:                # modules in the initramfs must match the restored system
+            log(f"rebuilding the initramfs of kernel {ver}")
+            run(["chroot", t, "update-initramfs", "-c" if not os.path.exists(f"{t}/boot/initrd.img-{ver}")
+                 else "-u", "-k", ver])
+    run(["chroot", t, "update-grub"])
+
+
+# --- restore --------------------------------------------------------------------------
+
+def exchange(a, b):
+    """Swap two names in one step, so there is never a moment without a system."""
+    libc = ctypes.CDLL(None, use_errno=True)
+    if libc.renameat2(-100, a.encode(), -100, b.encode(), 2) != 0:
+        e = ctypes.get_errno()
+        raise Failure(f"could not swap the system: {os.strerror(e)}")
+
+
+def delete_subvol(path):
+    if os.path.isdir(path):
+        run(["btrfs", "subvolume", "delete", path])
+
+
+def save_current(lay, m, live, description):
+    args = ["-c", "root", "create", "--type", "single", "--cleanup-algorithm", "number", "--print-number",
+            "--description", description]
+    if live:
+        return run(["snapper", *args]).stdout.strip()
+    # started from a snapshot: save the installed system, not the one that is running
+    n = len(m.done)
+    t = enter(m, lay, "current")
+    try:
+        return run(["chroot", t, "snapper", "--no-dbus", *args]).stdout.strip()
+    finally:
+        m.drop(n)
+
+
+FINISH_UNIT = """[Unit]
+Description=Kiwi Nest: remove the system that a snapshot replaced
+After=display-manager.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh /var/lib/kiwi-nest/finish.sh
+
+[Install]
+WantedBy=multi-user.target
+"""
+# Lives in the restored system, so it works even if Kiwi Nest wasn't installed back then.
+FINISH = """#!/bin/sh
+# Written by Kiwi Nest. Runs once, after the restored system has started.
+[ "$(findmnt -no FSROOT /)" = "/@ROOT@" ] || exit 0
+d=$(mktemp -d /run/kiwi-nest-XXXXXX) || exit 1
+if mount -o subvolid=5 "@DEV@" "$d"; then
+    [ ! -d "$d/@OLD@" ] || btrfs subvolume delete "$d/@OLD@"
+    umount "$d"
+fi
+rmdir "$d"
+rm -f /etc/systemd/system/multi-user.target.wants/kiwi-nest-finish.service \\
+      /etc/systemd/system/kiwi-nest-finish.service /var/lib/kiwi-nest/finish.sh
+"""
+
+
+def write(path, text):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w") as f:
+        f.write(text)
+
+
+def add_finish_job(new, lay):
+    write(new + "/var/lib/kiwi-nest/finish.sh", FINISH.replace("@ROOT@", lay.root)
+          .replace("@DEV@", lay.dev).replace("@OLD@", OLD))
+    unit = new + "/etc/systemd/system/kiwi-nest-finish.service"
+    write(unit, FINISH_UNIT)
+    link = new + "/etc/systemd/system/multi-user.target.wants/kiwi-nest-finish.service"
+    os.makedirs(os.path.dirname(link), exist_ok=True)
+    if not os.path.lexists(link):
+        os.symlink("/etc/systemd/system/kiwi-nest-finish.service", link)
+
+
+def keep_grub_modules(old, new):
+    """GRUB's boot sector and its modules must be the same version, and the boot sector stays."""
+    for plat in glob.glob(old + "/boot/grub/*-*"):
+        if os.path.exists(plat + "/normal.mod"):
+            dst = new + "/boot/grub/" + os.path.basename(plat)
+            shutil.rmtree(dst, ignore_errors=True)
+            shutil.copytree(plat, dst)
+
+
+def move_nested(old, new):
+    """Subvolumes inside the old system (containers, virtual machines) aren't part of a snapshot."""
+    out = run(["btrfs", "subvolume", "list", "-o", old]).stdout
+    prefix = os.path.basename(old) + "/"
+    for line in out.splitlines():
+        path = line.split(" path ", 1)[-1]
+        if not path.startswith(prefix):
+            continue
+        rel = path[len(prefix):]
+        src, dst = f"{old}/{rel}", f"{new}/{rel}"
+        try:
+            if os.path.isdir(dst):
+                os.rmdir(dst)              # only the empty placeholder
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            os.rename(src, dst)
+            log(f"kept /{rel}")
+        except OSError as e:
+            log(f"left /{rel} in the old system: {e.strerror}")
+
+
+def backup_boot(lay, where):
+    if lay.boot:
+        os.makedirs(where)
+        for f in glob.glob("/boot/initrd.img-*") + glob.glob("/boot/grub/grub.cfg"):
+            shutil.copy2(f, where)
+
+
+def restore(number):
+    lay = Layout()
+    fs, sub = running_root()
+    live = fs == "btrfs" and sub == lay.root
+    if not live and fs != "overlay":
+        raise Failure("a restore is already waiting. Restart the computer first.")
+    if lay.boot and not os.path.ismount("/boot"):
+        raise Failure("/boot is not mounted")
+    m = Mounts()
+    try:
+        top = m.mount(["-o", "subvolid=5", lay.dev], m.base + "/top")
+        snap = f"{top}/{lay.snaps}/{number}/snapshot"
+        root, new, old = f"{top}/{lay.root}", f"{top}/{NEW}", f"{top}/{OLD}"
+        if not os.path.isfile(snap + "/etc/fstab") or not os.path.isdir(snap + "/usr/lib/systemd"):
+            raise Failure(f"snapshot {number} does not contain a complete system")
+        if subvol_of(fstab(snap + "/etc/fstab").get("/", ("", "", []))[2]) != lay.root:
+            raise Failure(f"snapshot {number} is from a different disk layout")
+        if not usable_kernels(snap, lay):
+            raise Failure(f"none of the kernels on this computer fits snapshot {number}, so it could not start")
+
+        step(5, "Saving the current system as a snapshot")
+        saved = save_current(lay, m, live, f"kiwi-nest: before restoring {number}")
+        log(f"current system saved as snapshot {saved}")
+
+        step(20, "Copying the snapshot")
+        delete_subvol(new)
+        delete_subvol(old)
+        run(["btrfs", "subvolume", "snapshot", snap, new])
+        add_finish_job(new, lay)
+        if not lay.boot:
+            keep_grub_modules(root, new)
+        backup = os.path.join(root, "var/tmp", f"kiwi-nest-{int(time.time())}")
+        backup_boot(lay, backup)
+
+        step(40, "Putting the snapshot in place")
+        exchange(root, new)                # `new` is the old system now
+        mounted = len(m.done)
+        try:
+            step(50, "Preparing the boot menu")
+            make_bootable(enter(m, lay, "restored"), lay)
+        except BaseException:
+            log("the boot menu could not be prepared, going back")
+            m.drop(mounted)
+            exchange(root, new)
+            undo_boot(lay, m, backup)
+            m.drop(mounted)
+            delete_subvol(new)
+            raise
+        m.drop(mounted)
+        os.rename(new, old)
+        shutil.rmtree(f"{old}/var/tmp/{os.path.basename(backup)}", ignore_errors=True)
+        step(90, "Finishing")
+        move_nested(old, root)
+        run(["btrfs", "filesystem", "sync", top], check=False)
+        emit("result", saved=saved)
+    finally:
+        m.close()
+
+
+def undo_boot(lay, m, backup):
+    """After a failed restore: the boot files of the system that stays."""
+    try:
+        t = enter(m, lay, "back")
+        if uses_systemd_boot(t):
+            make_bootable(t, lay)
+        elif lay.boot:
+            have = module_versions(t)
+            for ver in images(stash_dir(t)) & have:
+                for f in boot_files(stash_dir(t), ver):
+                    shutil.move(f, t + "/boot/" + os.path.basename(f))
+            for f in glob.glob(backup + "/initrd.img-*"):
+                shutil.copy2(f, t + "/boot/")
+            if os.path.exists(backup + "/grub.cfg"):
+                shutil.copy2(backup + "/grub.cfg", t + "/boot/grub/grub.cfg")
+        shutil.rmtree(backup, ignore_errors=True)
+    except Exception as e:
+        log(f"could not put the boot files back: {e}")
+
+
+def restore_files(number, paths):
+    if not paths or not all(isinstance(p, str) and p.startswith("/") and "\n" not in p and "\0" not in p
+                            and os.path.normpath(p) == p for p in paths):
+        raise Failure("no valid files were chosen")
+    step(10, "Saving the current system as a snapshot")
+    saved = run(["snapper", "-c", "root", "create", "--type", "single", "--cleanup-algorithm", "number",
+                 "--print-number", "--description",
+                 f"kiwi-nest: before restoring files from {number}"]).stdout.strip()
+    for i in range(0, len(paths), 200):
+        step(20 + 75 * i // len(paths), "Restoring files")
+        run(["snapper", "-c", "root", "undochange", f"{number}..0", *paths[i:i + 200]])
+    emit("result", saved=saved, files=len(paths))
+
+
+# --- settings and storage ----------------------------------------------------------------
+
+def configure(pairs):
+    vals = {}
+    for p in pairs:
+        k, _, v = p.partition("=")
+        if k == "TIMELINE_CREATE" and v in ("yes", "no"):
+            vals[k] = v
+        elif k in LIMITS and v.isdigit() and int(v) <= LIMITS[k]:
+            vals[k] = v
+        else:
+            raise Failure(f"not a valid setting: {p}")
+    if not vals:
+        raise Failure("nothing to change")
+    run(["snapper", "-c", "root", "set-config", *(f"{k}={v}" for k, v in vals.items())])
+    if "TIMELINE_CREATE" in vals:
+        run(["systemctl", "enable" if vals["TIMELINE_CREATE"] == "yes" else "disable", "--now",
+             "snapper-timeline.timer"])
+    run(["systemctl", "enable", "--now", "snapper-cleanup.timer"])
+
+
+def storage():
+    dirs = sorted(glob.glob("/.snapshots/*/snapshot"), key=lambda p: int(p.split("/")[2]))
+    res = {}
+    for i, d in enumerate(dirs):
+        step(100 * i // max(1, len(dirs)), "Measuring snapshots")
+        r = run(["btrfs", "filesystem", "du", "-s", "--raw", d], check=False)
+        f = r.stdout.splitlines()[-1].split() if r.stdout.strip() else []
+        if len(f) >= 3 and f[1].isdigit():
+            res[d.split("/")[2]] = int(f[1])
+    emit("result", exclusive=res)
+
+
+def scrub_status():
+    out = run(["btrfs", "scrub", "status", "--raw", "/"], check=False).stdout
+    res = {}
+    for key, rx in (("total", r"Total to scrub:\s+(\d+)"), ("done", r"Bytes scrubbed:\s+(\d+)"),
+                    ("status", r"Status:\s+(\w+)")):
+        g = re.search(rx, out)
+        res[key] = (int(g.group(1)) if g.group(1).isdigit() else g.group(1)) if g else 0
+    err = re.search(r"Error summary:\s+(.*)", out)
+    res["errors"] = "" if not err or "no errors" in err.group(1) else err.group(1).strip()
+    counts = dict(re.findall(r"(\w+)=(\d+)", res["errors"]))
+    fixed = re.search(r"Corrected:\s+(\d+)", out)
+    bad = re.search(r"Uncorrectable:\s+(\d+)", out)
+    res["corrected"] = int(fixed.group(1)) if fixed else 0
+    res["uncorrectable"] = int(bad.group(1)) if bad else 0
+    res["found"] = sum(int(v) for v in counts.values())
+    return res
+
+
+def scrub():
+    step(0, "Checking the disk")
+    p = subprocess.Popen(["btrfs", "scrub", "start", "-B", "/"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                         stdin=subprocess.DEVNULL, env=ENV, text=True)
+    cancelled, watch = False, True
+    while p.poll() is None:
+        if watch and select.select([sys.stdin], [], [], 1)[0]:
+            line = sys.stdin.readline()
+            if line.strip() == "cancel":
+                cancelled = True
+                run(["btrfs", "scrub", "cancel", "/"], check=False)
+            elif not line:
+                watch = False              # the window is gone; the check goes on
+        elif not watch:
+            time.sleep(1)
+        s = scrub_status()
+        if s["total"] and s["done"]:        # only shown while it runs
+            step(min(99, round(100 * s["done"] / s["total"], 1)), "Checking the disk")
+    out = p.stdout.read()
+    s = scrub_status()
+    if cancelled:
+        emit("result", cancelled=True)
+        return
+    if p.returncode not in (0, 3):         # 3: finished, with errors that could not be corrected
+        raise Failure("the check could not run: " + " ".join(out.split()[-30:]))
+    emit("result", cancelled=False, **s)
+
+
+def main(argv):
+    if os.geteuid() != 0:
+        print("nest-helper must run as root (pkexec)", file=sys.stderr)
+        return 1
+    if not argv:
+        print(__doc__)
+        return 2
+    cmd, args = argv[0], argv[1:]
+    try:
+        if cmd in ("restore", "restore-files"):
+            if len(args) != 1 or not re.fullmatch(r"[1-9]\d{0,8}", args[0]):
+                raise Failure(f"usage: {cmd} NUMBER")
+            if cmd == "restore":
+                restore(int(args[0]))
+            else:
+                restore_files(int(args[0]), json.loads(sys.stdin.readline()))
+        elif cmd == "configure":
+            configure(args)
+        elif cmd == "storage":
+            storage()
+        elif cmd == "scrub":
+            scrub()
+        else:
+            raise Failure(f"unknown command {cmd}")
+    except Failure as e:
+        emit("error", message=str(e))
+        return 1
+    except Exception as e:                 # never leave the window without an answer
+        emit("error", message=f"{type(e).__name__}: {e}")
+        return 1
+    step(100, "Done")
+    emit("done")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

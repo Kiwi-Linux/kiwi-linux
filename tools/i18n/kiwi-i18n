@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Manage translations of Kiwi's Qt apps (kiwi-welcome, kiwi-orchard, kinstaller).
+"""Manage translations of Kiwi's Qt apps (kiwi-welcome, kiwi-orchard, kiwi-nest, kinstaller).
 
   tools/i18n/kiwi-i18n sync              copy tools/i18n/i18n.py into every app
   tools/i18n/kiwi-i18n extract [APP...]  write packages/APP/po/APP.pot from the sources
@@ -23,6 +23,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 APPS = {  # app -> (python package dir, gettext domain)
     "kiwi-welcome": ("kiwi_welcome", "kiwi-welcome"),
     "kiwi-orchard": ("orchard", "kiwi-orchard"),
+    "kiwi-nest": ("kiwi_nest", "kiwi-nest"),
     "kinstaller": ("kinstaller", "kinstaller"),
 }
 QS = re.compile(r'qsTr\(\s*"((?:[^"\\]|\\.)*)"')

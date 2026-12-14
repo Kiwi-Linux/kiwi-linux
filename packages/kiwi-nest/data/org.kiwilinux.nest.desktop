@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Kiwi Nest
+GenericName=System Snapshots
+Comment=Go back to an earlier state of the system
+Exec=kiwi-nest
+Icon=kiwi-nest
+Terminal=false
+Categories=System;Qt;KDE;
+Keywords=snapshot;restore;rollback;undo;btrfs;snapper;recovery;

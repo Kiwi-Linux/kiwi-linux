@@ -1,0 +1,453 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: kiwi-nest\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: Kiwi Linux\n"
+"Language-Team: Kiwi Linux\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: data/org.kiwilinux.nest.desktop:10
+msgid "snapshot;restore;rollback;undo;btrfs;snapper;recovery;"
+msgstr ""
+
+#: data/org.kiwilinux.nest.desktop:3
+msgid "Kiwi Nest"
+msgstr ""
+
+#: data/org.kiwilinux.nest.desktop:4
+msgid "System Snapshots"
+msgstr ""
+
+#: data/org.kiwilinux.nest.desktop:5
+msgid "Go back to an earlier state of the system"
+msgstr ""
+
+#: kiwi_nest/gui.py:158
+msgid "Snapshot created."
+msgstr ""
+
+#: kiwi_nest/gui.py:174
+msgid "Snapshot deleted."
+msgstr ""
+
+#: kiwi_nest/gui.py:246
+msgid "pkexec is not installed"
+msgstr ""
+
+#: kiwi_nest/gui.py:259
+msgid "permission was not granted"
+msgstr ""
+
+#: kiwi_nest/gui.py:260
+#, python-brace-format
+msgid "exit code {code}"
+msgstr ""
+
+#: kiwi_nest/gui.py:261
+#, python-brace-format
+msgid "{task} failed: {reason}"
+msgstr ""
+
+#: kiwi_nest/gui.py:293
+msgid "Restoring the system"
+msgstr ""
+
+#: kiwi_nest/gui.py:301
+msgid "1 file was restored."
+msgstr ""
+
+#: kiwi_nest/gui.py:302
+#, python-brace-format
+msgid "{count} files were restored."
+msgstr ""
+
+#: kiwi_nest/gui.py:303
+msgid "Restoring files"
+msgstr ""
+
+#: kiwi_nest/gui.py:312
+msgid "Could not restart. Please restart from the application menu."
+msgstr ""
+
+#: kiwi_nest/gui.py:327
+msgid "Measuring snapshots"
+msgstr ""
+
+#: kiwi_nest/gui.py:340
+msgid "Checking the disk"
+msgstr ""
+
+#: kiwi_nest/gui.py:384
+msgid "Settings saved."
+msgstr ""
+
+#: kiwi_nest/gui.py:386
+msgid "Saving the settings"
+msgstr ""
+
+#: kiwi_nest/gui.py:45
+msgid "Before a software change"
+msgstr ""
+
+#: kiwi_nest/gui.py:46
+#, python-brace-format
+msgid "Before kernel {version}"
+msgstr ""
+
+#: kiwi_nest/gui.py:47
+#, python-brace-format
+msgid "Before switching to {branch}"
+msgstr ""
+
+#: kiwi_nest/gui.py:48
+#, python-brace-format
+msgid "Before restoring snapshot {number}"
+msgstr ""
+
+#: kiwi_nest/gui.py:49
+#, python-brace-format
+msgid "Before restoring files from snapshot {number}"
+msgstr ""
+
+#: kiwi_nest/gui.py:50
+msgid "Before undoing an update"
+msgstr ""
+
+#: kiwi_nest/gui.py:51
+msgid "Scheduled"
+msgstr ""
+
+#: kiwi_nest/gui.py:52
+msgid "At startup"
+msgstr ""
+
+#: kiwi_nest/gui.py:53 kiwi_nest/gui.py:158
+msgid "Snapshot"
+msgstr ""
+
+#: kiwi_nest/qml/Main.qml:106
+msgid "No snapshots on this system"
+msgstr ""
+
+#: kiwi_nest/qml/Main.qml:116
+msgid "Snapshots need Kiwi Linux installed on a Btrfs disk, which is what the installer does unless you choose ext4. They don't work in the live session."
+msgstr ""
+
+#: kiwi_nest/qml/Main.qml:128
+msgid "Try again"
+msgstr ""
+
+#: kiwi_nest/qml/Main.qml:153 kiwi_nest/qml/RestorePage.qml:202 kiwi_nest/qml/RestorePage.qml:220 kiwi_nest/qml/SnapshotsPage.qml:148
+msgid "Cancel"
+msgstr ""
+
+#: kiwi_nest/qml/Main.qml:163
+msgid "The system is being restored. Please wait until it is done."
+msgstr ""
+
+#: kiwi_nest/qml/Main.qml:22
+#, qt-format
+msgid "%1 GB"
+msgstr ""
+
+#: kiwi_nest/qml/Main.qml:23
+#, qt-format
+msgid "%1 MB"
+msgstr ""
+
+#: kiwi_nest/qml/Main.qml:50 kiwi_nest/qml/SnapshotsPage.qml:18
+msgid "Snapshots"
+msgstr ""
+
+#: kiwi_nest/qml/Main.qml:51 kiwi_nest/qml/RestorePage.qml:32 kiwi_nest/qml/RestorePage.qml:201 kiwi_nest/qml/RestorePage.qml:219
+msgid "Restore"
+msgstr ""
+
+#: kiwi_nest/qml/Main.qml:52 kiwi_nest/qml/StoragePage.qml:12
+msgid "Storage"
+msgstr ""
+
+#: kiwi_nest/qml/Main.qml:54 kiwi_nest/qml/SettingsPage.qml:26
+msgid "Settings"
+msgstr ""
+
+#: kiwi_nest/qml/Main.qml:78
+msgid "The snapshot is in place. Restart now to use it: changes to the system before the restart are lost."
+msgstr ""
+
+#: kiwi_nest/qml/Main.qml:80
+msgid "Restart now"
+msgstr ""
+
+#: kiwi_nest/qml/RestorePage.qml:101
+msgid "<b>Stays as it is:</b> everything in your home folder, system logs and the other snapshots."
+msgstr ""
+
+#: kiwi_nest/qml/RestorePage.qml:106
+msgid "Restore the system…"
+msgstr ""
+
+#: kiwi_nest/qml/RestorePage.qml:124
+#, qt-format
+msgid "Search %1 changed files"
+msgstr ""
+
+#: kiwi_nest/qml/RestorePage.qml:127
+#, qt-format
+msgid "Restore %1 chosen…"
+msgstr ""
+
+#: kiwi_nest/qml/RestorePage.qml:127
+msgid "Restore chosen…"
+msgstr ""
+
+#: kiwi_nest/qml/RestorePage.qml:153
+msgid "new since then"
+msgstr ""
+
+#: kiwi_nest/qml/RestorePage.qml:154
+msgid "deleted since then"
+msgstr ""
+
+#: kiwi_nest/qml/RestorePage.qml:154
+msgid "changed"
+msgstr ""
+
+#: kiwi_nest/qml/RestorePage.qml:165
+msgid "Comparing the snapshot with the system…"
+msgstr ""
+
+#: kiwi_nest/qml/RestorePage.qml:166
+msgid "The snapshot could not be compared."
+msgstr ""
+
+#: kiwi_nest/qml/RestorePage.qml:167
+msgid "No file matches the search."
+msgstr ""
+
+#: kiwi_nest/qml/RestorePage.qml:167
+msgid "Nothing has changed since this snapshot."
+msgstr ""
+
+#: kiwi_nest/qml/RestorePage.qml:174
+msgid "Only the first 500 files are shown. Use the search to find others."
+msgstr ""
+
+#: kiwi_nest/qml/RestorePage.qml:183
+msgid "Pick the snapshot to go back to. You can restore the whole system or only single files, and see what changed since then."
+msgstr ""
+
+#: kiwi_nest/qml/RestorePage.qml:193
+msgid "Restore the system?"
+msgstr ""
+
+#: kiwi_nest/qml/RestorePage.qml:197
+#, qt-format
+msgid "The system goes back to “%1”. Apps and updates installed after that are gone, and passwords changed after that go back to the old ones."
+msgstr ""
+
+#: kiwi_nest/qml/RestorePage.qml:198
+msgid "Save your work first: you need to restart the computer right afterwards."
+msgstr ""
+
+#: kiwi_nest/qml/RestorePage.qml:212
+msgid "Restore these files?"
+msgstr ""
+
+#: kiwi_nest/qml/RestorePage.qml:216
+#, qt-format
+msgid "%1 files go back to how they were in the snapshot. Files that are new since then are deleted. The system you have now is saved as a snapshot first."
+msgstr ""
+
+#: kiwi_nest/qml/RestorePage.qml:45
+#, qt-format
+msgid "You started the computer from snapshot %1, and changes you make now are not kept. If everything works, restore it to make it your system again."
+msgstr ""
+
+#: kiwi_nest/qml/RestorePage.qml:55
+msgid "Choose a snapshot"
+msgstr ""
+
+#: kiwi_nest/qml/RestorePage.qml:66
+msgid "The whole system"
+msgstr ""
+
+#: kiwi_nest/qml/RestorePage.qml:67
+msgid "Single files"
+msgstr ""
+
+#: kiwi_nest/qml/RestorePage.qml:82
+msgid "The system goes back to how it was when this snapshot was made. The system you have now is saved as a snapshot first, so you can come back to it."
+msgstr ""
+
+#: kiwi_nest/qml/RestorePage.qml:94
+msgid "<b>Goes back:</b> installed apps and updates, system settings, user accounts and passwords, saved Wi-Fi networks, and data that system services keep in /var."
+msgstr ""
+
+#: kiwi_nest/qml/SettingsPage.qml:28
+msgid "Automatic snapshots"
+msgstr ""
+
+#: kiwi_nest/qml/SettingsPage.qml:33
+msgid "The oldest ones are removed when there are more than this. An update makes two snapshots, one before and one after."
+msgstr ""
+
+#: kiwi_nest/qml/SettingsPage.qml:38
+msgid "Keep from software changes:"
+msgstr ""
+
+#: kiwi_nest/qml/SettingsPage.qml:40
+msgid "Keep from important changes, like switching the Debian branch:"
+msgstr ""
+
+#: kiwi_nest/qml/SettingsPage.qml:44
+msgid "Also make snapshots on a schedule"
+msgstr ""
+
+#: kiwi_nest/qml/SettingsPage.qml:50
+msgid "Keep hourly:"
+msgstr ""
+
+#: kiwi_nest/qml/SettingsPage.qml:52
+msgid "Keep daily:"
+msgstr ""
+
+#: kiwi_nest/qml/SettingsPage.qml:54
+msgid "Keep weekly:"
+msgstr ""
+
+#: kiwi_nest/qml/SettingsPage.qml:56
+msgid "Keep monthly:"
+msgstr ""
+
+#: kiwi_nest/qml/SettingsPage.qml:62
+msgid "Save"
+msgstr ""
+
+#: kiwi_nest/qml/SnapshotsPage.qml:105
+msgid "Loading…"
+msgstr ""
+
+#: kiwi_nest/qml/SnapshotsPage.qml:106
+msgid "No snapshots yet. The next software change makes one, or make one yourself."
+msgstr ""
+
+#: kiwi_nest/qml/SnapshotsPage.qml:117
+msgid "Rename snapshot"
+msgstr ""
+
+#: kiwi_nest/qml/SnapshotsPage.qml:117
+msgid "New snapshot"
+msgstr ""
+
+#: kiwi_nest/qml/SnapshotsPage.qml:125
+msgid "A name that tells you later why you made it:"
+msgstr ""
+
+#: kiwi_nest/qml/SnapshotsPage.qml:131
+msgid "Before trying new drivers"
+msgstr ""
+
+#: kiwi_nest/qml/SnapshotsPage.qml:139
+msgid "Snapshots you make yourself are kept until you delete them."
+msgstr ""
+
+#: kiwi_nest/qml/SnapshotsPage.qml:144
+msgid "Create"
+msgstr ""
+
+#: kiwi_nest/qml/SnapshotsPage.qml:159
+msgid "Delete this snapshot?"
+msgstr ""
+
+#: kiwi_nest/qml/SnapshotsPage.qml:163
+#, qt-format
+msgid "“%1” from %2 will be gone for good. The system you are using now doesn't change."
+msgstr ""
+
+#: kiwi_nest/qml/SnapshotsPage.qml:22
+msgid "New snapshot…"
+msgstr ""
+
+#: kiwi_nest/qml/SnapshotsPage.qml:33
+msgid "Kiwi Linux takes a snapshot of the system before every software change. Your home folder is not part of it, and snapshots are on the same disk, so they don't replace a backup."
+msgstr ""
+
+#: kiwi_nest/qml/SnapshotsPage.qml:62
+msgid "kept until you delete it"
+msgstr ""
+
+#: kiwi_nest/qml/SnapshotsPage.qml:71
+msgid "Let automatic cleanup remove it"
+msgstr ""
+
+#: kiwi_nest/qml/SnapshotsPage.qml:71
+msgid "Protect from automatic cleanup"
+msgstr ""
+
+#: kiwi_nest/qml/SnapshotsPage.qml:83 kiwi_nest/qml/SnapshotsPage.qml:144
+msgid "Rename"
+msgstr ""
+
+#: kiwi_nest/qml/SnapshotsPage.qml:90 kiwi_nest/qml/SnapshotsPage.qml:167
+msgid "Delete"
+msgstr ""
+
+#: kiwi_nest/qml/SnapshotsPage.qml:93
+msgid "Restore…"
+msgstr ""
+
+#: kiwi_nest/qml/StoragePage.qml:19
+msgid "System disk"
+msgstr ""
+
+#: kiwi_nest/qml/StoragePage.qml:33
+#, qt-format
+msgid "%1 free of %2"
+msgstr ""
+
+#: kiwi_nest/qml/StoragePage.qml:45
+msgid "Space used by snapshots"
+msgstr ""
+
+#: kiwi_nest/qml/StoragePage.qml:46
+msgid "Measure"
+msgstr ""
+
+#: kiwi_nest/qml/StoragePage.qml:53
+msgid "The Snapshots page now shows how much space each one frees when you delete it. Data that several snapshots share is freed only when the last of them is gone."
+msgstr ""
+
+#: kiwi_nest/qml/StoragePage.qml:54
+msgid "A snapshot only takes space for what changed after it was made. Measuring reads all of them and can take a few minutes."
+msgstr ""
+
+#: kiwi_nest/qml/StoragePage.qml:66
+msgid "Check the disk for errors"
+msgstr ""
+
+#: kiwi_nest/qml/StoragePage.qml:67
+msgid "Check now"
+msgstr ""
+
+#: kiwi_nest/qml/StoragePage.qml:73
+msgid "Reads everything on the disk and compares it with its checksums. You can keep working meanwhile."
+msgstr ""
+
+#: kiwi_nest/qml/StoragePage.qml:81
+msgid "No errors found."
+msgstr ""
+
+#: kiwi_nest/qml/StoragePage.qml:82
+msgid "Errors were found and repaired. If it happens again, the disk may be failing: make a backup."
+msgstr ""
+
+#: kiwi_nest/qml/StoragePage.qml:83
+msgid "Some data is damaged and can't be repaired. Make a backup of your files now: the disk may be failing."
+msgstr ""
+
+#: kiwi_nest/qml/StoragePage.qml:84
+msgid "The check was cancelled."
+msgstr ""

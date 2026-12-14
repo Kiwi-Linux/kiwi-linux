@@ -11,6 +11,7 @@ Website: <https://kiwi-linux.github.io>
   terminal installer. Both write the same `install.json`. The default layout is Btrfs with
   Snapper snapshots, which show up in the GRUB menu.
 - **Kiwi Orchard:** apps from Debian and Flathub in one place, plus the `orchard` command.
+- **Kiwi Nest:** system snapshots: go back to an earlier state, whole or single files.
 - **Kiwi Welcome:** runs on first login to pick apps by category, install drivers,
   choose a branch and set up kernel updates.
 - Mascot: Kiwi the Bird. Logo: a kiwi slice.
@@ -37,6 +38,7 @@ Website: <https://kiwi-linux.github.io>
 | `kiwiinstall` | Terminal installer (whiptail menus) |
 | `kinstaller` | Graphical installer (PySide6/QML) |
 | `kiwi-orchard` | Software manager: `kiwi-orchard` window, `orchard` CLI, polkit helper |
+| `kiwi-nest` | Snapshots: `kiwi-nest` window, restores, disk check, polkit helper |
 | `kiwi-welcome` | First-boot guide and setup |
 | `grub-btrfs` | Snapshot entries in the GRUB menu (vendored upstream v4.14) |
 
@@ -86,8 +88,8 @@ release with the notes. Weekly builds go to `weekly/<branch>/` and `nvidia/weekl
 
 ## Translations
 
-Welcome, Orchard and Kinstaller use gettext catalogs in `packages/<app>/po/`
-(currently de, es, fr, it, ja, pl, pt_BR, ru, sv). QML marks strings with `qsTr()`, Python with `_()`;
+Welcome, Orchard, Nest and Kinstaller use gettext catalogs in `packages/<app>/po/`
+(currently de, es, fr, it, ja, pl, pt_BR, ru, sv; Nest has a template but no translations yet). QML marks strings with `qsTr()`, Python with `_()`;
 the menu entries in `data/*.desktop` are translated from the same catalogs.
 
 ```

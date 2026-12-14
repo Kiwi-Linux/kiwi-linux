@@ -32,6 +32,7 @@ KiwiLinux/
 │   ├── kiwiinstall/        # TUI installer (archinstall-like)
 │   ├── kiwi-welcome/       # first-boot welcome / setup app
 │   ├── kiwi-orchard/       # apt + Flatpak package manager (Shelly-like)
+│   ├── kiwi-nest/          # snapshots: list, restore, storage (Snapper/Btrfs)
 │   └── kiwi-kernel-update/ # boot-time CachyOS kernel updater (systemd)
 ├── kernel/                 # linux-cachyos .deb build scripts
 └── .github/workflows/      # kernel CI, package CI, apt repo publishing, ISO CI
@@ -63,6 +64,10 @@ Autostarts on first login; "show on startup" toggle.
 **kiwi-orchard** (package manager): unified search over apt + Flatpak, app details,
 install/remove, updates view (apt + Flatpak), source badges. Root actions through a
 small polkit-authorized helper (`kiwi-orchard-helper`). Also a `orchard` CLI.
+
+**kiwi-nest** (snapshots): lists Snapper's snapshots, restores the whole system (swaps `@`
+for a writable copy and fixes the boot menu) or single files, disk check, cleanup limits.
+Root actions through `nest-helper` (polkit).
 
 **kiwi-kernel-update**: `kiwi-kernel-update.service` (oneshot, after network-online,
 timeout-bounded) → `apt-get update` limited to the Kiwi repo → installs newer
