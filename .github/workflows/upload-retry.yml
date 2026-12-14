@@ -1,0 +1,44 @@
+# Every half hour: if the newest ISO build could not be uploaded to SourceForge, run
+# only its upload again. The ISOs are kept as artifacts, so nothing is rebuilt.
+name: Retry SourceForge upload
+
+on:
+  schedule:
+    - cron: "17,47 * * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: upload-retry
+
+jobs:
+  retry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Upload again if needed
+        run: |
+          # the newest run of each branch or tag; a newer build replaces an older failed one
+          runs=$(gh run list -w iso.yml -L 30 --json databaseId,headBranch,status,conclusion,attempt,createdAt --jq '
+            group_by(.headBranch)[] | max_by(.createdAt)
+            | select(.status == "completed" and .conclusion == "failure" and .attempt < 45)
+            | select((now - (.createdAt | fromdate)) < 13 * 86400) | .databaseId')
+          [[ -n $runs ]] || { echo "Nothing to upload."; exit 0; }
+          for id in $runs; do
+            # only when the upload is what failed: never rebuild an ISO from here
+            failed=$(gh run view "$id" --json jobs --jq '[.jobs[] | select(.conclusion == "failure") | .name] | unique | .[]')
+            echo "Run $id failed in: ${failed//$'\n'/, }"
+            if [[ -z $failed ]] || grep -qv '^sourceforge' <<< "$failed"; then
+              echo "Not an upload problem, leaving it alone."; continue
+            fi
+            if ! timeout 30 ssh-keyscan -t ed25519 frs.sourceforge.net 2>/dev/null | grep -q ssh-ed25519; then
+              echo "SourceForge's upload server is still down."; continue
+            fi
+            gh run rerun "$id" --failed && echo "Uploading the ISOs of run $id again."
+          done
