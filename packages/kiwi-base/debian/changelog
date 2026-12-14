@@ -1,3 +1,9 @@
+kiwi-base (14.26.12+3) unstable; urgency=medium
+
+  * Recommend kiwi-nest, so existing installs get it with their next update.
+
+ -- Kiwi Linux Team <team@kiwi-linux.github.io>  Mon, 14 Dec 2026 22:00:00 +0200
+
 kiwi-base (14.26.12+2) unstable; urgency=medium
 
   * systemd-boot: start the newest kernel instead of the one used last, so
