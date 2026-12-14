@@ -36,7 +36,7 @@ permissions:
 jobs:
   upload:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 180
     env:
       BRANCH: ${{ inputs.branch }}
       EDITION: ${{ inputs.edition || 'standard' }}
@@ -72,7 +72,6 @@ jobs:
           printf '%s\n' "$SF_SSH_KEY" > ~/.ssh/sf && chmod 600 ~/.ssh/sf
           ssh-keygen -y -f ~/.ssh/sf > /dev/null || { echo "SF_SSH_KEY is not a valid private key"; exit 1; }
           echo "key: $(ssh-keygen -l -f ~/.ssh/sf)"
-          ssh-keyscan -t ed25519,rsa frs.sourceforge.net >> ~/.ssh/known_hosts 2>/dev/null
           # offer only our key (otherwise ssh tries others first and SourceForge
           # disconnects with "Too many authentication failures")
           SSH="ssh -i $HOME/.ssh/sf -o IdentitiesOnly=yes -o IdentityAgent=none -o BatchMode=yes"
@@ -95,11 +94,20 @@ jobs:
           fi
           iso=$(basename upload/"$dir"/*.iso)
           # --delete only inside $dir: the weekly folder keeps just the newest build
-          for try in 1 2 3; do
-            rsync -rv --relative --delete -e "$SSH" \
-              "upload/./$dir/" "$SF_USER@frs.sourceforge.net:$root/" && break
-            [[ $try == 3 ]] && exit 1
-            echo "upload failed, retrying in 2 minutes"; sleep 120
+          # SourceForge's upload server is sometimes down for a while: keep trying for over an hour
+          tries=15
+          for ((try = 1; try <= tries; try++)); do
+            if ssh-keyscan -t ed25519,rsa frs.sourceforge.net > ~/.ssh/known_hosts && [[ -s ~/.ssh/known_hosts ]]; then
+              rsync -rv --relative --delete -e "$SSH" \
+                "upload/./$dir/" "$SF_USER@frs.sourceforge.net:$root/" && break
+            else
+              echo "SourceForge's upload server does not answer"
+            fi
+            if ((try == tries)); then
+              echo "::error::Could not upload to SourceForge. Run 'SourceForge upload' by hand later; the ISO is kept as an artifact."
+              exit 1
+            fi
+            echo "upload failed (try $try of $tries), retrying in 5 minutes"; sleep 300
           done
           url="https://sourceforge.net/projects/$SF_PROJECT/files/$dir/$iso/download"
           echo "Uploaded: $url" | tee -a "$GITHUB_STEP_SUMMARY"
