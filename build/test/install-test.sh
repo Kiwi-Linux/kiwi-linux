@@ -49,7 +49,13 @@ if dpkg -s udev >/dev/null 2>&1; then echo "udev got installed; refusing to cont
 mkdir -p /run/kiwi-medium
 mount -o loop,ro "$ISO" /run/kiwi-medium
 LOOP=$(losetup -f --show -P "$DISK")
-trap "umount -R /mnt/kiwi-target 2>/dev/null || true; cryptsetup close kiwiroot 2>/dev/null || true; losetup -d $LOOP || true; umount /run/kiwi-medium || true" EXIT
+# udev would make this link; grub-btrfs needs it on encrypted installs
+( while sleep 1; do
+      [ -e /dev/mapper/kiwiroot ] || continue
+      u=$(blkid -p -o value -s UUID /dev/mapper/kiwiroot || true)
+      [ -n "$u" ] && [ ! -e "/dev/disk/by-uuid/$u" ] && ln -s /dev/mapper/kiwiroot "/dev/disk/by-uuid/$u" && echo "$u" >> /tmp/links
+  done ) & LINKER=$!
+trap "kill $LINKER 2>/dev/null || true; for u in \$(cat /tmp/links 2>/dev/null); do rm -f /dev/disk/by-uuid/\$u; done; umount -R /mnt/kiwi-target 2>/dev/null || true; cryptsetup close kiwiroot 2>/dev/null || true; losetup -d $LOOP || true; umount /run/kiwi-medium || true" EXIT
 sed "s#@LOOP@#$LOOP#" /out/test/install.json > /tmp/install.json
 kiwi-install validate --config /tmp/install.json
 kiwi-install install --config /tmp/install.json
