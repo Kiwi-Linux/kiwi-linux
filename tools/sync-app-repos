@@ -7,12 +7,13 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 declare -A REPO=(
     [kiwi-orchard]=orchard
+    [kiwi-nest]=nest
     [kiwi-welcome]=welcome
     [kinstaller]=kinstaller
     [kiwiinstall]=kiwiinstall
     [kiwi-install-core]=kiwi-install-core
 )
-pkgs=("$@"); ((${#pkgs[@]})) || pkgs=(kiwi-orchard kiwi-welcome kinstaller kiwiinstall kiwi-install-core)
+pkgs=("$@"); ((${#pkgs[@]})) || pkgs=(kiwi-orchard kiwi-nest kiwi-welcome kinstaller kiwiinstall kiwi-install-core)
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 for p in "${pkgs[@]}"; do
     repo=${REPO[$p]:?unknown package $p}

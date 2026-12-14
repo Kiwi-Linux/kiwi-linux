@@ -43,7 +43,8 @@ Website: <https://kiwi-linux.github.io>
 | `grub-btrfs` | Snapshot entries in the GRUB menu (vendored upstream v4.14) |
 
 The apps also have their own repositories, with their history:
-[orchard](https://github.com/Kiwi-Linux/orchard), [welcome](https://github.com/Kiwi-Linux/welcome),
+[orchard](https://github.com/Kiwi-Linux/orchard), [nest](https://github.com/Kiwi-Linux/nest),
+[welcome](https://github.com/Kiwi-Linux/welcome),
 [kinstaller](https://github.com/Kiwi-Linux/kinstaller), [kiwiinstall](https://github.com/Kiwi-Linux/kiwiinstall)
 and [kiwi-install-core](https://github.com/Kiwi-Linux/kiwi-install-core). They are mirrors:
 work happens here, and `tools/sync-app-repos` pushes it to them.
