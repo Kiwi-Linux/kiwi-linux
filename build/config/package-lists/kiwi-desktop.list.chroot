@@ -78,6 +78,7 @@ efibootmgr
 # --- Filesystems, snapshots, installer tools
 btrfs-progs
 snapper
+btrfs-assistant
 inotify-tools
 gdisk
 parted
