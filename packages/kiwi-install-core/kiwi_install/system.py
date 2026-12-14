@@ -304,11 +304,15 @@ def install_systemd_boot(cfg, layout, target):
     if not cfg["disk"].get("efi_nvram", True):
         args.append("--no-variables")
     run(args, chroot=target)
-    write_file(os.path.join(target, "boot/efi/loader/loader.conf"),
-               "timeout 3\ndefault @saved\nconsole-mode keep\neditor no\n")
     for vmlinuz in sorted(glob.glob(os.path.join(target, "boot/vmlinuz-*"))):
         ver = os.path.basename(vmlinuz)[len("vmlinuz-"):]
         run(["kernel-install", "add", ver, f"/boot/vmlinuz-{ver}", f"/boot/initrd.img-{ver}"], chroot=target)
+    # The first match is the newest kernel. Not "@saved": that stays on the kernel used
+    # last, so kernel updates would never start.
+    path = os.path.join(target, "etc/kernel/entry-token")
+    default = open(path).read().strip() + "-*" if os.path.exists(path) else "*"
+    write_file(os.path.join(target, "boot/efi/loader/loader.conf"),
+               f"timeout 3\ndefault {default}\nconsole-mode keep\neditor no\n")
 
 
 def install_bootloader(cfg, layout, target):

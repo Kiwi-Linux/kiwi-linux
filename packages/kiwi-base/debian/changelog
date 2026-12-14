@@ -1,3 +1,10 @@
+kiwi-base (14.26.12+2) unstable; urgency=medium
+
+  * systemd-boot: start the newest kernel instead of the one used last, so
+    that kernel updates take effect. Changes existing installs too.
+
+ -- Kiwi Linux Team <team@kiwi-linux.github.io>  Mon, 14 Dec 2026 21:40:00 +0200
+
 kiwi-base (14.26.12+1) unstable; urgency=medium
 
   * Mozilla's repository for Firefox, pinned to the firefox package only.

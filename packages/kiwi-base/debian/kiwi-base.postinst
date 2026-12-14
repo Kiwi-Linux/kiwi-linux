@@ -9,5 +9,11 @@ if [ "$1" = configure ]; then
     if [ -f /usr/share/keyrings/kiwi-archive-keyring.gpg ] && [ ! -e /etc/apt/sources.list.d/kiwi.sources ]; then
         cp /usr/share/kiwi/sources/kiwi.sources /etc/apt/sources.list.d/kiwi.sources
     fi
+    # systemd-boot installs made before this version always started the kernel used last,
+    # so kernel updates never took effect. Start the newest one instead.
+    conf=/boot/efi/loader/loader.conf
+    if [ -n "$2" ] && dpkg --compare-versions "$2" lt 14.26.12+2 && [ -f "$conf" ] && [ -s /etc/kernel/entry-token ]; then
+        sed -i "s/^default @saved\$/default $(cat /etc/kernel/entry-token)-*/" "$conf" || true
+    fi
 fi
 #DEBHELPER#
